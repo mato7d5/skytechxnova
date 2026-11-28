@@ -44,7 +44,7 @@ void CEarthTools::setCacheFolder(QString path)
         {
           uint t = list.at(3).toUInt();
 
-          if (dt.toTime_t() - t <= CACHE_TIME)
+          if (dt.toSecsSinceEpoch() - t <= CACHE_TIME)
           {
             s << line;
           }
@@ -244,7 +244,7 @@ void CEarthTools::slotDownloadFinished(QNetworkReply *reply)
         QString url = reply->url().toString();
         QDateTime dt = QDateTime::currentDateTime();
 
-        s << m_downloadType << "|" << url << "|" << QString("%1").arg(val, 0, 'f', 5) << "|" << dt.toTime_t() << "\n";
+        s << m_downloadType << "|" << url << "|" << QString("%1").arg(val, 0, 'f', 5) << "|" << dt.toSecsSinceEpoch() << "\n";
 
         f.close();
       }

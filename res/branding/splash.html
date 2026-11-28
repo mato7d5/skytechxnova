@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Source of res/skytech.png (480x240 loading screen).
+     The app draws the version text at (10,0)-(121,20) and a progress bar at (20,220)-(461,228) over it.
+     Render: msedge --headless=new --window-size=480,240 --default-background-color=00000000 --screenshot=skytech.png splash.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 480px; height: 240px; overflow: hidden; }
+  body { background: #0A1024; font-family: 'Space Grotesk', 'Segoe UI', sans-serif; color: #FFFFFF; position: relative; }
+  .sky { position: absolute; inset: 0; }
+  .mark { position: absolute; left: 22px; top: 32px; width: 160px; height: 160px; }
+  .text { position: absolute; left: 190px; top: 86px; }
+  .name { font-size: 34px; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .name b { font-weight: 600; }
+  .name span { font-weight: 400; color: #FFC861; }
+  .tag { margin-top: 11px; font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #9AA8C7; white-space: nowrap; }
+  .copy { position: absolute; left: 20px; right: 20px; bottom: 30px; font-size: 10.5px; color: #7D8BAE; text-align: right; font-family: 'Segoe UI', sans-serif; }
+</style>
+</head>
+<body>
+  <svg class="sky" viewBox="0 0 480 240" aria-hidden="true">
+    <g fill="#FFFFFF">
+      <circle cx="236" cy="34" r="1.2" opacity="0.6"/>
+      <circle cx="318" cy="22" r="1" opacity="0.45"/>
+      <circle cx="402" cy="48" r="1.4" opacity="0.7"/>
+      <circle cx="452" cy="124" r="1" opacity="0.5"/>
+      <circle cx="268" cy="168" r="1.1" opacity="0.5"/>
+      <circle cx="356" cy="182" r="1" opacity="0.4"/>
+      <circle cx="210" cy="196" r="0.9" opacity="0.4"/>
+      <circle cx="440" cy="196" r="1.2" opacity="0.55"/>
+    </g>
+  </svg>
+  <img class="mark" src="nova-mark-color.svg" alt="">
+  <div class="text">
+    <div class="name"><b>SkytechX</b> <span>Nova</span></div>
+    <div class="tag">Astronomical planetarium software</div>
+  </div>
+  <div class="copy">© 2013–2018 Pavel Mráz · © 2026 SkytechX Nova contributors</div>
+</body>
+</html>

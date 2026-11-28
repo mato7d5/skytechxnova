@@ -1,7 +1,7 @@
 #include <math.h>
 
 #include "skcore.h"
-#include "../jd.h"
+#include "jd.h"
 
 static qint64 pathFileSize;
 
@@ -391,11 +391,11 @@ QString getStrSize(double sx, double sy)
 
   if (sy == 0 || (sx == sy))
   {
-    str.sprintf("%0.2f'", sx / 60.);
+    str = QString::asprintf("%0.2f'", sx / 60.);
     return(str);
   }
 
-  str.sprintf("%0.2f' x %0.2f'", sx / 60., sy / 60.);
+  str = QString::asprintf("%0.2f' x %0.2f'", sx / 60., sy / 60.);
   return(str);
 }
 
@@ -411,7 +411,7 @@ QString getStrSize(double sx)
     return(QObject::tr("N/A"));
   }
 
-  str.sprintf("%0.2f'", sx / 60.);
+  str = QString::asprintf("%0.2f'", sx / 60.);
   return(str);
 }
 
@@ -429,18 +429,18 @@ QString getStrRA(double ra, bool simple)
 
   if (!simple)
   {
-    out = str.sprintf("%02dh %02dm %05.2fs", d, m, s);
+    out = QString::asprintf("%02dh %02dm %05.2fs", d, m, s);
   }
   else
   {
-    out = str.sprintf("%02dh", d);
+    out = QString::asprintf("%02dh", d);
     if (m != 0)
     {
-      out += str.sprintf(" %02dm", m);
+      out += QString::asprintf(" %02dm", m);
     }
     if (s > 0.001)
     {
-      out += str.sprintf(" %04.2fs", s);
+      out += QString::asprintf(" %04.2fs", s);
     }
   }
 
@@ -467,18 +467,18 @@ QString getStrRASign(double ra, bool simple)
 
   if (!simple)
   {
-    out = str.sprintf("%02dh %02dm %05.2fs", d, m, s);
+    out = QString::asprintf("%02dh %02dm %05.2fs", d, m, s);
   }
   else
   {
-    out = str.sprintf("%02dh", d);
+    out = QString::asprintf("%02dh", d);
     if (m != 0)
     {
-      out += str.sprintf(" %02dm", m);
+      out += QString::asprintf(" %02dm", m);
     }
     if (s > 0.001)
     {
-      out += str.sprintf(" %04.2fs", s);
+      out += QString::asprintf(" %04.2fs", s);
     }
   }
 
@@ -499,18 +499,18 @@ QString getStrDeg(double deg, bool simple)
 
   if (!simple)
   {
-    out = str.sprintf("%s%02d° %02d' %05.2f\"", deg < 0 ? "-" : "+", d, m, s);
+    out = QString::asprintf("%s%02d° %02d' %05.2f\"", deg < 0 ? "-" : "+", d, m, s);
   }
   else
   {
-    out = str.sprintf("%s%02d°", deg < 0 ? "-" : "+", d);
+    out = QString::asprintf("%s%02d°", deg < 0 ? "-" : "+", d);
     if (m != 0)
     {
-      out += str.sprintf(" %02d'", m);
+      out += QString::asprintf(" %02d'", m);
     }
     if ((int)s != 0)
     {
-      out += str.sprintf(" %02.0f\"", s);
+      out += QString::asprintf(" %02.0f\"", s);
     }
   }
 
@@ -530,11 +530,11 @@ QString getStrDegNoSign(double deg, bool msec)
 
   if (!msec)
   {
-    str = str.sprintf("%02d° %02d' %02d\"", d, m, (int)s);
+    str = QString::asprintf("%02d° %02d' %02d\"", d, m, (int)s);
   }
   else
   {
-    str = str.sprintf("%02d° %02d' %04.2f\"", d, m, s);
+    str = QString::asprintf("%02d° %02d' %04.2f\"", d, m, s);
   }
 
   return(str);
@@ -581,7 +581,7 @@ QString getStrDegDF(double deg)
 {
   QString str;
 
-  str = str.sprintf("%0.2f°", R2D(deg));
+  str = QString::asprintf("%0.2f°", R2D(deg));
 
   return(str);
 }
@@ -598,9 +598,9 @@ QString getStrTimeFromDayFrac(double day, bool showSec)
   getDMSFromRad(day * 360 / RAD / 15.0, &d, &m, &s);
 
   if (showSec)
-    str = str.sprintf("%02dh %02dm %02ds", d, m, s);
+    str = QString::asprintf("%02dh %02dm %02ds", d, m, s);
   else
-    str = str.sprintf("%02dh %02dm", d, m);
+    str = QString::asprintf("%02dh %02dm", d, m);
 
   return(str);
 }
@@ -616,7 +616,7 @@ QString getStrTimeFromDayRads(double rads)
 
   getDMSFromRad(rads / 15.0, &d, &m, &s);
 
-  str = str.sprintf("%02dh %02dm %02ds", d, m, s);
+  str = QString::asprintf("%02dh %02dm %02ds", d, m, s);
 
   return(str);
 }
@@ -674,7 +674,7 @@ QString getStrDate(double jd, double tz)
   jd += tz;
 
   jdConvertJDTo_DateTime(jd, &t);  
-  str = t.date().toString(Qt::SystemLocaleShortDate);
+  str = QLocale::system().toString(t.date(), QLocale::ShortFormat);
 
   return(str);
 }

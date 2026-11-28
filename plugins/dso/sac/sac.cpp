@@ -99,7 +99,7 @@ void CDSOPlugin::init(QString path)
     m_rows.append(row);
   }
 
-  qDebug("cnt = %d", m_rows[0].items.count());
+  qDebug("cnt = %d", (int)m_rows[0].items.count());
 
   f.close();
 }

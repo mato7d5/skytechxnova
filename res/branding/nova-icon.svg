@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>SkytechX Nova</title>
+  <defs>
+    <linearGradient id="nx-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1C2F60"/>
+      <stop offset="1" stop-color="#060A1A"/>
+    </linearGradient>
+    <radialGradient id="nx-glow" cx="256" cy="256" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE9B8" stop-opacity="0.9"/>
+      <stop offset="0.16" stop-color="#FFB85C" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#FF7A3D" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#FF7A3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nx-star" cx="0" cy="0" r="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.28" stop-color="#FFE7B0"/>
+      <stop offset="1" stop-color="#FFA23F"/>
+    </radialGradient>
+    <clipPath id="nx-clip">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#nx-bg)"/>
+  <g clip-path="url(#nx-clip)">
+    <!-- celestial sphere -->
+    <g fill="none" stroke="#7FB2FF" stroke-width="5">
+      <circle cx="256" cy="256" r="178" stroke-opacity="0.3"/>
+      <ellipse cx="256" cy="256" rx="178" ry="56" transform="rotate(-18 256 256)" stroke-opacity="0.3"/>
+    </g>
+    <!-- background stars -->
+    <g fill="#FFFFFF">
+      <circle cx="196" cy="84" r="4" opacity="0.75"/>
+      <circle cx="300" cy="66" r="3" opacity="0.5"/>
+      <circle cx="414" cy="172" r="4.5" opacity="0.8"/>
+      <circle cx="432" cy="320" r="3" opacity="0.55"/>
+      <circle cx="330" cy="446" r="4" opacity="0.7"/>
+      <circle cx="182" cy="452" r="3" opacity="0.5"/>
+      <circle cx="84" cy="300" r="4" opacity="0.7"/>
+      <circle cx="72" cy="178" r="3" opacity="0.5"/>
+    </g>
+    <circle cx="256" cy="256" r="220" fill="url(#nx-glow)"/>
+    <!-- nova: long X spikes + short cross rays -->
+    <g transform="translate(256 256)">
+      <path fill="#FFF4DC" opacity="0.9" d="M0 -140 C2 -14 14 -2 140 0 C14 2 2 14 0 140 C-2 14 -14 2 -140 0 C-14 -2 -2 -14 0 -140 Z"/>
+      <path fill="url(#nx-star)" transform="rotate(45)" d="M0 -200 C4 -30 30 -4 200 0 C30 4 4 30 0 200 C-4 30 -30 4 -200 0 C-30 -4 -4 -30 0 -200 Z"/>
+      <circle r="38" fill="#FFF3D6" opacity="0.45"/>
+      <circle r="20" fill="#FFFFFF"/>
+    </g>
+  </g>
+</svg>

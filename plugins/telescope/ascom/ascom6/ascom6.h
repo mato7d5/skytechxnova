@@ -7,7 +7,7 @@
 #include <QThread>
 #include <QVector>
 
-#include "../../../../cteleplugininterface.h"
+#include "cteleplugininterface.h"
 
 class QTimer;
 

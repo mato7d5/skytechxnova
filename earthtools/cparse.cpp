@@ -14,15 +14,7 @@ double CParse::parse(bool &ok, const QByteArray data, int type)
   m_ok = false;
   m_type = type;
 
-  QXmlInputSource   xmlInputStream;
-  QXmlSimpleReader  xml;
-
-  xmlInputStream.setData(data);
-
-  xml.setContentHandler(this);
-  xml.setErrorHandler(this);
-
-  xml.parse(&xmlInputStream);
+  parseXml(data);
 
   ok = m_ok;
 
@@ -33,7 +25,7 @@ double CParse::parse(bool &ok, const QByteArray data, int type)
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
-bool CParse::startElement(const QString &, const QString &, const QString &qName, const QXmlAttributes &)
+bool CParse::startElement(const QString &, const QString &, const QString &qName, const SkXmlAttributes &)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 {
   if (m_type == ETT_HEIGHT)

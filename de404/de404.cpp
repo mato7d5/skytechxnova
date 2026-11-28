@@ -3,7 +3,7 @@
 
 #include "plantbl.h"
 #include "skcore.h"
-#include "../castro.h"
+#include "castro.h"
 #include "nutation.h"
 
 class GCPlan

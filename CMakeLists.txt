@@ -1,0 +1,48 @@
+# SkytechX Nova - CMake build
+#
+# Configure and build (MSVC + Ninja):
+#   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<Qt6>/msvc2022_64
+#   cmake --build build
+#
+# The executable expects its catalogue folder at ../data relative to the
+# working directory (the folder containing the executable).
+
+cmake_minimum_required(VERSION 3.21)
+
+project(SkytechXNova
+    VERSION 0.1.0
+    DESCRIPTION "SkytechX Nova - planetarium and sky charting program"
+    LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+option(SKYTECH_BUILD_PLUGINS "Build the DSO catalogue plugins" ON)
+option(SKYTECH_BUILD_ASCOM "Build the ASCOM telescope plugin (needs Qt ActiveQt / AxContainer)" OFF)
+option(SKYTECH_BUILD_RADIOTEL_TEST "Build the radio telescope test tool (needs Qt SerialPort)" OFF)
+
+find_package(Qt6 6.2 REQUIRED COMPONENTS
+    Core Gui Widgets Network Xml Sql PrintSupport Multimedia Charts Qml)
+find_package(Qt6 QUIET COMPONENTS LinguistTools)
+find_package(OpenMP REQUIRED COMPONENTS CXX)
+
+qt_standard_project_setup()
+
+# Source layout: src/ (*.cpp), include/ (*.h), ui/ (Qt Designer forms).
+# Bundled libraries keep their own folders. Every folder has its own
+# CMakeLists.txt; src/ defines the skytechx_nova target and the others add
+# their files to it, so src must come first.
+add_subdirectory(src)
+add_subdirectory(include)
+add_subdirectory(ui)
+add_subdirectory(core)
+add_subdirectory(de404)
+add_subdirectory(earthtools)
+add_subdirectory(libsgp4)
+add_subdirectory(vsop87)
+add_subdirectory(elp2000)
+add_subdirectory(jpl)
+add_subdirectory(hips)
+
+# Plugins (options SKYTECH_BUILD_PLUGINS, SKYTECH_BUILD_ASCOM, SKYTECH_BUILD_RADIOTEL_TEST)
+add_subdirectory(plugins)

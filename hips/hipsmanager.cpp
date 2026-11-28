@@ -43,7 +43,7 @@ void HiPSManager::init()
                   this, SLOT(slotDone(QNetworkReply::NetworkError,QByteArray&,pixCacheKey_t&)));
   }
 
-  g_discCache->setCacheDirectory(QStandardPaths::writableLocation(QStandardPaths::DataLocation) + "/cache/hips");
+  g_discCache->setCacheDirectory(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/cache/hips");
   g_discCache->setMaximumCacheSize(setting("hips_net_cache").toLongLong());
   m_cache.setMaxCost(setting("hips_mem_cache").toInt());
 }
@@ -345,7 +345,7 @@ void HiPSManager::addToMemoryCache(pixCacheKey_t &key, pixCacheItem_t *item)
   Q_ASSERT(item);
   Q_ASSERT(item->image);
 
-  int cost = item->image->byteCount();
+  int cost = item->image->sizeInBytes();
   m_cache.add(key, item, cost);
 }
 

@@ -112,7 +112,7 @@ bool HiPSRenderer::renderPix(bool allsky, int level, int pix, CSkPainter *painte
     if (image)      
     {      
       m_rendered++;
-      m_size += image->byteCount();
+      m_size += image->sizeInBytes();
 
       QPointF uv[16][4] = {{QPointF(.25, .25), QPointF(0.25, 0), QPointF(0, .0),QPointF(0, .25)},
                            {QPointF(.25, .5), QPointF(0.25, 0.25), QPointF(0, .25),QPointF(0, .5)},

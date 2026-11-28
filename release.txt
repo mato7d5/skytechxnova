@@ -1,3 +1,15 @@
+===================
+SKYTECHX NOVA 0.1.0
+===================
+
+Prvá verzia SkytechX Nova – pokraèovanie (fork) projektu SkytechX, ktorý vyvíjal Pavel Mráz (2013–2018).
+Program prevedený z Qt 5 na Qt 6.
+Nový názov, èíslovanie verzií a vlastný prieèinok s používate¾skými dátami.
+Pri prvom spustení sa prenesú profily a nastavenia z existujúcej inštalácie SkytechX.
+Kontrola nových verzií je vypnutá, kým nebude k dispozícii server SkytechX Nova.
+Licencia GNU GPL v3 alebo novšia (súbor COPYING).
+
+
 =============
 SKYTECH X 0.8
 =============

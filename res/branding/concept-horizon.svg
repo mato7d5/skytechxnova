@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>SkytechX Nova – Horizon concept</title>
+  <defs>
+    <linearGradient id="hz-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050920"/>
+      <stop offset="1" stop-color="#1D3A80"/>
+    </linearGradient>
+    <radialGradient id="hz-limb" cx="256" cy="800" r="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0.9" stop-color="#7CC4FF" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#7CC4FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hz-planet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0E1C42"/>
+      <stop offset="0.5" stop-color="#03060F"/>
+    </linearGradient>
+    <radialGradient id="hz-glow" cx="256" cy="196" r="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFE9B8" stop-opacity="0.85"/>
+      <stop offset="0.2" stop-color="#FFB85C" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#FF7A3D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hz-star" cx="0" cy="0" r="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.3" stop-color="#FFE7B0"/>
+      <stop offset="1" stop-color="#FFA23F"/>
+    </radialGradient>
+    <clipPath id="hz-clip">
+      <rect width="512" height="512" rx="112"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#hz-bg)"/>
+  <g clip-path="url(#hz-clip)">
+    <g fill="#FFFFFF">
+      <circle cx="96" cy="110" r="4" opacity="0.7"/>
+      <circle cx="420" cy="96" r="3.5" opacity="0.6"/>
+      <circle cx="440" cy="250" r="3" opacity="0.5"/>
+      <circle cx="70" cy="260" r="3" opacity="0.5"/>
+      <circle cx="150" cy="300" r="2.5" opacity="0.4"/>
+      <circle cx="370" cy="300" r="2.5" opacity="0.4"/>
+    </g>
+    <circle cx="256" cy="196" r="170" fill="url(#hz-glow)"/>
+    <g transform="translate(256 196)">
+      <path fill="#FFF4DC" opacity="0.85" transform="rotate(45)" d="M0 -66 C2 -10 10 -2 66 0 C10 2 2 10 0 66 C-2 10 -10 2 -66 0 C-10 -2 -2 -10 0 -66 Z"/>
+      <path fill="url(#hz-star)" d="M0 -126 C4 -22 22 -4 126 0 C22 4 4 22 0 126 C-4 22 -22 4 -126 0 C-22 -4 -4 -22 0 -126 Z"/>
+      <circle r="16" fill="#FFFFFF"/>
+    </g>
+    <circle cx="256" cy="800" r="512" fill="url(#hz-limb)"/>
+    <circle cx="256" cy="800" r="466" fill="url(#hz-planet)" stroke="#A8D8FF" stroke-width="3" stroke-opacity="0.85"/>
+    <g fill="none" stroke="#7FB2FF" stroke-opacity="0.18" stroke-width="3">
+      <ellipse cx="256" cy="800" rx="300" ry="420"/>
+      <ellipse cx="256" cy="800" rx="120" ry="460"/>
+    </g>
+  </g>
+</svg>
