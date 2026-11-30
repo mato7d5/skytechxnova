@@ -4,8 +4,8 @@
 #   cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH=<Qt6>/msvc2022_64
 #   cmake --build build
 #
-# The executable expects its catalogue folder at ../data relative to the
-# working directory (the folder containing the executable).
+# The executable expects its catalogue folder at ./data relative to the
+# working directory.
 
 cmake_minimum_required(VERSION 3.21)
 
@@ -20,6 +20,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 option(SKYTECH_BUILD_PLUGINS "Build the DSO catalogue plugins" ON)
 option(SKYTECH_BUILD_ASCOM "Build the ASCOM telescope plugin (needs Qt ActiveQt / AxContainer)" OFF)
 option(SKYTECH_BUILD_RADIOTEL_TEST "Build the radio telescope test tool (needs Qt SerialPort)" OFF)
+option(COPY_QT_LIBS "Copy the required Qt runtime libraries next to the executable" OFF)
+
+if(COPY_QT_LIBS AND NOT WIN32)
+    message(FATAL_ERROR "COPY_QT_LIBS is supported only on Windows")
+endif()
 
 find_package(Qt6 6.2 REQUIRED COMPONENTS
     Core Gui Widgets Network Xml Sql PrintSupport Multimedia Charts Qml)
