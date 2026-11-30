@@ -281,6 +281,16 @@ if(WIN32)
     get_target_property(_qmake Qt6::qmake IMPORTED_LOCATION)
     get_filename_component(_qtbin "${_qmake}" DIRECTORY)
     find_program(WINDEPLOYQT windeployqt HINTS "${_qtbin}")
+    if(COPY_QT_LIBS)
+        if(NOT WINDEPLOYQT)
+            message(FATAL_ERROR "COPY_QT_LIBS is ON, but windeployqt was not found")
+        endif()
+        add_custom_command(TARGET skytechx_nova POST_BUILD
+            COMMAND "${WINDEPLOYQT}" --no-translations
+                --$<IF:$<CONFIG:Debug>,debug,release>
+                "$<TARGET_FILE:skytechx_nova>"
+            COMMENT "Copying Qt runtime libraries next to skytechx_nova")
+    endif()
     if(WINDEPLOYQT)
         add_custom_target(deploy
             COMMAND "${WINDEPLOYQT}" --no-translations $<TARGET_FILE:skytechx_nova>
