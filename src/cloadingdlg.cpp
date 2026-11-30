@@ -105,6 +105,28 @@ void CLoadingDlg::paintEvent(QPaintEvent *)
   QPainter p(this);
 
   p.drawPixmap(0, 0, *m_logo);
+
+  // authors (one per line, right aligned under the tagline)
+  const QStringList authors =
+  {
+    QString::fromUtf8("© " SK_ORIGINAL_YEARS " " SK_ORIGINAL_AUTHOR).replace('-', QChar(0x2013)),
+    QString::fromUtf8("© 2026 " SK_AUTHOR),
+  };
+
+  QFont font = p.font();
+  font.setPixelSize(11);
+  p.setFont(font);
+  p.setPen(QColor(125, 139, 174));
+  p.setRenderHint(QPainter::TextAntialiasing, true);
+
+  const int lineHeight = 15;
+  QRect rc(0, 208 - lineHeight * authors.count(), width() - 20, lineHeight);
+
+  for (const QString &author : authors)
+  {
+    p.drawText(rc, Qt::AlignRight | Qt::AlignVCenter, author);
+    rc.translate(0, lineHeight);
+  }
 }
 
 void CLoadingDlg::sigProgress(int val)

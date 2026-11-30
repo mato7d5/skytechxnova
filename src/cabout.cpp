@@ -50,6 +50,36 @@ CAbout::CAbout(QWidget *parent) :
   ui->setupUi(this);
   setFixedWidth(width());
 
+  // header image with authors (one per line)
+  {
+    QPixmap logo(":/res/skytech_about.png");
+    QPainter p(&logo);
+
+    const QStringList authors =
+    {
+      QString::fromUtf8("© " SK_ORIGINAL_YEARS " " SK_ORIGINAL_AUTHOR).replace('-', QChar(0x2013)),
+      QString::fromUtf8("© 2026 " SK_AUTHOR),
+    };
+
+    QFont font = p.font();
+    font.setPixelSize(11);
+    p.setFont(font);
+    p.setPen(QColor(125, 139, 174));
+    p.setRenderHint(QPainter::TextAntialiasing, true);
+
+    const int lineHeight = 13;
+    QRect rc(35, 101 - lineHeight * authors.count(), logo.width() - 35, lineHeight);
+
+    for (const QString &author : authors)
+    {
+      p.drawText(rc, Qt::AlignLeft | Qt::AlignVCenter, author);
+      rc.translate(0, lineHeight);
+    }
+
+    p.end();
+    ui->label->setPixmap(logo);
+  }
+
   QString winVer;
 
 #if defined(_MSC_VER)
