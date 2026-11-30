@@ -2,12 +2,12 @@
 This file is part of SkytechX Nova, a fork of SkytechX.
 
 Original author (SkytechX):
-  Copyright (C) 2013-2018 Pavel Mráz
-  <http://www.skytechx.eu>, <https://github.com/PavelMr/skytechx>
+    Copyright (C) 2013-2018 Pavel Mráz
+    <http://www.skytechx.eu>, <https://github.com/PavelMr/skytechx>
 
 Author of SkytechX Nova:
-  Copyright (C) 2026 Martin Mančuška <martin@martin-in.space>
-  and SkytechX Nova contributors
+    Copyright (C) 2026 Martin Mančuška <martin@martin-in.space>
+    and SkytechX Nova contributors
 
 SkytechX Nova is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -37,41 +37,37 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  bool    bIsTitle;
-  bool    bBold;
-  QString label;
-  QString value;
-  QString toolTip1;
-  QString toolTip2;
-  bool    extInfo;
+    QString label;
+    QString value;
+    QString toolTip1;
+    QString toolTip2;
+    bool    bIsTitle;
+    bool    bBold;
+    bool    extInfo;
 } ofiTextItem_t;
 
 typedef struct
 {
-  int                     type;      // MO_xxx
-  qint64                  par1;
-  qint64                  par2;
-
-  QString                 id;        // gallery/note id name
-  QString                 simbad;    // simbad  id
-  QString                 title;
-  QList <ofiTextItem_t>   tTextItem;
-  radec_t                 radec;     // at J2000
-  double                  zoomFov;
-
-  double                  riseJD;
-  double                  transitJD;
-  double                  setJD;
-  int                     rtsType;
-
-  double                  jd;
-
-  mapObj_t                mapObj;
+    QString                 id;        // gallery/note id name
+    QString                 simbad;    // simbad  id
+    QString                 title;
+    QList <ofiTextItem_t>   tTextItem; 
+    radec_t                 radec;     // at J2000
+    mapObj_t                mapObj;
+    qint64                  par1;
+    qint64                  par2;
+    double                  zoomFov;
+    double                  riseJD;
+    double                  transitJD;
+    double                  setJD;
+    double                  jd;
+    int                     type;      // MO_xxx
+    int                     rtsType;
 } ofiItem_t;
 
 class CObjFillInfo : public QObject
 {
-  Q_OBJECT    
+    Q_OBJECT    
 
 public:
     CObjFillInfo();
