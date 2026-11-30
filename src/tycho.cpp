@@ -103,7 +103,7 @@ QString CTycho::getGreekString(int i)
 
 void CTycho::loadHD_SAO()
 {
-  SkFile f("../data/stars/sao/sao_hd.dat");
+  SkFile f("./data/stars/sao/sao_hd.dat");
 
   if (!f.open(SkFile::ReadOnly))
   {
@@ -137,7 +137,7 @@ void CTycho::loadHD_SAO()
 bool CTycho::load()
 ///////////////////
 {
-  SkFile f("../data/stars/tycho/tycho2.dat");
+  SkFile f("./data/stars/tycho/tycho2.dat");
 
   if (!f.open(SkFile::ReadOnly))
   {

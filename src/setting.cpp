@@ -498,7 +498,7 @@ bool setLoad(QString name, setting_t *set)
   set->map.star.glowAlpha = readVal("map.star.glowAlpha", 1.0, tMap).toFloat();
   set->map.star.varsFromFov = readVal("map.star.varsFromFov", D2R(25), tMap).toDouble();
   set->map.star.showVarLabels = readVal("map.star.showVarLabels", true, tMap).toBool();
-  set->map.starBitmapName = readVal("map.starBitmapName", "../data/stars/bitmaps/stars2.png", tMap).toString();  
+  set->map.starBitmapName = readVal("map.starBitmapName", "./data/stars/bitmaps/stars2.png", tMap).toString();  
 
 
   // horizon
@@ -652,7 +652,7 @@ bool setLoad(QString name, setting_t *set)
   set->map.constellation.bnd.style = readVal("map.constellation.bnd.style", (int)Qt::DotLine, tMap).toInt();
   set->map.constellation.bnd.width = readVal("map.constellation.bnd.width", 1, tMap).toInt();
 
-  set->map.constellation.linesFile = readVal("map.constellation.linesFile", "../data/constellation/default.lin", tMap).toString();
+  set->map.constellation.linesFile = readVal("map.constellation.linesFile", "./data/constellation/default.lin", tMap).toString();
   set->map.constellation.language = readVal("map.constellation.language", "", tMap).toString();
   set->map.constellation.longNames = readVal("map.constellation.longNames", false, tMap).toBool();
   set->map.constellation.showNames = readVal("map.constellation.showNames", true, tMap).toBool();
@@ -915,7 +915,7 @@ void setNightConfig(void)
 {    
   g_nightConfig = true;
   qssStyle = g_pApp->styleSheet();
-  g_pApp->setStyleSheet(readAllFile("../data/styles/night.qss"));  
+  g_pApp->setStyleSheet(readAllFile("./data/styles/night.qss"));  
 }
 
 
@@ -938,7 +938,7 @@ void setPrintConfig(void)
   // earth shadow
   g_skSet.map.es.color = dred;
 
-  g_skSet.map.starBitmapName = "../data/stars/bitmaps/print.png";
+  g_skSet.map.starBitmapName = "./data/stars/bitmaps/print.png";
   g_skSet.map.star.starSizeFactor = 0;
   cStarRenderer.open(g_skSet.map.starBitmapName);
 

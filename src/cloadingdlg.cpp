@@ -130,7 +130,7 @@ void CLoadingDlg::slotLoad()
     qFatal("Cannot find moon image!!!");
   }
 
-  loadConstelNonLatinNames("../data/constellation/" + g_skSet.map.constellation.language);
+  loadConstelNonLatinNames("./data/constellation/" + g_skSet.map.constellation.language);
 
   qDebug() << "L1";
   //constLoad();
@@ -189,8 +189,8 @@ void CLoadingDlg::slotLoad()
   background.loadBackground(g_horizonName);
 
   sigProgress(10);
-  //cLunarFeatures.load("../data/moon/moon.dat");
-  cLunarFeatures.load("../data/moon/features.csv");
+  //cLunarFeatures.load("./data/moon/moon.dat");
+  cLunarFeatures.load("./data/moon/features.csv");
 
   sigProgress(11);
   loadTracking();

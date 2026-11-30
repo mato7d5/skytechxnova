@@ -61,7 +61,7 @@ CSelTelePlug::CSelTelePlug(QWidget *parent) :
       break;
   }
 
-  QDir dir("../data/plugins/telescope/", "*.dll");
+  QDir dir("./data/plugins/telescope/", "*.dll");
   dir.setFilter(QDir::Files);
   QFileInfoList list = dir.entryInfoList();
 

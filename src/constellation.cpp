@@ -189,7 +189,7 @@ static void constLoadBoundaries(void)
 /////////////////////////////////////
 {
   // read constelation boundaries ra/dec
-  SkFile f("../data/constellation/constel.def");
+  SkFile f("./data/constellation/constel.def");
   if (f.open(SkFile::ReadOnly))
   {
     int tmp;
@@ -208,7 +208,7 @@ static void constLoadNames(void)
 ////////////////////////////////
 {
   // read constelation names
-  SkFile f("../data/constellation/constel.nam");
+  SkFile f("./data/constellation/constel.nam");
   if (f.open(SkFile::ReadOnly | SkFile::Text))
   {
     int         i = 0;
@@ -319,7 +319,7 @@ static void constLoadBoundLines(void)
 /////////////////////////////////////
 {
   // read constellation boundaries
-  SkFile f("../data/constellation/constel.bnd");
+  SkFile f("./data/constellation/constel.bnd");
   if (f.open(SkFile::ReadOnly))
   {
     f.read((char *)&numConstelNBnd, sizeof(qint32));

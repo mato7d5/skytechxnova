@@ -1,4 +1,4 @@
-# SAC deep-sky catalogue plugin (loaded from ../data/plugins/dso/)
+# SAC deep-sky catalogue plugin (loaded from ./data/plugins/dso/)
 qt_add_plugin(sac_plugin SHARED sac.cpp sac.h)
 
 if(CMAKE_SIZEOF_VOID_P EQUAL 8)

@@ -377,7 +377,7 @@ void CSetting::setValues()
 
   CStarRenderer sr;
 
-  QDir dir("../data/stars/bitmaps/", "*.png");
+  QDir dir("./data/stars/bitmaps/", "*.png");
   dir.setFilter(QDir::Files);
   QFileInfoList list = dir.entryInfoList();
   ui->comboBox->clear();
@@ -568,7 +568,7 @@ void CSetting::setValues()
 
   ui->pushButton_53->setColor(set.map.measurePoint.color);
 
-  QDir dir2("../data/constellation/", "*.lin");
+  QDir dir2("./data/constellation/", "*.lin");
   dir2.setFilter(QDir::Files);
   QFileInfoList list2 = dir2.entryInfoList();
 
@@ -998,7 +998,7 @@ void CSetting::apply()
   g_skSet.map.constellation.language = ui->cb_con_names->currentData().toString();
   g_skSet.map.constellation.longNames = ui->cb_con_names->currentIndex() == 1;
   constLinesLoad(g_skSet.map.constellation.linesFile);
-  loadConstelNonLatinNames("../data/constellation/" + g_skSet.map.constellation.language);
+  loadConstelNonLatinNames("./data/constellation/" + g_skSet.map.constellation.language);
   g_skSet.map.constellation.showNames = ui->checkBox_24->isChecked();
 
   // solar system
@@ -2167,7 +2167,7 @@ void CSetting::applyGamepad()
 
 void CSetting::fillConstNames()
 {
-  QDir dir("../data/constellation/", "*.dat");
+  QDir dir("./data/constellation/", "*.dat");
   dir.setFilter(QDir::Files);
   QFileInfoList list = dir.entryInfoList();
 
@@ -2409,7 +2409,7 @@ void CSetting::on_pushButton_61_clicked()
 
 void CSetting::on_toolButton_clicked()
 {
-  QString fileName = QFileDialog::getOpenFileName(this, tr("Select file"), "../data/planets", "Images (*.png *.jpg)");
+  QString fileName = QFileDialog::getOpenFileName(this, tr("Select file"), "./data/planets", "Images (*.png *.jpg)");
 
   if (!fileName.isEmpty())
   {

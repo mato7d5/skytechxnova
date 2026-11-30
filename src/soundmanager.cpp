@@ -47,12 +47,12 @@ SoundManager::~SoundManager()
 
 void SoundManager::init()
 {
-  registerSound(MC_ZOOM, "../data/sounds/zoom.wav");
-  registerSound(MC_CONNECT, "../data/sounds/connect.wav");
-  registerSound(MC_DISCONNECT, "../data/sounds/disconnect.wav");
-  registerSound(MC_ERROR, "../data/sounds/error.wav");
-  registerSound(MC_NOTIFICATION, "../data/sounds/notification.wav");
-  registerSound(MC_BEEP, "../data/sounds/beep.wav");
+  registerSound(MC_ZOOM, "./data/sounds/zoom.wav");
+  registerSound(MC_CONNECT, "./data/sounds/connect.wav");
+  registerSound(MC_DISCONNECT, "./data/sounds/disconnect.wav");
+  registerSound(MC_ERROR, "./data/sounds/error.wav");
+  registerSound(MC_NOTIFICATION, "./data/sounds/notification.wav");
+  registerSound(MC_BEEP, "./data/sounds/beep.wav");
 
   configure();
 }

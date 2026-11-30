@@ -41,14 +41,14 @@ void loadQSSStyle(const QString &fileName)
 
   if (fileName.isEmpty())
   {
-    path = set.value("qss_style", "../data/styles/normal.qss").toString();
+    path = set.value("qss_style", "./data/styles/normal.qss").toString();
   }
   else
   {
     path = fileName;
   }
 
-  QString str = readAllFile(path).replace("url(","url(" + QString("../data/styles/"));
+  QString str = readAllFile(path).replace("url(","url(" + QString("./data/styles/"));
   g_pApp->setStyleSheet(str);
 }
 
@@ -59,7 +59,7 @@ CStyleSel::CStyleSel(QWidget *parent) :
 {
   ui->setupUi(this);
 
-  QDir dir("../data/styles/", "*.qss");
+  QDir dir("./data/styles/", "*.qss");
   dir.setFilter(QDir::Files);
   QFileInfoList list = dir.entryInfoList();
 

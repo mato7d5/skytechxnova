@@ -103,7 +103,7 @@ QString GCVS::getTypeDesc(const QString &type)
 
 void GCVS::load()
 {
-  QFile fi("../data/stars/variables/vars.dat");
+  QFile fi("./data/stars/variables/vars.dat");
 
   if (!fi.open(QFile::ReadOnly))
   {

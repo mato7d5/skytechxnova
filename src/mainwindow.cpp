@@ -5604,7 +5604,7 @@ void MainWindow::on_lv_quickInfo_customContextMenuRequested(const QPoint &pos)
 void MainWindow::on_pushButton_8_clicked()
 {
   QString name = QFileDialog::getSaveFileName(this, tr("Save File"),
-                                    "../data/constellation/untitled.lin",
+                                    "./data/constellation/untitled.lin",
                                     tr("Skytech const. lines (*.lin)"));
   if (name.isEmpty())
     return;

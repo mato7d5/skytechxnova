@@ -44,7 +44,7 @@ CEarthMapView::CEarthMapView(QWidget *parent) :
   setCursor(Qt::CrossCursor);
   setMouseTracking(true);
 
-  QFile fo("../data/maps/world_country.dat");
+  QFile fo("./data/maps/world_country.dat");
   if (fo.open(QFile::ReadOnly))
   {
     QDataStream ds(&fo);

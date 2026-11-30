@@ -53,7 +53,7 @@ CMake options:
 
 Translations: `lupdate.bat [build-dir]`, or the targets `update_translations` (runs lupdate on `english.ts`, `cesky.ts` and `slovensky.ts`) and `release_translations_in_tree` (regenerates the `.qm` files). The program loads the `.qm` files at run time from the `languages` folder next to the `bin` folder (`cmake --install` puts them there).
 
-At startup the program reads its catalogues from the `data` folder located next to the folder containing the executable (`../data`).
+At startup the program reads its catalogues from `./data` relative to the working directory.
 
 ## User data
 

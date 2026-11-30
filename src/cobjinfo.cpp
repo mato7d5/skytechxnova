@@ -133,7 +133,7 @@ void CObjInfo::init(CMapView *map, const mapView_t *view, const mapObj_t *obj)
 
     CXMLSimpleMapParser parser;
 
-    parser.begin(readAllFile("../data/planets/" + CAstro::getFileName(m_infoItem.par1) + ".xml"));
+    parser.begin(readAllFile("./data/planets/" + CAstro::getFileName(m_infoItem.par1) + ".xml"));
 
     QString str = "<table>\n";
 

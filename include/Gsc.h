@@ -38,7 +38,7 @@ License text: COPYING (in the source tree),
 #include "skcore.h"
 #include "cgscreg.h"
 
-#define FN_GSCMAINFILE  "../data/stars/gsc/gsc12.dat"
+#define FN_GSCMAINFILE  "./data/stars/gsc/gsc12.dat"
 
 typedef unsigned char BYTE;
 

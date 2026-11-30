@@ -96,19 +96,19 @@ bool CPlanetRenderer::load()
   m_ring[1] = createRing(40);
   m_ring[2] = createRing(60);
 
-  m_bmp[PT_SUN] = new QImage("../data/planets/sun.jpg");
-  m_bmp[PT_MERCURY] = new QImage("../data/planets/mercury.jpg");
-  m_bmp[PT_VENUS] = new QImage("../data/planets/venus.jpg");
-  m_bmp[PT_MARS] = new QImage("../data/planets/mars.png");
-  m_bmp[PT_JUPITER] = new QImage("../data/planets/jupiter.jpg");
-  m_bmp[PT_SATURN] = new QImage("../data/planets/saturn.jpg");
-  m_bmp[PT_URANUS] = new QImage("../data/planets/uranus.jpg");
-  m_bmp[PT_NEPTUNE] = new QImage("../data/planets/neptune.jpg");
+  m_bmp[PT_SUN] = new QImage("./data/planets/sun.jpg");
+  m_bmp[PT_MERCURY] = new QImage("./data/planets/mercury.jpg");
+  m_bmp[PT_VENUS] = new QImage("./data/planets/venus.jpg");
+  m_bmp[PT_MARS] = new QImage("./data/planets/mars.png");
+  m_bmp[PT_JUPITER] = new QImage("./data/planets/jupiter.jpg");
+  m_bmp[PT_SATURN] = new QImage("./data/planets/saturn.jpg");
+  m_bmp[PT_URANUS] = new QImage("./data/planets/uranus.jpg");
+  m_bmp[PT_NEPTUNE] = new QImage("./data/planets/neptune.jpg");
 
   reloadMoonTexture();
 
-  QImage *satRing_a = new QImage("../data/planets/saturn_ring_alpha.jpg");
-  QImage *satRing = new QImage("../data/planets/saturn_ring.jpg");
+  QImage *satRing_a = new QImage("./data/planets/saturn_ring_alpha.jpg");
+  QImage *satRing = new QImage("./data/planets/saturn_ring.jpg");
 
   satRing->setAlphaChannel(*satRing_a);
 
@@ -117,11 +117,11 @@ bool CPlanetRenderer::load()
   delete satRing;
   delete satRing_a;
 
-  m_bmpMoon[0] = new QImage("../data/planets/moons/io.png");
-  m_bmpMoon[1] = new QImage("../data/planets/moons/europa.png");
-  m_bmpMoon[2] = new QImage("../data/planets/moons/ganymede.png");
-  m_bmpMoon[3] = new QImage("../data/planets/moons/callisto.png");
-  m_bmpMoon[4] = new QImage("../data/planets/moons/titan.png");
+  m_bmpMoon[0] = new QImage("./data/planets/moons/io.png");
+  m_bmpMoon[1] = new QImage("./data/planets/moons/europa.png");
+  m_bmpMoon[2] = new QImage("./data/planets/moons/ganymede.png");
+  m_bmpMoon[3] = new QImage("./data/planets/moons/callisto.png");
+  m_bmpMoon[4] = new QImage("./data/planets/moons/titan.png");
 
   m_init = true;
 
@@ -145,7 +145,7 @@ void CPlanetRenderer::reloadMoonTexture()
   }
   else
   {
-    m_bmp[PT_MOON] = new QImage("../data/planets/moon2k.png");
+    m_bmp[PT_MOON] = new QImage("./data/planets/moon2k.png");
   }
 }
 
