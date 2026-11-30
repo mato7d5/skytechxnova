@@ -36,7 +36,7 @@ License text: COPYING (in the source tree),
 #define _BUILD_YEAR_     2026
 
 #define SK_APP_NAME      "SkytechX Nova"
-#define SK_VERSION       "0.1.0"
+#define SK_VERSION       "0.1.0 Beta"
 #define SK_COPYRIGHT     "Copyright (C) 2026 SkytechX Nova contributors"
 #define SK_AUTHOR        "Martin Mančuška"
 #define SK_AUTHOR_EMAIL  "martin@martin-in.space"
