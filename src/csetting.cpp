@@ -100,7 +100,6 @@ CSetting::CSetting(QWidget *parent, int tab) :
 
     // autosave
     ui->checkBox_7->setChecked(g_autoSave.tracking);
-    ui->checkBox_8->setChecked(g_autoSave.events);
     ui->checkBox_9->setChecked(g_autoSave.drawing);  
     ui->checkBox_10->setChecked(g_showZoomBar);
 
@@ -1276,7 +1275,6 @@ void CSetting::on_pushButton_clicked()
 {
     // autosave
     g_autoSave.tracking = ui->checkBox_7->isChecked();
-    g_autoSave.events = ui->checkBox_8->isChecked();
     g_autoSave.drawing = ui->checkBox_9->isChecked();
     g_autoSave.mapPosition = ui->rb_pos_last->isChecked();
 

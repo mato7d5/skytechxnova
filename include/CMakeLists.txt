@@ -75,8 +75,6 @@ target_sources(skytechx_nova PRIVATE
     cgalery.h
     cdb.h
     ctychosearch.h
-    ceventsearch.h
-    ceventprogdlg.h
     ccomdlg.h
     ccomedit.h
     cobjtracking.h
@@ -178,8 +176,6 @@ target_sources(skytechx_nova PRIVATE
     skserver.h
     astcomdowntypedlg.h
     skprogressdialog.h
-    cskeventdocdialog.h
-    skeventdocument.h
     cchartdialog.h
     chistogram.h
     cmeteorshower.h

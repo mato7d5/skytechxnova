@@ -32,8 +32,6 @@ target_sources(skytechx_nova PRIVATE
     csatevents.ui
     cgalery.ui
     ctychosearch.ui
-    ceventsearch.ui
-    ceventprogdlg.ui
     ccomdlg.ui
     ccomedit.ui
     cobjtracking.ui
@@ -89,7 +87,6 @@ target_sources(skytechx_nova PRIVATE
     cplanetsize.ui
     cadvsearch.ui
     astcomdowntypedlg.ui
-    cskeventdocdialog.ui
     cchartdialog.ui
     choreditorwidget.ui
     hipspropertiesdialog.ui

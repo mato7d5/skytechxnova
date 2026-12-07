@@ -164,7 +164,6 @@ CMapView::CMapView(QWidget *parent) :
     //grabKeyboard();
 
     g_autoSave.drawing = settings.value("saving/drawing", true).toBool();
-    g_autoSave.events = settings.value("saving/events", true).toBool();
     g_autoSave.tracking = settings.value("saving/tracking", true).toBool();
     g_autoSave.mapPosition = settings.value("saving/mapPosition", true).toBool();
 
@@ -1234,7 +1233,6 @@ void CMapView::saveSetting()
     settings.setValue("delta_t/delta_t_alg", m_mapView.deltaTAlg);
 
     settings.setValue("saving/drawing", g_autoSave.drawing);
-    settings.setValue("saving/events", g_autoSave.events);
     settings.setValue("saving/tracking", g_autoSave.tracking);
     settings.setValue("saving/mapPosition", g_autoSave.mapPosition);
 

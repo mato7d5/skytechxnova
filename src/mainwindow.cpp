@@ -119,8 +119,6 @@ License text: COPYING (in the source tree),
 #include "soundmanager.h"
 #include "cdssdlg.h"
 #include "skserver.h"
-#include "skeventdocument.h"
-#include "cskeventdocdialog.h"
 #include "skiconutils.h"
 #include "choreditorwidget.h"
 #include "hipsrenderer.h"
@@ -494,96 +492,6 @@ MainWindow::MainWindow(QWidget *parent) :
     g1->addButton(ui->tb_m10);
 
     ui->tb_m1->setChecked(true);
-
-    // event info ///////////////////////////////////
-
-    // load events
-    if (g_autoSave.events)
-    {
-        SkFile f(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/events/events.dat");
-        if (f.open(SkFile::ReadOnly))
-        {
-            QDataStream ds(&f);
-            ds.setVersion(QDataStream::Qt_5_6);
-            int count;
-            uint id;
-
-            ds >> id;
-            ds >> count;
-            if (id == EVENT_HEADER_ID)
-            {
-                for (int i = 0; i < count; i++)
-                {
-                    event_t *e = new event_t;
-
-                    ds >> e->type;
-                    ds >> e->vis;
-                    ds >> e->jd;
-                    ds >> e->id;
-                    ds >> e->geoHash;
-                    ds >> e->locationName;
-                    ds >> e->geocentric;
-
-                    f.read((char *)&e->event_u, sizeof(e->event_u));
-
-                    tEventList.append(e);
-                }
-            }
-        }
-    }
-
-    QStandardItemModel *model;
-    model = new QStandardItemModel(0, 3);
-
-    model->setHeaderData(0, Qt::Horizontal, tr("Date"));
-    model->setHeaderData(1, Qt::Horizontal, tr("Event"));
-    model->setHeaderData(2, Qt::Horizontal, tr("Location"));
-
-    ui->treeView_2->setModel(model);
-    ui->treeView_2->setRootIsDecorated(false);
-    ui->treeView_2->header()->resizeSection(0, 80);
-    ui->treeView_2->header()->resizeSection(1, 100);
-    ui->treeView_2->header()->resizeSection(2, 0);
-
-    m_evNames[EVT_ELONGATION] = tr("Max. elongation of ");
-    m_evNames[EVT_OPPOSITION] = tr("Opposition of ");
-    m_evNames[EVT_CONJUCTION] = tr("Conjunction of ");
-    m_evNames[EVT_SOLARECL] = tr("Solar eclipse");
-    m_evNames[EVT_SUNTRANSIT] = tr("Transit of ");
-    m_evNames[EVT_OCCULTATION] = tr("Occultation of ");
-    m_evNames[EVT_LUNARECL] = tr("Lunar eclipse");
-    m_evNames[EVT_BIG_MOON] = tr("Biggest Moon");
-
-    ui->comboBox->addItem(tr("Show all events"), -1);
-    for (int i = 0; i < 8; i++)
-        ui->comboBox->addItem(m_evNames[i], i);
-
-    ui->comboBox_2->addItem(tr("All events"), -1);
-    ui->comboBox_2->addItem(tr("Not visible"), EVV_NONE);
-    ui->comboBox_2->addItem(tr("Partial visible"), EVV_PARTIAL);
-    ui->comboBox_2->addItem(tr("Full visisble"), EVV_FULL);
-
-    connect(ui->treeView_2->selectionModel(), SIGNAL( selectionChanged( const QItemSelection &, const QItemSelection & ) ),
-            this, SLOT( slotSelectionChangedEI( const QItemSelection &, const QItemSelection & )));
-
-    model = new QStandardItemModel(0, 3);
-
-    model->setHeaderData(0, Qt::Horizontal, tr("Date"));
-    model->setHeaderData(1, Qt::Horizontal, tr("Time"));
-    model->setHeaderData(2, Qt::Horizontal, tr("Desc."));
-
-    ui->treeView_3->setModel(model);
-    ui->treeView_3->setRootIsDecorated(false);
-    ui->treeView_3->header()->resizeSection(0, 60);
-    ui->treeView_3->header()->resizeSection(1, 60);
-    ui->treeView_3->header()->resizeSection(2, 100);
-
-    auto sh1 = new QShortcut(QKeySequence(Qt::Key_Delete), ui->treeView_2, 0, 0,  Qt::WidgetShortcut);
-    connect(sh1, SIGNAL(activated()), this, SLOT(slotDeleteEI()));
-
-    connect(ui->checkBox_3, SIGNAL(toggled(bool)), ui->checkBox_2, SLOT(setEnabled(bool)));
-
-    refillEI();
 
     // lunar features tab  /////////////////////////////////////////////////////
 
@@ -1335,19 +1243,19 @@ void MainWindow::keyPressEvent(QKeyEvent *e)
 
     if (e->key() == Qt::Key_I)
     {
-        ui->toolBox->setCurrentIndex(0);
+        ui->toolBox->setCurrentWidget(ui->page1);
         return;
     }
 
     if (e->key() == Qt::Key_T)
     {
-        ui->toolBox->setCurrentIndex(4);
+        ui->toolBox->setCurrentWidget(ui->page_6);
         return;
     }
 
     if (e->key() == Qt::Key_L)
     {
-        ui->toolBox->setCurrentIndex(6);
+        ui->toolBox->setCurrentWidget(ui->page_moon);
         return;
     }
 
@@ -1492,36 +1400,6 @@ void MainWindow::saveAndExit()
     if (g_autoSave.drawing)
         drawingSave();
 
-    if (g_autoSave.events)
-    { // save events
-        SkFile f(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/events/events.dat");
-        if (f.open(SkFile::WriteOnly))
-        {
-            QDataStream ds(&f);
-            ds.setVersion(QDataStream::Qt_5_6);
-            int count = tEventList.count();
-            uint id = EVENT_HEADER_ID;
-
-            ds << id;
-            ds << count;
-
-            for (int i = 0; i < count; i++)
-            {
-                event_t *e = tEventList[i];
-
-                ds << e->type;
-                ds << e->vis;
-                ds << e->jd;
-                ds << e->id;
-                ds << e->geoHash;
-                ds << e->locationName;
-                ds << e->geocentric;
-
-                f.write((char *)&e->event_u, sizeof(e->event_u));
-            }
-        }
-    }
-
     CAstro::releaseJPLEphems();
 
     qDebug() << "exiting";
@@ -1548,479 +1426,6 @@ bool MainWindow::eventFilter(QObject *obj, QEvent *event)
     }
 
     return QObject::eventFilter(obj, event);
-}
-
-///////////////////////////
-// refill event info
-void MainWindow::refillEI()
-///////////////////////////
-{
-    int j = 0;
-    int lastRow = -1;
-    int types;
-    int vis;
-
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_2->model();
-    QModelIndexList lastSel = ui->treeView_2->selectionModel()->selectedIndexes();
-    QModelIndex     index;
-
-    if (lastSel.count() > 0)
-    {
-        lastRow = lastSel.at(0).row();
-    }
-
-    types = ui->comboBox->itemData(ui->comboBox->currentIndex()).toInt();
-    vis = ui->comboBox_2->itemData(ui->comboBox_2->currentIndex()).toInt();
-
-    model->removeRows(0, model->rowCount());
-
-    for (int i = 0; i < tEventList.count(); i++)
-    {
-        event_t *e = tEventList[i];
-
-        if (e->type == types || types == -1)
-        {
-            if (e->vis == vis || vis == -1)
-            {
-                QColor col;
-                if (i % 2)
-                {
-                    col = ui->treeView_2->palette().alternateBase().color();
-                }
-                else
-                {
-                    col = ui->treeView_2->palette().base().color();
-                }
-
-                col.setRed(qMax(col.red() - 32, 0));
-                col.setBlue(qMax(col.blue() - 32, 0));
-
-                bool bLastSearch;
-                QStandardItem *item = new QStandardItem;
-
-                if (i >= tEventList.count() - nLastEventCount)
-                    bLastSearch = true;
-                else
-                    bLastSearch = false;
-
-                QString str;
-
-                if (e->type == EVT_SOLARECL || e->type == EVT_LUNARECL || e->type == EVT_BIG_MOON)
-                    str = m_evNames[e->type];
-                else
-                if (e->type == EVT_SUNTRANSIT)
-                    str = m_evNames[e->type] + cAstro.getName(e->event_u.sunTransit_u.id);
-                else
-                if (e->type == EVT_CONJUCTION)
-                {
-                    str = m_evNames[e->type];
-                    for (int j = 0; j < e->event_u.conjuction_u.idCount; j++)
-                    {
-                        str += cAstro.getName(e->event_u.conjuction_u.idList[j]);
-                        if (j < e->event_u.conjuction_u.idCount - 2)
-                        {
-                            str += ", ";
-                        }
-                        else
-                        if (j < e->event_u.conjuction_u.idCount - 1)
-                        {
-                            str += tr(" and ");
-                        }
-                    }
-                }
-                else
-                    str = m_evNames[e->type] + cAstro.getName(e->id);
-
-                item->setText(getStrDate(tEventList[i]->jd, ui->widget->m_mapView.geo.tz));
-                if (bLastSearch)
-                {
-                    item->setData(col, Qt::BackgroundRole);
-                }
-                item->setData((qint64)e);
-                model->setItem(j, 0, item);
-
-                if (lastRow == i)
-                    index = item->index();
-
-                item = new QStandardItem;
-                item->setText(str);
-                if (bLastSearch)
-                {
-                    item->setData(col, Qt::BackgroundRole);
-                }
-                model->setItem(j, 1, item);
-
-                item = new QStandardItem;
-                if (e->geocentric)
-                    item->setText(tr("Geocentric"));
-                else
-                    item->setText(e->locationName);
-                if (bLastSearch)
-                {
-                    item->setData(col, Qt::BackgroundRole);
-                }
-                model->setItem(j, 2, item);
-                j++;
-            }
-        }
-    }
-
-    if (lastRow != -1)
-    {
-        ui->treeView_2->selectionModel()->select(index, QItemSelectionModel::Select | QItemSelectionModel::Rows);
-    }
-}
-
-////////////////////////////////////////////
-QString MainWindow::getEventDesc(event_t *e)
-////////////////////////////////////////////
-{
-    double tz = ui->widget->m_mapView.geo.tz;
-    QString str;
-
-    switch (e->type)
-    {
-    case EVT_ELONGATION:
-        if (e->event_u.elongation_u.elong < 0)
-            str = tr("Max. west elongation is ") + getStrDegDF(fabs(e->event_u.elongation_u.elong));
-        else
-            str = tr("Max. east elongation is ") + getStrDegDF(fabs(e->event_u.elongation_u.elong));
-        break;
-
-    case EVT_OPPOSITION:
-        str = QString(tr("Size : %1\"  R = %2 AU")).arg(e->event_u.opposition_u.size, 0, 'f', 2).arg(e->event_u.opposition_u.R, 0, 'f', 2);
-        break;
-
-    case EVT_SUNTRANSIT:
-        str = (tr("Begin : ") + getStrTime(e->event_u.sunTransit_u.c1, tz) + tr(", end : ") + getStrTime(e->event_u.sunTransit_u.c2, tz));
-        break;
-
-    case EVT_OCCULTATION:
-        str = (tr("Begin : ") + getStrTime(e->event_u.moonOcc_u.c1, tz) + tr(", end : ") + getStrTime(e->event_u.moonOcc_u.c2, tz));
-        break;
-
-    case EVT_CONJUCTION:
-        str = (QString(tr("Distance : %1")).arg(getStrDegDF(e->event_u.conjuction_u.dist)));
-        break;
-
-    case EVT_BIG_MOON:
-        str = QString(tr("Moon distance : %1 E.radii")).arg(e->event_u.bigMoon_u.R);
-        break;
-
-    case EVT_LUNARECL:
-        if (e->event_u.lunarEcl_u.type == EVLE_PARTIAL_PENUMBRA)
-            str = (tr("Partial penumbral lunar eclipse"));
-        else
-        if (e->event_u.lunarEcl_u.type == EVLE_FULL_PENUMBRA)
-            str = (tr("Penumbral lunar eclipse"));
-        else
-        if (e->event_u.lunarEcl_u.type == EVLE_PARTIAL_UMBRA)
-            str = (tr("Partial umbral lunar eclipse"));
-        else
-        if (e->event_u.lunarEcl_u.type == EVLE_FULL_UMBRA)
-            str = (tr("Total lunar eclipse"));
-        break;
-
-    case EVT_SOLARECL:
-        if (e->event_u.solarEcl_u.type == EVE_FULL)
-        {
-            str = (tr("Total solar eclipse. Dur : ") + QString("%1").arg(getStrTime(0.5 + (e->event_u.solarEcl_u.i2 - e->event_u.solarEcl_u.i1) ,0)) +
-                   QString(tr(" Mag. %1")).arg(e->event_u.solarEcl_u.mag, 0, 'f', 3));
-        }
-        else
-        if (e->event_u.solarEcl_u.type == EVE_PARTIAL)
-            str = (tr("Partial solar eclipse") + QString(tr(" Mag. %1")).arg(e->event_u.solarEcl_u.mag, 0, 'f', 3));
-        else
-            str = (tr("Annular (ring) solar eclipse. Dur : ") + QString("%1").arg(getStrTime(0.5 + (e->event_u.solarEcl_u.i2 - e->event_u.solarEcl_u.i1) ,0)) +
-                   QString(tr(" Mag. %1")).arg(e->event_u.solarEcl_u.mag, 0, 'f', 3));
-        break;
-    }
-    return(str);
-}
-
-
-
-///////////////////////////////////////////////////////////////////////
-void MainWindow::fillEventInfo(event_t *e, QString title, bool /*warning*/)
-///////////////////////////////////////////////////////////////////////
-{
-    CAstro a;
-    orbit_t o;
-    mapView_t view = ui->widget->m_mapView;
-    double jd, ra, dec, zoom;
-    double tz = ui->widget->m_mapView.geo.tz;
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_3->model();
-    QList<QStandardItem *> tList;
-
-    model->removeRows(0, model->rowCount());
-
-    int old = g_geocentric;
-    g_geocentric = e->geocentric;
-
-    ui->label_9->setText(tr("Current event : ") + title);
-
-    if (e->type == EVT_ELONGATION ||
-            e->type == EVT_OPPOSITION ||
-            e->type == EVT_BIG_MOON)
-    {
-        view.jd = e->jd;
-        a.setParam(&view);
-        a.calcPlanet(e->id, &o);
-
-        jd = e->jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = D2R(2);
-
-        tList = createEIRow(e, getStrDate(e->jd, tz), getStrTime(e->jd, tz), getEventDesc(e), jd, ra, dec, zoom);
-        model->appendRow(tList);
-    }
-    else
-    if (e->type == EVT_CONJUCTION)
-    {
-        orbit_t o;
-        view.jd = e->jd;
-        a.setParam(&view);
-        QList <radec_t> list;
-
-        for (int i = 0; i < e->event_u.conjuction_u.idCount; i++)
-        {
-            a.calcPlanet(e->event_u.conjuction_u.idList[i], &o);
-            list.append(o.lRD);
-        }
-
-        //a.calcPlanet(e->conjuction_u.id0, &o0);
-        //a.calcPlanet(e->conjuction_u.id1, &o1);
-
-        jd = e->jd;
-        radec_t center;
-
-        getRDCenter(&center, list);
-
-        ra = center.Ra;
-        dec = center.Dec;
-
-        //ra = atan2(sin(o0.lRD.Ra) + sin(o1.lRD.Ra), cos(o0.lRD.Ra) + cos(o1.lRD.Ra));
-        //dec = atan2(sin(o0.lRD.Dec) + sin(o1.lRD.Dec), cos(o0.lRD.Dec) + cos(o1.lRD.Dec));
-        zoom = getOptObjFov(R2D(e->event_u.conjuction_u.dist / 2), R2D(e->event_u.conjuction_u.dist / 2) * 2);
-
-        tList = createEIRow(e, getStrDate(e->jd, tz), getStrTime(e->jd, tz), getEventDesc(e), jd, ra, dec, zoom);
-        model->appendRow(tList);
-    }
-    else
-    if (e->type == EVT_SUNTRANSIT)
-    {
-        view.jd = e->event_u.sunTransit_u.c1;
-        a.setParam(&view);
-        a.calcPlanet(e->event_u.sunTransit_u.id, &o);
-
-        jd = view.jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-        tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("First contact"), jd, ra, dec, zoom);
-        model->appendRow(tList);
-
-        /////////////////////////////////////////
-
-        if (e->event_u.sunTransit_u.i1 != -1)
-        {
-            view.jd = e->event_u.sunTransit_u.i1;
-            a.setParam(&view);
-            a.calcPlanet(e->event_u.sunTransit_u.id, &o);
-
-            jd = view.jd;
-            ra = o.lRD.Ra;
-            dec = o.lRD.Dec;
-            zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-            tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("First inner contact"), jd, ra, dec, zoom);
-            model->appendRow(tList);
-        }
-
-        view.jd = e->jd;
-        a.setParam(&view);
-        a.calcPlanet(e->event_u.sunTransit_u.id, &o);
-
-        jd = view.jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-        tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("Greatest transit"), jd, ra, dec, zoom);
-        model->appendRow(tList);
-
-        if (e->event_u.sunTransit_u.i2 != -1)
-        {
-            view.jd = e->event_u.sunTransit_u.i2;
-            a.setParam(&view);
-            a.calcPlanet(e->event_u.sunTransit_u.id, &o);
-
-            jd = view.jd;
-            ra = o.lRD.Ra;
-            dec = o.lRD.Dec;
-            zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-            tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("Last inner contact"), jd, ra, dec, zoom);
-            model->appendRow(tList);
-        }
-
-        view.jd = e->event_u.sunTransit_u.c2;
-        a.setParam(&view);
-        a.calcPlanet(e->event_u.sunTransit_u.id, &o);
-
-        jd = view.jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-        tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("Last contact"), jd, ra, dec, zoom);
-        model->appendRow(tList);
-    }
-    else
-    if (e->type == EVT_OCCULTATION)
-    {
-        view.jd = e->event_u.moonOcc_u.c1;
-        a.setParam(&view);
-        a.calcPlanet(e->event_u.moonOcc_u.id, &o);
-
-        jd = view.jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-        tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("First contact"), jd, ra, dec, zoom);
-        model->appendRow(tList);
-
-        /////////////////////////////////////////
-
-        if (e->event_u.moonOcc_u.i1 != -1)
-        {
-            view.jd = e->event_u.moonOcc_u.i1;
-            a.setParam(&view);
-            a.calcPlanet(e->event_u.moonOcc_u.id, &o);
-
-            jd = view.jd;
-            ra = o.lRD.Ra;
-            dec = o.lRD.Dec;
-            zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-            tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("First inner contact"), jd, ra, dec, zoom);
-            model->appendRow(tList);
-        }
-
-        view.jd = e->jd;
-        a.setParam(&view);
-        a.calcPlanet(e->event_u.moonOcc_u.id, &o);
-
-        jd = view.jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-        tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("Greatest occultation"), jd, ra, dec, zoom);
-        model->appendRow(tList);
-
-        if (e->event_u.moonOcc_u.i2 != -1)
-        {
-            view.jd = e->event_u.moonOcc_u.i2;
-            a.setParam(&view);
-            a.calcPlanet(e->event_u.moonOcc_u.id, &o);
-
-            jd = view.jd;
-            ra = o.lRD.Ra;
-            dec = o.lRD.Dec;
-            zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-            tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("Last inner contact"), jd, ra, dec, zoom);
-            model->appendRow(tList);
-        }
-
-        view.jd = e->event_u.moonOcc_u.c2;
-        a.setParam(&view);
-        a.calcPlanet(e->event_u.moonOcc_u.id, &o);
-
-        jd = view.jd;
-        ra = o.lRD.Ra;
-        dec = o.lRD.Dec;
-        zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-        tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), tr("Last contact"), jd, ra, dec, zoom);
-        model->appendRow(tList);
-    }
-    else
-    if (e->type == EVT_LUNARECL)
-    {
-        double jds[7] = {e->event_u.lunarEcl_u.p1,
-                         e->event_u.lunarEcl_u.u1,
-                         e->event_u.lunarEcl_u.u2,
-                         e->jd,
-                         e->event_u.lunarEcl_u.u3,
-                         e->event_u.lunarEcl_u.u4,
-                         e->event_u.lunarEcl_u.p4};
-
-        QString names[7] = {tr("P1 : Beginning of the penumbral eclipse"),
-                            tr("U1 : Beginning of the partial eclipse"),
-                            tr("U2 : Beginning of the total eclipse"),
-                            tr("Greatest eclipse"),
-                            tr("U3 : End of the total eclipse"),
-                            tr("U4 : End of the partial eclipse"),
-                            tr("P4 : End of the penumbral eclipse")};
-
-        for (int i = 0; i < 7; i++)
-        {
-            if (jds[i] != -1)
-            {
-                view.jd = jds[i];
-                a.setParam(&view);
-                a.calcPlanet(PT_MOON, &o);
-
-                jd = view.jd;
-                ra = o.lRD.Ra;
-                dec = o.lRD.Dec;
-                zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-                tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), names[i], jd, ra, dec, zoom);
-                model->appendRow(tList);
-            }
-        }
-    }
-    else
-    if (e->type == EVT_SOLARECL)
-    {
-        double jds[5] = {e->event_u.solarEcl_u.c1,
-                         e->event_u.solarEcl_u.i1,
-                         e->jd,
-                         e->event_u.solarEcl_u.i2,
-                         e->event_u.solarEcl_u.c2};
-
-        QString names[5] = {tr("First contact"),
-                            tr("Second contact"),
-                            tr("Greatest eclipse"),
-                            tr("Third contact"),
-                            tr("Last contact")};
-
-        for (int i = 0; i < 5; i++)
-        {
-            if (jds[i] != -1)
-            {
-                view.jd = jds[i];
-                a.setParam(&view);
-                a.calcPlanet(PT_MOON, &o);
-
-                jd = view.jd;
-                ra = o.lRD.Ra;
-                dec = o.lRD.Dec;
-                zoom = getOptObjFov(o.sx / 3600., o.sy / 3600.);
-
-                tList = createEIRow(e, getStrDate(jd, tz), getStrTime(jd, tz), names[i], jd, ra, dec, zoom);
-                model->appendRow(tList);
-            }
-        }
-    }
-
-    g_geocentric = old;
 }
 
 /////////////////////////////////////////////////
@@ -2064,31 +1469,6 @@ void MainWindow::lfGetParam(lfParam_t *lfp)
         if (item->checkState() == Qt::Checked)
             lfp->filter |= (1 << i);
     }
-}
-
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-QList<QStandardItem *> MainWindow::createEIRow(event_t *e, QString c1, QString c2, QString c3, QVariant jd, QVariant ra, QVariant dec, QVariant zoom)
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-{
-    QStandardItem *item0 = new QStandardItem;
-    QStandardItem *item1 = new QStandardItem;
-    QStandardItem *item2 = new QStandardItem;
-
-    item0->setText(c1);
-    item0->setData(jd, Qt::UserRole + 1);
-    item0->setData(ra, Qt::UserRole + 2);
-    item0->setData(dec, Qt::UserRole + 3);
-    item0->setData(zoom, Qt::UserRole + 4);
-    item0->setData((qint64)e, Qt::UserRole + 5);
-
-    item1->setText(c2);
-    item2->setText(c3);
-
-    QList <QStandardItem *> tList;
-    tList << item0 << item1 << item2;
-
-    return(tList);
 }
 
 
@@ -3727,64 +3107,6 @@ void MainWindow::slotTimeUpdate()
     }
 }
 
-///////////////////////////////////////////////////////////////////////////////////////
-void MainWindow::slotSelectionChangedEI(const QItemSelection &, const QItemSelection &)
-///////////////////////////////////////////////////////////////////////////////////////
-{
-    double tz = ui->widget->m_mapView.geo.tz;
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_2->model();
-    QModelIndexList il = ui->treeView_2->selectionModel()->selectedIndexes();
-
-    if (il.count() == 0)
-    {
-        ui->lineEdit->setText("");
-        ui->lineEdit_2->setText("");
-        ui->lineEdit_3->setText("");
-        return;
-    }
-    QStandardItem *item = model->itemFromIndex(il.at(0));
-    event_t *e = (event_t *)item->data().toLongLong();
-
-    if (e->geoHash != ui->widget->m_mapView.geo.hash)
-    {   
-        ui->treeView_3->setStyleSheet("color : red");
-        ui->label_10->setText(tr("Location was changed! Result may by inaccurate!"));    
-    }
-    else
-    {    
-        ui->treeView_3->setStyleSheet("");
-        ui->label_10->setText("");   
-    }
-
-    ui->lineEdit->setText(getStrTime(e->jd, tz));
-
-    if (e->vis == EVV_NONE) ui->lineEdit_2->setText(tr("None"));
-    else
-    if (e->vis == EVV_PARTIAL) ui->lineEdit_2->setText(tr("Partial"));
-    else
-    if (e->vis == EVV_FULL) ui->lineEdit_2->setText(tr("Full"));
-
-    ui->lineEdit_3->setText(getEventDesc(e));
-}
-
-///////////////////////////////
-void MainWindow::slotDeleteEI()
-///////////////////////////////
-{
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_2->model();
-    QModelIndexList il = ui->treeView_2->selectionModel()->selectedIndexes();
-
-    if (il.count() == 0)
-        return;
-
-    QStandardItem *item = model->itemFromIndex(il.at(0));
-    event_t *e = (event_t *)item->data().toLongLong();
-
-    model->removeRow(item->row());
-    tEventList.removeAll(e);
-    delete e;
-}
-
 /////////////////////////////////////////////////////////////////////////
 void MainWindow::slotDataChange(const QModelIndex &, const QModelIndex &)
 /////////////////////////////////////////////////////////////////////////
@@ -4069,112 +3391,6 @@ void MainWindow::on_actionStar_in_Tycho_catalogue_triggered()
 
         ui->widget->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, D2R(5));
     }
-}
-
-///////////////////////////////////////////////////
-void MainWindow::on_actionSearch_events_triggered()
-///////////////////////////////////////////////////
-{
-    CEventSearch dlg(this, &ui->widget->m_mapView);
-
-    dlg.exec();
-
-    refillEI();
-    ui->toolBox->setCurrentIndex(2);
-}
-
-////////////////////////////////////////////////////////
-void MainWindow::on_comboBox_2_currentIndexChanged(int )
-////////////////////////////////////////////////////////
-{
-    refillEI();
-}
-
-//////////////////////////////////////////////////////
-void MainWindow::on_comboBox_currentIndexChanged(int )
-//////////////////////////////////////////////////////
-{
-    refillEI();
-}
-
-//////////////////////////////////////////////////////////////////////
-void MainWindow::on_treeView_2_doubleClicked(const QModelIndex &index)
-//////////////////////////////////////////////////////////////////////
-{
-    bool warning = false;
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_2->model();
-    QStandardItem *item = model->item(index.row(), 0);
-    QStandardItem *item1 = model->item(index.row(), 1);
-
-    event_t *e = (event_t *)item->data().toLongLong();
-
-    /*
-    if (e->geoHash != ui->widget->m_mapView.geo.hash)
-    {
-      warning = true;
-    }
-    */
-
-    // qDebug("hash = %llu / %llu", e->geoHash, ui->widget->m_mapView.geo.hash);
-
-    fillEventInfo(e, item1->text(), warning);
-
-    m_currentEvent = *e;
-    bool enabled = e->type == EVT_SOLARECL || e->type == EVT_SUNTRANSIT || e->type == EVT_LUNARECL || e->type == EVT_OCCULTATION;
-    ui->pushButton_36->setEnabled(enabled);
-}
-
-////////////////////////////////////////////////////////////////
-void MainWindow::on_treeView_3_clicked(const QModelIndex &index)
-////////////////////////////////////////////////////////////////
-{
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_3->model();
-    QStandardItem *item = model->item(index.row(), 0);
-
-    double jd = item->data(Qt::UserRole + 1).toDouble();
-    double ra = item->data(Qt::UserRole + 2).toDouble();
-    double dec = item->data(Qt::UserRole + 3).toDouble();
-    double zoom = item->data(Qt::UserRole + 4).toDouble();
-    event_t *e = (event_t *)item->data(Qt::UserRole + 5).toLongLong();
-
-    ui->textEdit->setText("");
-
-    double azm, alt;
-    CAstro a;
-    orbit_t o;
-    mapView_t v = ui->widget->m_mapView;
-
-    v.jd = jd;
-    a.setParam(&v); 
-
-    a.calcPlanet(PT_SUN, &o);
-    ui->textEdit->append(tr("Sun altitude : ") + getStrDeg(o.lAlt));
-
-    a.calcPlanet(PT_MOON, &o);
-    ui->textEdit->append(tr("Moon altitude : ") + getStrDeg(o.lAlt));
-
-    ui->textEdit->append("");
-
-    switch (e->type)
-    {
-    case EVT_OPPOSITION:
-    case EVT_ELONGATION:
-        a.convRD2AARef(ra, dec, &azm, &alt);
-        ui->textEdit->append(tr("Object altitude : ") + getStrDeg(alt));
-        break;
-
-    case EVT_CONJUCTION:
-        a.convRD2AARef(ra, dec, &azm, &alt);
-        ui->textEdit->append(tr("Altitude of the center conjunctions : ") + getStrDeg(alt));
-        break;
-    }
-
-    ui->widget->m_mapView.jd = jd;
-    if (ui->checkBox_3->isChecked())
-        ui->widget->centerMap(ra, dec, ui->checkBox_2->isChecked() ? zoom : CM_UNDEF);
-    else
-        ui->widget->repaintMap();
-    ui->widget->setFocus();
 }
 
 
@@ -4676,22 +3892,6 @@ void MainWindow::on_actionPolaris_Hour_Angle_triggered()
     CPolarisHourAngle dlg(this, &ui->widget->m_mapView);
 
     dlg.exec();
-}
-
-
-void MainWindow::on_treeView_2_clicked(const QModelIndex &/*index*/)
-{
-
-}
-
-
-// delete all events
-void MainWindow::on_pushButton_10_clicked()
-{
-    QStandardItemModel *model = (QStandardItemModel *)ui->treeView_2->model();
-
-    model->removeRows(0, model->rowCount());
-    tEventList.clear();
 }
 
 void MainWindow::on_actionTime_lapse_toggled(bool arg1)
@@ -5620,11 +4820,6 @@ void MainWindow::on_actionFinder_FOV_triggered()
     }
 }
 
-void MainWindow::on_pushButton_23_clicked()
-{
-    on_actionSearch_events_triggered();
-}
-
 void MainWindow::on_pushButton_28_clicked()
 {
     ui->widget->addFov(1, ui->dbsb_mul->value());
@@ -5833,16 +5028,6 @@ void MainWindow::on_actionGeocentric_triggered(bool checked)
     g_quickInfoForced = true;
     g_forcedRecalculate = true;
     repaintMap();
-}
-
-void MainWindow::on_pushButton_36_clicked()
-{
-    SkEventDocument *event = new SkEventDocument(&m_currentEvent, &ui->widget->m_mapView);
-    CSkEventDocDialog dlg(this, event);
-
-    dlg.exec();
-
-    delete event;
 }
 
 void MainWindow::on_cb_extInfo_toggled(bool checked)
@@ -6131,8 +5316,7 @@ void MainWindow::updateLunarInfo(const QString &desc, double lon, double lat, bo
 
 bool MainWindow::isLunarInfoTab()
 {
-    // NOTE: toolbox index to enum
-    return ui->toolBox->currentIndex() == 6;
+    return ui->toolBox->currentWidget() == ui->page_moon;
 }
 
 void MainWindow::on_pushButton_37_clicked()

@@ -57,7 +57,6 @@ void CDownload::beginBkImage(QString &url, QString &fileName)
     connect(&manager, SIGNAL(finished(QNetworkReply*)), this, SLOT(slotDownloadFinished(QNetworkReply*)));
     connect(this, SIGNAL(sigError(QString)), pcMainWnd, SLOT(slotDownloadError(QString)));
 
-    pcMainWnd->setToolBoxPage(1);
     g_statusBar->setDownloadStatus(true);
 }
 

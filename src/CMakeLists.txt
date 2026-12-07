@@ -80,8 +80,6 @@ set(SKYTECH_SOURCES
     cgalery.cpp
     cdb.cpp
     ctychosearch.cpp
-    ceventsearch.cpp
-    ceventprogdlg.cpp
     ccomdlg.cpp
     ccomedit.cpp
     cobjtracking.cpp
@@ -178,8 +176,6 @@ set(SKYTECH_SOURCES
     skserver.cpp
     astcomdowntypedlg.cpp
     skprogressdialog.cpp
-    cskeventdocdialog.cpp
-    skeventdocument.cpp
     cchartdialog.cpp
     chistogram.cpp
     cmeteorshower.cpp

@@ -36,7 +36,8 @@ License text: COPYING (in the source tree),
 #include "ctristatebutton.h"
 #include "cmultiprogress.h"
 #include "clineeditcomp.h"
-#include "ceventsearch.h"
+#include "cmapview.h"
+#include "castro.h"
 #include "clunarfeatures.h"
 #include "ctimewidget.h"
 #include "ctimedialog.h"
@@ -117,16 +118,10 @@ protected:
     void closeEvent(QCloseEvent *);
     bool eventFilter(QObject *obj, QEvent *event);
 
-    void refillEI();
-    QString getEventDesc(event_t *e);
-    void fillEventInfo(event_t *e, QString title, bool warning);
     bool exitQuestion();
-
-    QList <QStandardItem *> createEIRow(event_t *e, QString c1, QString c2, QString c3, QVariant jd, QVariant ra, QVariant dec, QVariant zoom);
 
     bool            m_noChangeFilterIndex;
     bool            m_checkVerForced;
-    QString         m_evNames[8];
     QSpinBox       *m_timeMul;
     CLineEditComp  *m_search;
     QSpinBox       *m_timeLapseMul;
@@ -351,16 +346,6 @@ private slots:
 
     void on_actionStar_in_Tycho_catalogue_triggered();
 
-    void on_actionSearch_events_triggered();
-
-
-    void on_comboBox_2_currentIndexChanged(int index);
-
-    void on_comboBox_currentIndexChanged(int index);
-
-    void on_treeView_2_doubleClicked(const QModelIndex &index);
-
-    void on_treeView_3_clicked(const QModelIndex &index);
 
     void on_actionAntialiasing_triggered(bool checked);
 
@@ -435,10 +420,6 @@ private slots:
     void on_actionBilinear_interpolation_triggered(bool checked);
 
     void on_actionPolaris_Hour_Angle_triggered();
-
-    void on_treeView_2_clicked(const QModelIndex &index);
-
-    void on_pushButton_10_clicked();
 
     void on_actionTime_lapse_toggled(bool arg1);
 
@@ -565,8 +546,6 @@ private slots:
 
     void on_actionBinocular_triggered();
 
-    void on_pushButton_23_clicked();
-
     void on_pushButton_28_clicked();
 
     void on_pushButton_29_clicked();
@@ -614,8 +593,6 @@ private slots:
     void on_actionSlew_telescope_to_screen_center_triggered();
 
     void on_actionGeocentric_triggered(bool checked);
-
-    void on_pushButton_36_clicked();
 
     void on_cb_extInfo_toggled(bool checked);
 
@@ -697,7 +674,6 @@ private:
     Ui::MainWindow *ui;
     CDSOCatalogue *m_DSOCatalogueDlg;
     CDSSCurveWidget *m_curve;
-    event_t m_currentEvent;
     QMenu *m_HIPSMenu;
     QAction *m_actionHIPSNone;
     QString m_HIPSTmpUrl;
@@ -732,8 +708,6 @@ public slots:
     void slotGrid3(void);
     void slotRealTime(void);
     void slotRealTimeLapse(void);
-    void slotSelectionChangedEI( const QItemSelection &, const QItemSelection & );
-    void slotDeleteEI(void);
     void slotDataChange(const QModelIndex &, const QModelIndex &);
     void slotDrawingChange(bool bEdited, bool isEmpty);
     void slotTimeUpdate(void);
