@@ -284,10 +284,6 @@ MainWindow::MainWindow(QWidget *parent) :
   connect(ui->spinBox_f21, SIGNAL(valueChanged(int)), this, SLOT(slotFilterChanged()));
   connect(ui->spinBox_f22, SIGNAL(valueChanged(int)), this, SLOT(slotFilterChanged()));
 
-  m_pcDSSProg = ui->dss_prog;
-
-  connect(ui->treeView, SIGNAL(customContextMenuRequested(QPoint)), this, SLOT(onTreeViewDSSContextMenuRequested(QPoint)));
-
   m_bRealTime = false;
   m_bRealTimeLapse = false;
   connect(&m_realTimer, SIGNAL(timeout()), this, SLOT(slotRealTime()));
@@ -316,7 +312,6 @@ MainWindow::MainWindow(QWidget *parent) :
   connect(ui->dockTime, SIGNAL(visibilityChanged(bool)), this, SLOT(slotTimeVis(bool)));
   connect(ui->dockTele, SIGNAL(visibilityChanged(bool)), this, SLOT(slotTeleVis(bool)));
   connect(ui->dockTimeDialog, SIGNAL(visibilityChanged(bool)), this, SLOT(slotTimeDialogVis(bool)));
-  connect(m_dockHistogram, SIGNAL(visibilityChanged(bool)), this, SLOT(slotHistogramVis(bool)));      
 
   ui->dockWidget->setWindowTitle(tr("Sidebar"));
   ui->lv_quickInfo->init(ui->toolBox);
@@ -500,27 +495,6 @@ MainWindow::MainWindow(QWidget *parent) :
 
   ui->tb_m1->setChecked(true);
 
-  // DSS widget
-  CLFModel *model2 = new CLFModel(0, 3);
-
-  model2->setHeaderData(0, Qt::Horizontal, tr("Name"));
-  model2->setHeaderData(1, Qt::Horizontal, tr("Size"));
-  model2->setHeaderData(2, Qt::Horizontal, tr("File Size"));
-
-  ui->treeView->setModel(model2);
-  ui->treeView->setRootIsDecorated(false);
-  ui->treeView->header()->resizeSection(0, 150);
-  ui->treeView->header()->resizeSection(1, 50);
-  ui->treeView->header()->resizeSection(2, 100);  
-
-  connect(ui->treeView->model(), SIGNAL(dataChanged(const QModelIndex&, const QModelIndex&)),
-          this, SLOT(slotDSSChange(const QModelIndex&, const QModelIndex&)));
-
-  connect(ui->treeView->selectionModel(), SIGNAL(currentChanged(QModelIndex,QModelIndex)), SLOT(slotDSSChange(QModelIndex, QModelIndex)));
-
-  QShortcut *sh1 = new QShortcut(QKeySequence(Qt::Key_Delete), ui->treeView, 0, 0,  Qt::WidgetShortcut);
-  connect(sh1, SIGNAL(activated()), this, SLOT(slotDeleteDSSItem()));
-
   // event info ///////////////////////////////////
 
   // load events
@@ -604,7 +578,7 @@ MainWindow::MainWindow(QWidget *parent) :
   ui->treeView_3->header()->resizeSection(1, 60);
   ui->treeView_3->header()->resizeSection(2, 100);
 
-  sh1 = new QShortcut(QKeySequence(Qt::Key_Delete), ui->treeView_2, 0, 0,  Qt::WidgetShortcut);
+  auto sh1 = new QShortcut(QKeySequence(Qt::Key_Delete), ui->treeView_2, 0, 0,  Qt::WidgetShortcut);
   connect(sh1, SIGNAL(activated()), this, SLOT(slotDeleteEI()));
 
   connect(ui->checkBox_3, SIGNAL(toggled(bool)), ui->checkBox_2, SLOT(setEnabled(bool)));
@@ -854,8 +828,6 @@ MainWindow::MainWindow(QWidget *parent) :
   ui->actionAsterism->setChecked(g_showAsterism);
   ui->actionDSO_Shapes->setChecked(g_showDSOShapes);
   ui->actionShow_Hide_VO_Catalogue->setChecked(g_showVO);
-  ui->checkBox->setChecked(!g_showDSOShapes);
-  ui->checkBox->setEnabled(g_showDSOShapes);
   ui->actionDSO_Shapes->setEnabled(g_showDSO);
   ui->actionMilkyway->setChecked(g_showMW);
   ui->actionShow_Hide_shading_planet->setChecked(g_showSP);
@@ -911,7 +883,6 @@ MainWindow::MainWindow(QWidget *parent) :
   //ui->verticalLayout_9->update();
 
   cDSO.applyNameFilter();
-  restoreDSSList();
 
   setTitle();
 
@@ -1153,129 +1124,6 @@ void MainWindow::slotStatusBarDoubleClick(int id)
       on_actionPosition_triggered();
       break;
   }
-}
-
-void MainWindow::onTreeViewDSSContextMenuRequested(QPoint pos)
-{
-  QList<QAction *> actions;
-
-  QModelIndex index = ui->treeView->indexAt(pos);
-  QStandardItemModel *m = (QStandardItemModel *)ui->treeView->model();
-  QAction *edit;
-  QAction *ren;
-  QAction *info;
-  QAction *download;
-  QAction *copy;
-
-  if (index.isValid())
-  {
-    int listIndex = getCurDSS();
-
-    if (bkImg.m_tImgList[listIndex].type == BKT_CUSTOM)
-    {
-      edit = new QAction(tr("Edit ") + index.model()->index(index.row(), 0).data().toString(), this);
-      edit->setData(index);
-      actions.append(edit);
-    }
-
-    if (bkImg.m_tImgList[listIndex].type != BKT_CUSTOM)
-    {
-      ren = new QAction(tr("Rename ") + index.model()->index(index.row(), 0).data().toString(), this);
-      ren->setData(index);
-      actions.append(ren);
-
-      info = new QAction(tr("Show FITS header"), this);
-      info->setData(index);
-      actions.append(info);
-    }
-
-    download = new QAction(tr("Download new DSS from same location"), this);
-    download->setData(index);
-    actions.append(download);
-
-    copy = new QAction(tr("Copy image to clipboard"), this);
-    copy->setData(index);
-    actions.append(copy);
-  }
-
-  if (actions.count() > 0)
-  {
-    QAction *selected = QMenu::exec(actions, ui->treeView->mapToGlobal(pos));
-
-    if (selected == ren)
-    {
-      QModelIndex index = selected->data().toModelIndex();
-
-      QModelIndex index1 = index.model()->index(index.row(), 0);
-      QStandardItem *item = m->itemFromIndex(index1);
-
-      CTextSel dlg(this, tr("Rename"), 64, item->text());
-
-      if (dlg.exec() == DL_OK)
-      {
-        if (!dlg.m_text.endsWith(".fits", Qt::CaseInsensitive))
-        {
-          dlg.m_text += ".fits";
-        }
-
-        QFile f(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/dssfits/" + item->text());
-        if (f.rename(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/dssfits/" + dlg.m_text))
-        {
-          item->setText(dlg.m_text);
-          int index = getCurDSS();
-          CFits *fit = (CFits *)bkImg.m_tImgList[index].ptr;
-          fit->m_name = dlg.m_text;
-        }
-        else
-        {
-          msgBoxError(this, tr("Cannot rename a file!!!"));
-        }
-      }
-    }
-    else
-    if (selected == info)
-    {
-      int index = getCurDSS();
-      CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-
-      DSSHeaderDialog  dlg(this, f->getHeader());
-
-      dlg.exec();
-    }
-    else
-    if (selected == download)
-    {
-      int index = getCurDSS();
-      CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-      double ra = f->m_ra;
-      double dec = f->m_dec;
-
-      precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
-
-      ui->widget->centerMap(ra, dec);
-      CDSSDlg dlg(this, ra, dec, ui->widget->m_mapView.jd);
-      dlg.exec();
-    }
-    else
-    if (selected == copy)
-    {
-      int index = getCurDSS();
-      CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-      QImage img = QImage(*f->getImage());
-      img = img.convertToFormat(QImage::Format_ARGB32);
-      QApplication::clipboard()->setImage(img);
-    }
-    else
-    if (selected == edit)
-    {
-      int index = getCurDSS();
-      CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-
-      bkImg.setEdit(f);
-      helpText = tr("Move, Rotate, Scale\nENTER/ESC - Done");
-    }
-  }
-  ui->widget->repaintMap();
 }
 
 void MainWindow::slotPluginError()
@@ -1544,8 +1392,6 @@ void MainWindow::on_action_Exit_2_triggered()
 void MainWindow::saveAndExit()
 //////////////////////////////
 {
-  saveDSSList();
-
   if (g_pTelePlugin != NULL)
   {
     g_pTelePlugin->disconnectDev(this, bParkTelescope);
@@ -2310,76 +2156,6 @@ void MainWindow::setToolBoxPage(int page)
   ui->toolBox->setCurrentIndex(page);
 }
 
-///////////////////////////////////////
-void MainWindow::updateDSS(bool refill)
-///////////////////////////////////////
-{
-  if (refill)
-  {
-    setToolBoxPage(1);
-
-    QStandardItemModel *m = (QStandardItemModel *)ui->treeView->model();
-
-    m->removeRows(0, m->rowCount());
-
-    for (int i = 0; i < bkImg.m_tImgList.count(); i++)
-    {
-      CFits *fit = (CFits *)bkImg.m_tImgList[i].ptr;
-
-      QStandardItem *item = new QStandardItem;
-      item->setText(bkImg.m_tImgList[i].fileName);
-      item->setCheckable(true);
-      item->setCheckState(bkImg.m_tImgList[i].bShow ? Qt::Checked : Qt::Unchecked);
-      item->setEditable(false);
-
-      m->setItem(i, 0, item);
-
-      item = new QStandardItem;
-      if (bkImg.m_tImgList[i].type == BKT_CUSTOM)
-      {
-        double d = anSep(fit->m_cor[0].Ra, fit->m_cor[0].Dec, fit->m_cor[2].Ra, fit->m_cor[2].Dec);
-        item->setText(QString("%1'").arg(R2D(d) * 60.0, 0, 'f', 1));
-      }
-      else
-      {
-        item->setText(QString("%1'").arg(R2D(bkImg.m_tImgList[i].size / sqrt(2.0)) * 60.0, 0, 'f', 1));
-      }
-      item->setEditable(false);
-      m->setItem(i, 1, item);
-
-      item = new QStandardItem;
-      item->setText(QString("%1 MB").arg(bkImg.m_tImgList[i].byteSize / 1024. / 1024., 0, 'f', 2));
-      item->setEditable(false);
-      m->setItem(i, 2, item);
-
-      ui->treeView->setCurrentIndex(m->index(i, 0));
-    }
-  }
-  ui->widget->repaintMap();
-
-  ui->label_5->setText(tr("Total size : ") + QString("%1 MB").arg(bkImg.m_totalSize / 1024. / 1024., 0, 'f', 2));
-
-  checkDSS();
-}
-
-///////////////////////////
-int MainWindow::getCurDSS()
-///////////////////////////
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-  if (model == NULL)
-    return(-1);
-
-  QModelIndexList il = ui->treeView->selectionModel()->selectedIndexes();
-
-  if (il.count() == 0)
-    return(-1);
-
-  QStandardItem *item = model->itemFromIndex(il.at(0));
-
-  return(item->row());
-}
-
 void MainWindow::slotVersionFinished(QNetworkReply *reply)
 {
   QString xml;
@@ -2439,101 +2215,12 @@ void MainWindow::slotVersionFinished(QNetworkReply *reply)
   reply->deleteLater();
 }
 
-///////////////////////////
-void MainWindow::checkDSS()
-///////////////////////////
-{
-  QStandardItemModel *m = (QStandardItemModel *)ui->treeView->model();
-  if (m == NULL)
-    return;  
-
-  ui->pushButton_15->setEnabled(m->rowCount() > 0);
-  ui->pushButton_13->setEnabled(m->rowCount() > 0);
-  ui->pushButton_14->setEnabled(m->rowCount() > 0);
-  ui->pushButton_dssC->setEnabled(m->rowCount() > 0);
-  ui->pushButton_dssCZ->setEnabled(m->rowCount() > 0);
-  ui->pushButton_dssDA->setEnabled(m->rowCount() > 0);
-  ui->pushButton_dss_all->setEnabled(m->rowCount() > 0);
-  ui->pushButton_dss_reset->setEnabled(m->rowCount() > 0);
-  ui->pushButton_dss_reset_all->setEnabled(m->rowCount() > 0);
-  ui->horizontalSlider_br->setEnabled(m->rowCount() > 0);
-  ui->horizontalSlider_con->setEnabled(m->rowCount() > 0);
-  ui->horizontalSlider_gm->setEnabled(m->rowCount() > 0);
-  ui->checkBox_inv->setEnabled(m->rowCount() > 0);
-  ui->cb_showDSS_FN->setEnabled(m->rowCount() > 0);
-  ui->checkBox_aa->setEnabled(m->rowCount() > 0);
-  ui->tb_filter->setEnabled(m->rowCount() > 0);
-  ui->tb_histogram->setEnabled(m->rowCount() > 0);
-
-  int i = getCurDSS();  
-
-  if (i >= 0)
-  {    
-    ui->horizontalSlider_br->setValue(bkImg.m_tImgList[i].param.brightness);   
-    ui->horizontalSlider_con->setValue(bkImg.m_tImgList[i].param.contrast);
-    ui->horizontalSlider_gm->setValue(bkImg.m_tImgList[i].param.gamma);
-    ui->checkBox_inv->setChecked(bkImg.m_tImgList[i].param.invert);
-    ui->checkBox_aa->setChecked(bkImg.m_tImgList[i].param.autoAdjust);
-    ui->spinBox_f00->setValue(bkImg.m_tImgList[i].param.matrix[0][0]);
-    ui->spinBox_f01->setValue(bkImg.m_tImgList[i].param.matrix[0][1]);
-    ui->spinBox_f02->setValue(bkImg.m_tImgList[i].param.matrix[0][2]);
-    ui->spinBox_f10->setValue(bkImg.m_tImgList[i].param.matrix[1][0]);
-    ui->spinBox_f11->setValue(bkImg.m_tImgList[i].param.matrix[1][1]);
-    ui->spinBox_f12->setValue(bkImg.m_tImgList[i].param.matrix[1][2]);
-    ui->spinBox_f20->setValue(bkImg.m_tImgList[i].param.matrix[2][0]);
-    ui->spinBox_f21->setValue(bkImg.m_tImgList[i].param.matrix[2][1]);
-    ui->spinBox_f22->setValue(bkImg.m_tImgList[i].param.matrix[2][2]);
-
-    int histogram[256];
-    CFits *fits = (CFits *)bkImg.m_tImgList[i].ptr;
-
-    CImageManip::getHistogram(fits->getImage(), histogram);
-    m_histogram->setData(histogram);
-    m_dockHistogram->setWindowTitle(tr("Histogram : ") + fits->m_name);
-  }
-
-  if (m->rowCount() > 0)
-  {
-    bool checked = ui->checkBox_aa->isChecked();
-    ui->horizontalSlider_br->setEnabled(!checked);
-    ui->horizontalSlider_con->setEnabled(!checked);
-    ui->horizontalSlider_gm->setEnabled(!checked);
-  }  
-}
-
 ///////////////////////////////////////////
 void MainWindow::setShapeInfo(QString info)
 ///////////////////////////////////////////
 {
   ui->label_shp_info->setText(info);
 }
-
-
-////////////////////////////////////
-void MainWindow::slotDeleteDSSItem()
-////////////////////////////////////
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-  if (model == NULL)
-    return;
-
-  QModelIndexList il = ui->treeView->selectionModel()->selectedIndexes();
-  if (il.count() == 0)
-    return;
-
-  int row = il.at(0).row();
-  QStandardItem *item = model->itemFromIndex(il.at(0));
-  int index = item->row();  
-
-  model->removeRow(row);
-  checkDSS();
-  updateDSS(false);
-
-  bkImg.deleteItem(index);
-
-  ui->widget->repaintMap();
-}
-
 
 ////////////////////////////////////////////
 void MainWindow::on_action_About_triggered()
@@ -2869,13 +2556,6 @@ void MainWindow::slotTimeDialogVis(bool vis)
   if (isMinimized())
     return;
   ui->actionTime_dialog->setChecked(vis);
-}
-
-void MainWindow::slotHistogramVis(bool vis)
-{
-  if (isMinimized())
-    return;
-  ui->tb_histogram->setChecked(vis);
 }
 
 void MainWindow::slotHIPSAdjustmentVis(bool vis)
@@ -3690,119 +3370,6 @@ void MainWindow::on_actionSetting_triggered()
   m_settingTab = 1;
 }
 
-///////////////////////////////////////////////////
-void MainWindow::on_actionOpen_DSS_file_triggered()
-///////////////////////////////////////////////////
-{
-
-}
-
-void MainWindow::restoreDSSList()
-{
-  if (!g_autoSave.dssImages)
-  {
-    return;
-  }
-
-  SkFile file(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/dssfits/last.dat");
-
-  QProgressDialog progress(tr("Loading DSS images.\nPlease wait..."), "", 0, 0, this);
-  progress.setWindowFlags(( progress.windowFlags() | Qt::CustomizeWindowHint) & ~Qt::WindowCloseButtonHint);
-  progress.setWindowModality(Qt::WindowModal);
-  progress.setMinimumDuration(0);
-  progress.setRange(0, 0);
-  progress.setValue(0);
-  progress.setCancelButton(NULL);
-  progress.show();  
-
-  if (file.open(QFile::ReadOnly | QFile::Text))
-  {    
-    QString     str;
-    QStringList list;
-    int i = 0;
-    do
-    {
-      QApplication::processEvents();
-      str = file.readLine();
-      if (str.isEmpty())
-      {
-        break;
-      }
-
-      list = str.split(";");
-      if (list.count() != 18)
-      {
-        continue;
-      }
-
-      if (bkImg.load(list[0], list[17].toInt()))
-      {
-         bkImg.m_tImgList[i].bShow = list[1].toInt();
-         bkImg.m_tImgList[i].param.autoAdjust = list[2].toInt();
-         bkImg.m_tImgList[i].param.brightness = list[3].toInt();
-         bkImg.m_tImgList[i].param.contrast = list[4].toInt();
-         bkImg.m_tImgList[i].param.gamma = list[5].toInt();
-         bkImg.m_tImgList[i].param.invert = list[6].toInt();
-         bkImg.m_tImgList[i].param.matrix[0][0] = list[7].toDouble();
-         bkImg.m_tImgList[i].param.matrix[0][1] = list[8].toDouble();
-         bkImg.m_tImgList[i].param.matrix[0][2] = list[9].toDouble();
-         bkImg.m_tImgList[i].param.matrix[1][0] = list[10].toDouble();
-         bkImg.m_tImgList[i].param.matrix[1][1] = list[11].toDouble();
-         bkImg.m_tImgList[i].param.matrix[1][2] = list[12].toDouble();
-         bkImg.m_tImgList[i].param.matrix[2][0] = list[13].toDouble();
-         bkImg.m_tImgList[i].param.matrix[2][1] = list[14].toDouble();
-         bkImg.m_tImgList[i].param.matrix[2][2] = list[15].toDouble();
-         bkImg.m_tImgList[i].param.useMatrix = list[16].toInt();
-         bkImg.m_tImgList[i].param.dlgSize = list[17].toInt();
-
-         i++;
-      }      
-    } while (1);
-  }
-
-  progress.close();
-
-  checkDSS();
-}
-
-void MainWindow::saveDSSList()
-{
-  if (!g_autoSave.dssImages)
-  {
-    return;
-  }
-
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-
-  SkFile file(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/dssfits/last.dat");
-  QTextStream ts(&file);
-
-  if (file.open(QFile::WriteOnly | QFile::Text))
-  {
-    for (int index = 0; index < model->rowCount(); index++)
-    {
-      ts << bkImg.m_tImgList[index].filePath << ";" <<
-            bkImg.m_tImgList[index].bShow << ";" <<
-            bkImg.m_tImgList[index].param.autoAdjust << ";" <<
-            bkImg.m_tImgList[index].param.brightness << ";" <<
-            bkImg.m_tImgList[index].param.contrast << ";" <<
-            bkImg.m_tImgList[index].param.gamma << ";" <<
-            bkImg.m_tImgList[index].param.invert << ";" <<
-            bkImg.m_tImgList[index].param.matrix[0][0] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[0][1] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[0][2] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[1][0] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[1][1] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[1][2] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[2][0] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[2][1] << ";" <<
-            bkImg.m_tImgList[index].param.matrix[2][2] << ";" <<
-            bkImg.m_tImgList[index].param.useMatrix << ";" <<
-            bkImg.m_tImgList[index].param.dlgSize << "\n";
-    }
-  }
-}
-
 void MainWindow::updateHomeLocation()
 {
 
@@ -4088,292 +3655,6 @@ void MainWindow::on_actionVery_slow_1000ms_triggered()
 }
 
 //////////////////////////////////////////////////////////////
-void MainWindow::on_treeView_clicked(const QModelIndex &index)
-//////////////////////////////////////////////////////////////
-{
-  if (!index.isValid())
-  {
-    return;
-  }
-
-  QStandardItemModel *m = (QStandardItemModel *)ui->treeView->model();
-
-  int i = m->itemFromIndex(index)->row();
-
-  if (m->itemFromIndex(index)->isCheckable())
-  {
-    if (m->itemFromIndex(index)->checkState() == Qt::Checked)
-      bkImg.m_tImgList[i].bShow = true;
-    else
-      bkImg.m_tImgList[i].bShow = false;
-  }
-
-  checkDSS();
-
-  ui->widget->repaintMap();
-}
-
-
-/////////////////////////////////////////////
-void MainWindow::on_pushButton_dssC_clicked()
-/////////////////////////////////////////////
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-  if (model == NULL)
-    return;
-
-  QModelIndexList il = ui->treeView->selectionModel()->selectedIndexes();
-  QStandardItem *item = model->itemFromIndex(il.at(0));
-  int index = item->row();
-
-  radec_t rd;
-
-  rd.Ra = bkImg.m_tImgList[index].rd.Ra;
-  rd.Dec = bkImg.m_tImgList[index].rd.Dec;
-
-  precess(&rd.Ra, &rd.Dec, JD2000, ui->widget->m_mapView.jd);
-
-  ui->widget->centerMap(rd.Ra, rd.Dec, CM_UNDEF);
-}
-
-
-//////////////////////////////////////////////
-void MainWindow::on_pushButton_dssCZ_clicked()
-//////////////////////////////////////////////
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-  if (model == NULL)
-    return;
-
-  QModelIndexList il = ui->treeView->selectionModel()->selectedIndexes();
-  QStandardItem *item = model->itemFromIndex(il.at(0));
-  int index = item->row();
-
-  double fov;
-
-  if (bkImg.m_tImgList[index].type == BKT_CUSTOM)
-  {
-    CFits *fit = (CFits *)bkImg.m_tImgList[index].ptr;
-    fov = 2 * anSep(fit->m_cor[0].Ra, fit->m_cor[0].Dec, fit->m_cor[2].Ra, fit->m_cor[2].Dec);
-  }
-  else
-  {
-     fov = bkImg.m_tImgList[index].size * 2;
-  }
-
-  radec_t rd;
-
-  rd.Ra = bkImg.m_tImgList[index].rd.Ra;
-  rd.Dec = bkImg.m_tImgList[index].rd.Dec;
-
-  precess(&rd.Ra, &rd.Dec, JD2000, ui->widget->m_mapView.jd);
-
-  ui->widget->centerMap(rd.Ra, rd.Dec, fov);
-}
-
-///////////////////////////////////////////////////////////////
-void MainWindow::on_horizontalSlider_br_valueChanged(int value)
-///////////////////////////////////////////////////////////////
-{
-  int index = getCurDSS();
-
-  bkImg.m_tImgList[index].param.brightness = value;
-
-  CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-  ui->widget->repaintMap();
-}
-
-////////////////////////////////////////////////////////////////
-void MainWindow::on_horizontalSlider_con_valueChanged(int value)
-////////////////////////////////////////////////////////////////
-{
-  int index = getCurDSS();
-
-  bkImg.m_tImgList[index].param.contrast = value;
-
-  CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-  ui->widget->repaintMap();
-}
-
-///////////////////////////////////////////////////////////////
-void MainWindow::on_horizontalSlider_gm_valueChanged(int value)
-///////////////////////////////////////////////////////////////
-{
-  int index = getCurDSS();
-
-  bkImg.m_tImgList[index].param.gamma = value;
-
-  CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-  ui->widget->repaintMap();
-}
-
-//////////////////////////////////////////////////////
-void MainWindow::on_checkBox_inv_clicked(bool checked)
-//////////////////////////////////////////////////////
-{
-  int index = getCurDSS();
-
-  bkImg.m_tImgList[index].param.invert = checked;
-
-  CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-  ui->widget->repaintMap();
-}
-
-/////////////////////////////////////////////////////
-void MainWindow::on_checkBox_aa_clicked(bool checked)
-/////////////////////////////////////////////////////
-{
-  int index = getCurDSS();
-
-  bkImg.m_tImgList[index].param.autoAdjust = checked;
-
-  CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-  ui->widget->repaintMap();
-
-  ui->horizontalSlider_br->setEnabled(!checked);
-  ui->horizontalSlider_con->setEnabled(!checked);
-  ui->horizontalSlider_gm->setEnabled(!checked);
-}
-
-//////////////////////////////////////////////////
-// reset DSS setting
-void MainWindow::on_pushButton_dss_reset_clicked()
-/////////////////////////////////////////////////
-{
-  int index = getCurDSS();
-
-  bkImg.m_tImgList[index].param.autoAdjust = false;
-  bkImg.m_tImgList[index].param.invert = false;
-  bkImg.m_tImgList[index].param.brightness = 0;
-  bkImg.m_tImgList[index].param.contrast = 100;
-  bkImg.m_tImgList[index].param.gamma = 150;
-  bkImg.m_tImgList[index].param.useMatrix = false;
-  memset(bkImg.m_tImgList[index].param.matrix, 0, sizeof(bkImg.m_tImgList[index].param.matrix));
-  bkImg.m_tImgList[index].param.matrix[1][1] = 1;
-
-  checkDSS();
-
-  CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-  ui->widget->repaintMap();
-}
-
-
-//////////////////////////////////////////////////////
-// reset all DSS images setting
-void MainWindow::on_pushButton_dss_reset_all_clicked()
-//////////////////////////////////////////////////////
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-
-  QProgressDialog dlg(tr("Please wait..."), "", 0, model->rowCount() - 1, this);
-  dlg.setWindowFlags(((dlg.windowFlags() | Qt::CustomizeWindowHint) & ~Qt::WindowCloseButtonHint));
-  dlg.setWindowModality(Qt::WindowModal);
-  dlg.setMinimumDuration(0);
-  dlg.setCancelButton(NULL);
-  dlg.show();
-
-  for (int index = 0; index < model->rowCount(); index++)
-  {
-    bkImg.m_tImgList[index].param.autoAdjust = false;
-    bkImg.m_tImgList[index].param.invert = false;
-    bkImg.m_tImgList[index].param.brightness = 0;
-    bkImg.m_tImgList[index].param.contrast = 100;
-    bkImg.m_tImgList[index].param.gamma = 150;
-    bkImg.m_tImgList[index].param.useMatrix = false;
-    memset(bkImg.m_tImgList[index].param.matrix, 0, sizeof(bkImg.m_tImgList[index].param.matrix));
-    bkImg.m_tImgList[index].param.matrix[1][1] = 1;
-
-    dlg.setValue(index);
-    QApplication::processEvents();
-
-    CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;
-    CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);    
-  }
-
-  checkDSS();
-
-  ui->widget->repaintMap();
-}
-
-////////////////////////////////////////////////
-// process all DSS
-void MainWindow::on_pushButton_dss_all_clicked()
-////////////////////////////////////////////////
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-
-  QProgressDialog dlg(tr("Please wait..."), "", 0, model->rowCount() - 1, this);
-
-  dlg.setWindowFlags(((dlg.windowFlags() | Qt::CustomizeWindowHint) & ~Qt::WindowCloseButtonHint));
-  dlg.setWindowModality(Qt::WindowModal);
-  dlg.setMinimumDuration(0);
-  dlg.setCancelButton(NULL);
-  dlg.show();
-
-  int i = getCurDSS();
-
-  imageParam_t img = bkImg.m_tImgList[i].param;
-
-  for (int index = 0; index < model->rowCount(); index++)
-  {
-    bkImg.m_tImgList[index].param = img;
-
-    dlg.setValue(index);
-    QApplication::processEvents();
-
-    CFits *f = (CFits *)bkImg.m_tImgList[index].ptr;    
-    CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[index].param);    
-  }
-
-  checkDSS();
-
-  ui->widget->repaintMap();
-}
-
-
-//////////////////////////////////////////////////////////////////////////
-void MainWindow::slotDSSChange(const QModelIndex &i1, const QModelIndex &)
-//////////////////////////////////////////////////////////////////////////
-{
-  if (!i1.isValid())
-  {
-    return;
-  }
-
-  on_treeView_clicked(i1);
-}
-
-//////////////////////////////////////////////////////////////
 void MainWindow::slotDrawingChange(bool bEdited, bool isEmpty)
 //////////////////////////////////////////////////////////////
 {
@@ -4381,7 +3662,6 @@ void MainWindow::slotDrawingChange(bool bEdited, bool isEmpty)
   ui->actionCenter_edited_object->setEnabled(bEdited);
   ui->actionClear_map->setEnabled(!isEmpty);
 }
-
 
 /////////////////////////////////
 void MainWindow::slotTimeUpdate()
@@ -4532,38 +3812,6 @@ void MainWindow::on_pushButton_3_clicked()
   bkImg.loadOnScreen(this, ra, dec, fov);
 }
 
-///////////////////////////////////////////////////////////////
-void MainWindow::on_treeView_doubleClicked(const QModelIndex &)
-///////////////////////////////////////////////////////////////
-{
-  on_pushButton_dssCZ_clicked();
-}
-
-
-//////////////////////////////////////////////
-void MainWindow::on_pushButton_dssDA_clicked()
-//////////////////////////////////////////////
-{
-  if (msgBoxQuest(this, tr("Do you wand delete all images?")) != QMessageBox::Yes)
-    return;
-
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-  if (model == NULL)
-    return;
-
-  for (int i = 0; i < bkImg.m_tImgList.count(); )
-    bkImg.deleteItem(i);
-
-  model->removeRows(0, model->rowCount());
-
-  ui->label_5->setText(tr("Total size : ") + "0 MB");
-
-  checkDSS();
-  ui->widget->repaintMap();
-}
-
-
-
 ///////////////////////////////////////////////
 void MainWindow::on_actionAsteroids_triggered()
 ///////////////////////////////////////////////
@@ -4677,7 +3925,6 @@ void MainWindow::on_actionDSO_triggered(bool checked)
 /////////////////////////////////////////////////////
 {
   g_showDSO = checked;
-  ui->checkBox->setEnabled(checked);
   ui->actionDSO_Shapes->setEnabled(checked);
   ui->widget->repaintMap();
 }
@@ -4703,7 +3950,6 @@ void MainWindow::on_actionDSO_Shapes_triggered(bool checked)
 ////////////////////////////////////////////////////////////
 {
   g_showDSOShapes = checked;
-  ui->checkBox->setChecked(!checked);
   ui->widget->repaintMap();
 }
 
@@ -4751,7 +3997,6 @@ void MainWindow::on_actionShow_all_triggered()
 
   ui->actionDSO->setChecked(true);
   g_showDSO = true;
-  ui->checkBox->setEnabled(true);
   ui->actionDSO_Shapes->setEnabled(true);
 
   ui->actionShow_Hide_VO_Catalogue->setChecked(true);
@@ -4799,7 +4044,6 @@ void MainWindow::on_actionShow_all_triggered()
 
   ui->actionDSO_Shapes->setChecked(true);
   g_showDSOShapes = true;
-  ui->checkBox->setChecked(false);
 
   ui->widget->repaintMap();
 }
@@ -5179,7 +4423,6 @@ void MainWindow::on_actionHide_all_triggered()
 
   ui->actionDSO->setChecked(false);
   g_showDSO = false;
-  ui->checkBox->setEnabled(false);
   ui->actionDSO_Shapes->setEnabled(false);
 
   ui->actionMilkyway->setChecked(false);
@@ -5230,7 +4473,6 @@ void MainWindow::on_actionHide_all_triggered()
 
   ui->actionDSO_Shapes->setChecked(false);
   g_showDSOShapes = false;
-  ui->checkBox->setChecked(true);
 
   ui->widget->repaintMap();
 }
@@ -5690,68 +4932,6 @@ void MainWindow::on_actionList_of_drawings_triggered()
     ui->widget->centerMap(ra, dec, dlg.m_fov);
   }
   ui->widget->repaintMap();
-}
-
-// hide all dss
-void MainWindow::on_pushButton_13_clicked()
-{
-  QStandardItemModel *m = (QStandardItemModel *)ui->treeView->model();
-
-  for (int i = 0; i < m->rowCount(); i++)
-  {
-    QModelIndex index = m->index(i, 0);
-
-    m->itemFromIndex(index)->setCheckState(Qt::Unchecked);
-    bkImg.m_tImgList[i].bShow = false;
-  }
-
-  checkDSS();
-  ui->widget->repaintMap();
-}
-
-// show all dss
-void MainWindow::on_pushButton_14_clicked()
-{
-  QStandardItemModel *m = (QStandardItemModel *)ui->treeView->model();
-
-  for (int i = 0; i < m->rowCount(); i++)
-  {
-    QModelIndex index = m->index(i, 0);
-
-    m->itemFromIndex(index)->setCheckState(Qt::Checked);
-    bkImg.m_tImgList[i].bShow = true;
-  }
-
-  checkDSS();
-  ui->widget->repaintMap();
-}
-
-void MainWindow::on_pushButton_15_clicked()
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->treeView->model();
-  if (model == NULL)
-    return;
-
-  QModelIndexList il = ui->treeView->selectionModel()->selectedIndexes();
-  if (il.count() == 0)
-    return;
-
-  QStandardItem *item = model->itemFromIndex(il.at(0));
-  int index = item->row();
-
-  if (msgBoxQuest(this, tr("Do you want delete file ") + item->text()) == QMessageBox::Yes)
-  {
-    QFile f(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/dssfits/" + item->text());
-    f.remove();
-
-    bkImg.deleteItem(index);
-
-    model->removeRow(il.at(0).row());
-    checkDSS();
-    updateDSS(false);
-
-    ui->widget->repaintMap();
-  }
 }
 
 void MainWindow::on_actionLock_FOV_toggled(bool arg1)
@@ -6337,113 +5517,6 @@ void MainWindow::on_tb_filter_clicked()
   else
   {
     ui->dockFilter->setVisible(true);
-  }
-}
-
-// apply filter
-void MainWindow::on_pushButton_22_clicked()
-{
-  int i = getCurDSS();
-  double delta = 0.1;
-
-  if (bkImg.m_tImgList[i].param.autoAdjust)
-  {
-    msgBoxError(this, tr("Can't do that. Auto adjust is used!!!"));
-    return;
-  }
-
-  bkImg.m_tImgList[i].param.matrix[0][0] = ui->spinBox_f00->value();
-  bkImg.m_tImgList[i].param.matrix[0][1] = ui->spinBox_f01->value();
-  bkImg.m_tImgList[i].param.matrix[0][2] = ui->spinBox_f02->value();
-
-  bkImg.m_tImgList[i].param.matrix[1][0] = ui->spinBox_f10->value();
-  bkImg.m_tImgList[i].param.matrix[1][1] = ui->spinBox_f11->value();
-  bkImg.m_tImgList[i].param.matrix[1][2] = ui->spinBox_f12->value();
-
-  bkImg.m_tImgList[i].param.matrix[2][0] = ui->spinBox_f20->value();
-  bkImg.m_tImgList[i].param.matrix[2][1] = ui->spinBox_f21->value();
-  bkImg.m_tImgList[i].param.matrix[2][2] = ui->spinBox_f22->value();
-
-  if (IS_NEAR(ui->spinBox_f00->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f01->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f02->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f10->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f11->value(), 1, delta) &&
-      IS_NEAR(ui->spinBox_f12->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f20->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f21->value(), 0, delta) &&
-      IS_NEAR(ui->spinBox_f22->value(), 0, delta))
-  {
-    bkImg.m_tImgList[i].param.useMatrix = false;
-  }
-  else
-  {
-    bkImg.m_tImgList[i].param.useMatrix = true;
-  }
-
-  CFits *f = (CFits *)bkImg.m_tImgList[i].ptr;
-  int histogram[256];
-
-  CImageManip::process(f->getOriginalImage(), f->getImage(), &bkImg.m_tImgList[i].param);
-  CImageManip::getHistogram(f->getImage(), histogram);
-  m_histogram->setData(histogram);
-
-  ui->widget->repaintMap();
-}
-
-void MainWindow::slotFilterChanged()
-{
-  QSpinBox *sb = dynamic_cast<QSpinBox*>(sender());
-  int i = getCurDSS();
-
-  if (sb == ui->spinBox_f00)
-  {
-    bkImg.m_tImgList[i].param.matrix[0][0] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f01)
-  {
-    bkImg.m_tImgList[i].param.matrix[0][1] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f02)
-  {
-    bkImg.m_tImgList[i].param.matrix[0][2] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f10)
-  {
-    bkImg.m_tImgList[i].param.matrix[1][0] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f11)
-  {
-    bkImg.m_tImgList[i].param.matrix[1][1] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f12)
-  {
-    bkImg.m_tImgList[i].param.matrix[1][2] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f20)
-  {
-    bkImg.m_tImgList[i].param.matrix[2][0] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f21)
-  {
-    bkImg.m_tImgList[i].param.matrix[2][1] = sb->value();
-  }
-  else
-  if (sb == ui->spinBox_f22)
-  {
-    bkImg.m_tImgList[i].param.matrix[2][2] = sb->value();
-  }
-
-  if (!m_noChangeFilterIndex)
-  {
-    ui->comboBox_3->setCurrentIndex(0);
   }
 }
 

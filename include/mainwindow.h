@@ -77,8 +77,6 @@ public:
   bool isQuickInfoTimeUpdate();
   ofiItem_t *getQuickInfo(void);
   void setToolBoxPage(int page);
-  void updateDSS(bool refill = true);
-  void checkDSS(void);
   void setShapeInfo(QString info);
   void updateTrackingMenu();
   void updateLunarInfo(const QString &desc, double lon, double lat, bool isValid);
@@ -86,7 +84,6 @@ public:
 
   bool            m_bRealTime;
   bool            m_bRealTimeLapse;
-  CMultiProgress *m_pcDSSProg;
   bool            m_slewButton;
 
   void centerSearchBox(bool bCenter);
@@ -126,8 +123,6 @@ protected:
   bool exitQuestion();
 
   QList <QStandardItem *> createEIRow(event_t *e, QString c1, QString c2, QString c3, QVariant jd, QVariant ra, QVariant dec, QVariant zoom);
-
-  int getCurDSS(void);
 
   bool            m_noChangeFilterIndex;
   bool            m_checkVerForced;
@@ -294,8 +289,6 @@ private slots:
 
   void on_actionSetting_triggered();
 
-  void on_actionOpen_DSS_file_triggered();
-
   void on_pushButton_2_clicked();
 
   void on_actionConnect_device_triggered();
@@ -320,35 +313,9 @@ private slots:
 
   void on_actionVery_slow_1000ms_triggered();
 
-  void on_treeView_clicked(const QModelIndex &index);
-
-  void on_pushButton_dssC_clicked();
-
-  void on_pushButton_dssCZ_clicked();
-
-  void on_horizontalSlider_br_valueChanged(int value);
-
-  void on_horizontalSlider_con_valueChanged(int value);
-
-  void on_horizontalSlider_gm_valueChanged(int value);
-
-  void on_checkBox_inv_clicked(bool checked);
-
-  void on_checkBox_aa_clicked(bool checked);
-
-  void on_pushButton_dss_reset_clicked();
-
-  void on_pushButton_dss_reset_all_clicked();
-
-  void on_pushButton_dss_all_clicked();
-
   void on_checkBox_toggled(bool checked);
 
   void on_pushButton_3_clicked();
-
-  void on_treeView_doubleClicked(const QModelIndex &index);
-
-  void on_pushButton_dssDA_clicked();
 
   void on_actionAsteroids_triggered();
 
@@ -511,12 +478,6 @@ private slots:
 
   void on_actionList_of_drawings_triggered();
 
-  void on_pushButton_13_clicked();
-
-  void on_pushButton_14_clicked();
-
-  void on_pushButton_15_clicked();
-
   void on_actionLock_FOV_toggled(bool arg1);
 
   void on_cb_showDSS_FN_toggled(bool checked);
@@ -599,8 +560,6 @@ private slots:
   void on_actionRelease_object_triggered();
 
   void on_tb_filter_clicked();
-
-  void on_pushButton_22_clicked();
 
   void on_comboBox_3_currentIndexChanged(int index);
 
@@ -748,8 +707,6 @@ private:
   int m_settingTab;
 
   void setTitle();
-  void restoreDSSList();
-  void saveDSSList();
   void updateHomeLocation();
   int getTelescopeSpeed();    
 
@@ -757,19 +714,16 @@ private:
 
 public slots:
   void repaintMap();
-  void slotFilterChanged();
   void slotOpenWebHelp();
   void slotPrintPreview(QPrinter*);
   void slotDsoCenter();
   void slotStatusBarDoubleClick(int id);
-  void onTreeViewDSSContextMenuRequested(QPoint pt);
   void slotDownloadError(QString str);
   void slotDockBarFilter(bool vis);
   void slotDockBarVis(bool vis);
   void slotTimeVis(bool vis);
   void slotTeleVis(bool vis);
   void slotTimeDialogVis(bool vis);
-  void slotHistogramVis(bool vis);
   void slotHIPSAdjustmentVis(bool vis);
   void slotSearchDone(void);
   void slotSearchChange(QString str);
@@ -778,11 +732,9 @@ public slots:
   void slotGrid3(void);
   void slotRealTime(void);
   void slotRealTimeLapse(void);
-  void slotDeleteDSSItem(void);
   void slotSelectionChangedEI( const QItemSelection &, const QItemSelection & );
   void slotDeleteEI(void);
   void slotDataChange(const QModelIndex &, const QModelIndex &);
-  void slotDSSChange(const QModelIndex &i, const QModelIndex &i2);
   void slotDrawingChange(bool bEdited, bool isEmpty);
   void slotTimeUpdate(void);
   void slotCheckFirstTime();

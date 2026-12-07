@@ -148,8 +148,7 @@ bool CBkImages::load(const QString name, int resizeTo, const radec_t &rdCenter, 
 
     m_totalSize += i.byteSize;
 
-    m_tImgList.append(i);
-    pcMainWnd->updateDSS();    
+    m_tImgList.append(i);  
   }
   else
   if (!fi.suffix().compare("sbi", Qt::CaseInsensitive))
@@ -184,7 +183,6 @@ bool CBkImages::load(const QString name, int resizeTo, const radec_t &rdCenter, 
     m_totalSize += i.byteSize;
 
     m_tImgList.append(i);
-    pcMainWnd->updateDSS();
   }
   else
   {
@@ -227,7 +225,6 @@ bool CBkImages::load(const QString name, int resizeTo, const radec_t &rdCenter, 
     m_totalSize += i.byteSize;
 
     m_tImgList.append(i);
-    pcMainWnd->updateDSS();
     saveSBI(f);
   }
 
@@ -258,7 +255,6 @@ void CBkImages::loadOnScreen(QWidget *parent, double, double, double)
 
     if (dlg.wasCanceled())
     {
-      pcMainWnd->updateDSS();
       return;
     }
 
@@ -322,10 +318,7 @@ void CBkImages::loadOnScreen(QWidget *parent, double, double, double)
       }
     }
   }
-
-  pcMainWnd->updateDSS();
 }
-
 
 ////////////////////////////////////////////////////////////////////
 void CBkImages::renderDSSFits(QImage *pDst, CSkPainter *p, CFits *fit)

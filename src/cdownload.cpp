@@ -55,7 +55,6 @@ void CDownload::beginBkImage(QString &url, QString &fileName)
 
   connect(reply, SIGNAL(downloadProgress(qint64,qint64)), this, SLOT(slotProgress(qint64,qint64)));
   connect(&manager, SIGNAL(finished(QNetworkReply*)), this, SLOT(slotDownloadFinished(QNetworkReply*)));
-  connect(this, SIGNAL(sigProgress(qint64,int)), pcMainWnd->m_pcDSSProg, SLOT(setProgressValue(qint64,int)));
   connect(this, SIGNAL(sigError(QString)), pcMainWnd, SLOT(slotDownloadError(QString)));
 
   pcMainWnd->setToolBoxPage(1);

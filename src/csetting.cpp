@@ -102,7 +102,6 @@ CSetting::CSetting(QWidget *parent, int tab) :
   ui->checkBox_7->setChecked(g_autoSave.tracking);
   ui->checkBox_8->setChecked(g_autoSave.events);
   ui->checkBox_9->setChecked(g_autoSave.drawing);  
-  ui->checkBox_19->setChecked(g_autoSave.dssImages);
   ui->checkBox_10->setChecked(g_showZoomBar);
 
   g_autoSave.mapPosition ? ui->rb_pos_last->setChecked(true) : ui->rb_pos_sel->setChecked(true);
@@ -1280,7 +1279,6 @@ void CSetting::on_pushButton_clicked()
   g_autoSave.events = ui->checkBox_8->isChecked();
   g_autoSave.drawing = ui->checkBox_9->isChecked();
   g_autoSave.mapPosition = ui->rb_pos_last->isChecked();
-  g_autoSave.dssImages = ui->checkBox_19->isChecked();
 
   g_showZoomBar = ui->checkBox_10->isChecked();
 
