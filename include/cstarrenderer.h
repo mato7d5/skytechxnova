@@ -40,7 +40,7 @@ class CStarRenderer
 {
 public:
     CStarRenderer();
-   ~CStarRenderer();
+    ~CStarRenderer();
     bool open(QString filename);
     int  renderStar(SKPOINT *pt, int spt, float mag, QPainter *p);
     int  getStarSize(float mag);

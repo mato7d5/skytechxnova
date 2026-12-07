@@ -49,22 +49,22 @@
 
 typedef struct
 {
-  QString name;
-  float   H;           // H mag
-  float   G;           // G mag
-  double  epoch;       // JD epoch
-  double  M;           // mean anomaly
-  double  peri;
-  double  node;
-  double  inc;
-  double  e;
-  double  n;
-  double  a;
-  bool    selected;
-  double  lastJD;
-  qint8   flags;
-  qint8   orbitType;
-  orbit_t orbit;
+    QString name;
+    float   H;           // H mag
+    float   G;           // G mag
+    double  epoch;       // JD epoch
+    double  M;           // mean anomaly
+    double  peri;
+    double  node;
+    double  inc;
+    double  e;
+    double  n;
+    double  a;
+    bool    selected;
+    double  lastJD;
+    qint8   flags;
+    qint8   orbitType;
+    orbit_t orbit;
 } asteroid_t;
 
 extern QList   <asteroid_t> tAsteroids;
@@ -84,46 +84,46 @@ class CAsterDlg;
 
 class CAsterDlg : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CAsterDlg(QWidget *parent = 0);
-  ~CAsterDlg();
+    explicit CAsterDlg(QWidget *parent = 0);
+    ~CAsterDlg();
 
 protected:
-  void changeEvent(QEvent *e);
-  void updateDlg(void);
-  void reject() {};
-  void fillList(void);
-  void updateAsteroids(const QList <asteroid_t> &list, QList <asteroid_t> &old, int type);
+    void changeEvent(QEvent *e);
+    void updateDlg(void);
+    void reject() {};
+    void fillList(void);
+    void updateAsteroids(const QList <asteroid_t> &list, QList <asteroid_t> &old, int type);
 
-  QString cSaveQuest;
+    QString cSaveQuest;
 
 private slots:
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_8_clicked();
+    void on_pushButton_8_clicked();
 
-  void slotDelete(void);
+    void slotDelete(void);
 
-  void slotSelChange(QModelIndex &index);
+    void slotSelChange(QModelIndex &index);
 
-  void on_pushButton_7_clicked();
+    void on_pushButton_7_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_6_clicked();
+    void on_pushButton_6_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void on_listView_doubleClicked(const QModelIndex &index);
+    void on_listView_doubleClicked(const QModelIndex &index);
 
 private:
-  Ui::CAsterDlg *ui;
+    Ui::CAsterDlg *ui;
 };
 
 #endif // CASTERDLG_H

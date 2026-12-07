@@ -46,57 +46,57 @@ class CDayNight;
 
 class CDayNight : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CDayNight(QWidget *parent, mapView_t *view);
-  ~CDayNight();
-  double     m_jd;
+    explicit CDayNight(QWidget *parent, mapView_t *view);
+    ~CDayNight();
+    double     m_jd;
 
 protected:
-  void changeEvent(QEvent *e);
-  void paintEvent(QPaintEvent *);
-  void updateMap(void);
-  double getDistance(double lon, double lat, double lon2, double lat2);
+    void changeEvent(QEvent *e);
+    void paintEvent(QPaintEvent *);
+    void updateMap(void);
+    double getDistance(double lon, double lat, double lon2, double lat2);
 
-  QImage *m_day;
-  QImage *m_night;
-  QImage *m_img;
-  QImage *m_shade;
+    QImage *m_day;
+    QImage *m_night;
+    QImage *m_img;
+    QImage *m_shade;
 
-  mapView_t  m_view;
+    mapView_t  m_view;
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_8_clicked();
+    void on_pushButton_8_clicked();
 
-  void on_pushButton_9_clicked();
+    void on_pushButton_9_clicked();
 
-  void on_pushButton_10_clicked();
+    void on_pushButton_10_clicked();
 
-  void on_pushButton_11_clicked();
+    void on_pushButton_11_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void on_pushButton_6_clicked();
+    void on_pushButton_6_clicked();
 
-  void on_pushButton_7_clicked();
+    void on_pushButton_7_clicked();
 
-  void on_pushButton_12_clicked();
+    void on_pushButton_12_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_13_clicked();
+    void on_pushButton_13_clicked();
 
-  void on_checkBox_toggled(bool checked);
+    void on_checkBox_toggled(bool checked);
 
 private:
-  Ui::CDayNight *ui;
+    Ui::CDayNight *ui;
 };
 
 #endif // CDAYNIGHT_H

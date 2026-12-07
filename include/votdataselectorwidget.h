@@ -40,14 +40,14 @@ class VOTDataSelectorWidget;
 
 class VOTDataSelectorWidget : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VOTDataSelectorWidget(QWidget *parent, const VOCatalogHeader &header);
-  ~VOTDataSelectorWidget();
+    explicit VOTDataSelectorWidget(QWidget *parent, const VOCatalogHeader &header);
+    ~VOTDataSelectorWidget();
 
 private:
-  Ui::VOTDataSelectorWidget *ui;
+    Ui::VOTDataSelectorWidget *ui;
 };
 
 #endif // VOTDATASELECTORWIDGET_H

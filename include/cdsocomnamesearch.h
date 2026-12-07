@@ -39,7 +39,7 @@
 #include "mapobj.h"
 
 namespace Ui {
-    class CDSOComNameSearch;
+class CDSOComNameSearch;
 }
 
 class CDSOComNameSearch : public QDialog

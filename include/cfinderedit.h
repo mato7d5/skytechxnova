@@ -38,22 +38,22 @@ class CFinderEdit;
 
 class CFinderEdit : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CFinderEdit(QWidget *parent,  bool isNew, const QString &name = "", double mag = 1, double fov = 1);
-  ~CFinderEdit();
-  QString m_name;
-  double m_fov;
-  double m_mag;
+    explicit CFinderEdit(QWidget *parent,  bool isNew, const QString &name = "", double mag = 1, double fov = 1);
+    ~CFinderEdit();
+    QString m_name;
+    double m_fov;
+    double m_mag;
 
 private slots:
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
 private:
-  Ui::CFinderEdit *ui;
+    Ui::CFinderEdit *ui;
 };
 
 #endif // CFINDEREDIT_H

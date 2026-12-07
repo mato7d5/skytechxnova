@@ -39,91 +39,91 @@ License text: COPYING (in the source tree),
 extern QString g_vizierUrl;
 
 VOTDataHeaderList::VOTDataHeaderList(QWidget *parent) :
-  QDialog(parent),
-  ui(new Ui::VOTDataHeaderList)
+    QDialog(parent),
+    ui(new Ui::VOTDataHeaderList)
 {
-  ui->setupUi(this); 
-  m_back = false;
+    ui->setupUi(this); 
+    m_back = false;
 }
 
 VOTDataHeaderList::~VOTDataHeaderList()
 {
-  delete ui;
+    delete ui;
 }
 
 bool VOTDataHeaderList::setData(const QByteArray &data)
 {
-  VOCatalogHeaderParser parser;
+    VOCatalogHeaderParser parser;
 
-  if (!parser.parse(data, m_cats, m_coords))
-  {
-    return false;
-  }
+    if (!parser.parse(data, m_cats, m_coords))
+    {
+        return false;
+    }
 
-  m_tabs = new QTabWidget(this);
-  ui->verticalLayout->addWidget(m_tabs);
+    m_tabs = new QTabWidget(this);
+    ui->verticalLayout->addWidget(m_tabs);
 
-  foreach (const VOCatalogHeader &header, m_cats)
-  {
-    VOTDataSelectorWidget *widget = new VOTDataSelectorWidget(0, header);
-    m_tabs->addTab(widget, header.m_name);
-  }
+    foreach (const VOCatalogHeader &header, m_cats)
+    {
+        VOTDataSelectorWidget *widget = new VOTDataSelectorWidget(0, header);
+        m_tabs->addTab(widget, header.m_name);
+    }
 
-  m_data = data;  
+    m_data = data;  
 
-  return true;
+    return true;
 }
 //
 
 void VOTDataHeaderList::on_pushButton_2_clicked()
 {
-  CDownload *download = new CDownload;
+    CDownload *download = new CDownload;
 
-  download->beginFile(g_vizierUrl +
-                      QString("?-meta.all&-out=_RAJ2000&-out=_DEJ2000&-out=**&-source=%1").arg(m_cats[m_tabs->currentIndex()].m_name),
-                      QDir::tempPath() + "/" + VO_TEMP_FILE);
+    download->beginFile(g_vizierUrl +
+                        QString("?-meta.all&-out=_RAJ2000&-out=_DEJ2000&-out=**&-source=%1").arg(m_cats[m_tabs->currentIndex()].m_name),
+                        QDir::tempPath() + "/" + VO_TEMP_FILE);
 
-  connect(download, SIGNAL(sigFileDone(QNetworkReply::NetworkError,QString)), this, SLOT(slotDone(QNetworkReply::NetworkError,QString)));
-  setEnabled(false);
+    connect(download, SIGNAL(sigFileDone(QNetworkReply::NetworkError,QString)), this, SLOT(slotDone(QNetworkReply::NetworkError,QString)));
+    setEnabled(false);
 }
 
 void VOTDataHeaderList::on_pushButton_clicked()
 {
-  done(DL_CANCEL);
+    done(DL_CANCEL);
 }
 
 
 void VOTDataHeaderList::slotDone(QNetworkReply::NetworkError error, const QString &errorString)
 {
-  setEnabled(true);
+    setEnabled(true);
 
-  if (error != QNetworkReply::NoError)
-  {
-    msgBoxError(this, tr("Error download file!!!\n") + errorString);
-    return;
-  }
+    if (error != QNetworkReply::NoError)
+    {
+        msgBoxError(this, tr("Error download file!!!\n") + errorString);
+        return;
+    }
 
-  QByteArray data = readAllFile(QDir::tempPath() + "/" + VO_TEMP_FILE).toUtf8();
+    QByteArray data = readAllFile(QDir::tempPath() + "/" + VO_TEMP_FILE).toUtf8();
 
-  VOTDataEditor dlg(this);
+    VOTDataEditor dlg(this);
 
-  if (!dlg.setData(data))
-  {
-    msgBoxError(this, tr("Cannot use this catalogue!\nNo eqt. position information!"));
-    return;
-  }    
+    if (!dlg.setData(data))
+    {
+        msgBoxError(this, tr("Cannot use this catalogue!\nNo eqt. position information!"));
+        return;
+    }    
 
-  dlg.exec();    
+    dlg.exec();    
 
-  if (!dlg.m_back)
-  {
-    qDebug() << "cancel";
-    done(DL_CANCEL);
-  }
+    if (!dlg.m_back)
+    {
+        qDebug() << "cancel";
+        done(DL_CANCEL);
+    }
 }
 
 void VOTDataHeaderList::on_pushButton_3_clicked()
 {
-  done(DL_CANCEL);
-  m_back = true;
+    done(DL_CANCEL);
+    m_back = true;
 }

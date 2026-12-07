@@ -67,15 +67,15 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  int     x;
-  int     y;
-  int     type;
-  int     selType;
-  int     size;
-  qint64  par1;
-  qint64  par2;
-  float   mag;
-  radec_t rd;
+    int     x;
+    int     y;
+    int     type;
+    int     selType;
+    int     size;
+    qint64  par1;
+    qint64  par2;
+    float   mag;
+    radec_t rd;
 } mapObj_t;
 
 void mapObjReset(void);

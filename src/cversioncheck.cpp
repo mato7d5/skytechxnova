@@ -38,52 +38,52 @@ License text: COPYING (in the source tree),
 
 
 CVersionCheck::CVersionCheck(QWidget *parent, const QString &newVersion, int buildID, QNetworkReply::NetworkError error, const QString &errorString) :
-  QDialog(parent),
-  ui(new Ui::CVersionCheck)
+    QDialog(parent),
+    ui(new Ui::CVersionCheck)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  ui->le_current->setText(SK_VERSION);
-  ui->le_new->setText(newVersion);
+    ui->le_current->setText(SK_VERSION);
+    ui->le_new->setText(newVersion);
 
-  if (error != QNetworkReply::NoError)
-  {
-    ui->label_3->setText(errorString);
-  }
-  else
-  if (_BUILD_NO_ >= buildID)
-  {
-    ui->label_3->setText(tr("SkytechX Nova is up to date."));
-  }
-  else
-  {
-    g_soundManager.play(MC_NOTIFICATION);
-  }
+    if (error != QNetworkReply::NoError)
+    {
+        ui->label_3->setText(errorString);
+    }
+    else
+    if (_BUILD_NO_ >= buildID)
+    {
+        ui->label_3->setText(tr("SkytechX Nova is up to date."));
+    }
+    else
+    {
+        g_soundManager.play(MC_NOTIFICATION);
+    }
 
 
-  QSettings set;
-  if (set.value("check_version", true).toBool())
-  {
-    ui->checkBox->setChecked(true);
-  }
+    QSettings set;
+    if (set.value("check_version", true).toBool())
+    {
+        ui->checkBox->setChecked(true);
+    }
 }
 
 CVersionCheck::~CVersionCheck()
 {
-  QSettings set;
+    QSettings set;
 
-  set.setValue("check_version", ui->checkBox->isChecked());
+    set.setValue("check_version", ui->checkBox->isChecked());
 
-  delete ui;
+    delete ui;
 }
 
 void CVersionCheck::on_pushButton_clicked()
 {
-  QDesktopServices::openUrl(QUrl(SK_HOMEPAGE));
-  done(0);
+    QDesktopServices::openUrl(QUrl(SK_HOMEPAGE));
+    done(0);
 }
 
 void CVersionCheck::on_pushButton_2_clicked()
 {
-  done(0);
+    done(0);
 }

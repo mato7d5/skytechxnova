@@ -33,79 +33,79 @@ License text: COPYING (in the source tree),
 #include <QTimer>
 
 SkStopWatchCtrl::SkStopWatchCtrl(QWidget *parent) :
-  QWidget(parent),
-  ui(new Ui::SkStopWatchCtrl)
+    QWidget(parent),
+    ui(new Ui::SkStopWatchCtrl)
 {
-  ui->setupUi(this);
-  m_running = false;
-  ui->pushButton_2->setEnabled(false);
+    ui->setupUi(this);
+    m_running = false;
+    ui->pushButton_2->setEnabled(false);
 
-  QTimer *timer = new QTimer(this);
-  connect(timer, SIGNAL(timeout()), this, SLOT(slotUpdate()));
+    QTimer *timer = new QTimer(this);
+    connect(timer, SIGNAL(timeout()), this, SLOT(slotUpdate()));
 
-  timer->start(25);
+    timer->start(25);
 }
 
 SkStopWatchCtrl::~SkStopWatchCtrl()
 {
-  delete ui;
+    delete ui;
 }
 
 void SkStopWatchCtrl::on_pushButton_clicked()
 { // start / stop
-  if (m_running)
-  {
-    ui->pushButton->setText(tr("Start"));
-    QTime time = QTime::fromMSecsSinceStartOfDay(m_timer.elapsed());
-    emit sigTime(time);
-  }
-  else
-  {
-    ui->pushButton->setText(tr("Stop"));
-    m_timer.start();
-  }
+    if (m_running)
+    {
+        ui->pushButton->setText(tr("Start"));
+        QTime time = QTime::fromMSecsSinceStartOfDay(m_timer.elapsed());
+        emit sigTime(time);
+    }
+    else
+    {
+        ui->pushButton->setText(tr("Stop"));
+        m_timer.start();
+    }
 
-  m_running = !m_running;
-  ui->pushButton_2->setEnabled(m_running);
+    m_running = !m_running;
+    ui->pushButton_2->setEnabled(m_running);
 }
 
 void SkStopWatchCtrl::on_pushButton_3_clicked()
 { // reset
 
-  if (m_running)
-  {
-    m_timer.start();
-  }
-  else
-  {
-    emit sigTime(QTime(0, 0, 0));
-  }
+    if (m_running)
+    {
+        m_timer.start();
+    }
+    else
+    {
+        emit sigTime(QTime(0, 0, 0));
+    }
 }
 
 void SkStopWatchCtrl::slotUpdate()
 {
-  if (m_running)
-  {
-    QTime time = QTime::fromMSecsSinceStartOfDay(m_timer.elapsed());
-    emit sigTime(time);
-  }
+    if (m_running)
+    {
+        QTime time = QTime::fromMSecsSinceStartOfDay(m_timer.elapsed());
+        emit sigTime(time);
+    }
 }
 
 void SkStopWatchCtrl::on_pushButton_2_clicked()
 {
-  QTime time = QTime::fromMSecsSinceStartOfDay(m_timer.elapsed());
-  QString str = time.toString("hh:mm:ss.zzz");
+    QTime time = QTime::fromMSecsSinceStartOfDay(m_timer.elapsed());
+    QString str = time.toString("hh:mm:ss.zzz");
 
-  str.chop(1);
+    str.chop(1);
 
-  ui->listWidget->preapendRow(str, 0, true);
-  if (ui->listWidget->count() > 10)
-  {
-    ui->listWidget->removeAt(ui->listWidget->count() - 1);
-  }
+    ui->listWidget->preapendRow(str, 0, true);
+    if (ui->listWidget->count() > 10)
+    {
+        ui->listWidget->removeAt(ui->listWidget->count() - 1);
+    }
 }
 
 void SkStopWatchCtrl::on_pushButton_4_clicked()
 {
-  ui->listWidget->removeAll();
+    ui->listWidget->removeAll();
 }

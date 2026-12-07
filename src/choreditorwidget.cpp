@@ -31,13 +31,13 @@ License text: COPYING (in the source tree),
 #include "ui_choreditorwidget.h"
 
 CHorEditorWidget::CHorEditorWidget(QWidget *parent) :
-  QWidget(parent),
-  ui(new Ui::CHorEditorWidget)
+    QWidget(parent),
+    ui(new Ui::CHorEditorWidget)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 }
 
 CHorEditorWidget::~CHorEditorWidget()
 {
-  delete ui;
+    delete ui;
 }

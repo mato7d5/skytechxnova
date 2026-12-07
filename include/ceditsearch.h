@@ -37,21 +37,21 @@
 
 class CEditSearch : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CEditSearch(QWidget *parent = 0);
+    explicit CEditSearch(QWidget *parent = 0);
 
 signals:
-  void sigSearchChanged(const QString &text);
-  void sigSearchNext(const QString &text);
+    void sigSearchChanged(const QString &text);
+    void sigSearchNext(const QString &text);
 
 public slots:
-  void slotTextChanged(const QString & text);
-  void slotNextClicked();
+    void slotTextChanged(const QString & text);
+    void slotNextClicked();
 
 private:
-  QLineEdit *m_edit;
-  QPushButton *m_pbNext;
+    QLineEdit *m_edit;
+    QPushButton *m_pbNext;
 };
 
 #endif // CEDITSEARCH_H

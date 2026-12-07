@@ -37,14 +37,14 @@ class VOTPreviewDialog;
 
 class VOTPreviewDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VOTPreviewDialog(QWidget *parent, const QString &textA ,const QString &textB, QPixmap &pixmap, const QString &name);
-  ~VOTPreviewDialog();
+    explicit VOTPreviewDialog(QWidget *parent, const QString &textA ,const QString &textB, QPixmap &pixmap, const QString &name);
+    ~VOTPreviewDialog();
 
 private:
-  Ui::VOTPreviewDialog *ui;
+    Ui::VOTPreviewDialog *ui;
 };
 
 #endif // VOTPREVIEWDIALOG_H

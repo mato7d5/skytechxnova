@@ -35,22 +35,22 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  float  pos;
-  QColor col;
+    float  pos;
+    QColor col;
 } grad_t;
 
 class CFrameGradient : public QFrame
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CFrameGradient(QWidget *parent = 0);
-  void resetColors(void);
-  void setColorAt(float pos, QColor col);
+    explicit CFrameGradient(QWidget *parent = 0);
+    void resetColors(void);
+    void setColorAt(float pos, QColor col);
 
 protected:
-  void paintEvent(QPaintEvent *);
+    void paintEvent(QPaintEvent *);
 
-  QList <grad_t> m_list;
+    QList <grad_t> m_list;
   
 signals:
   

@@ -32,156 +32,156 @@ License text: COPYING (in the source tree),
 /////////////////////////////////////////
 CImageView::CImageView(QWidget *parent) :
 /////////////////////////////////////////
-  QWidget(parent)
+    QWidget(parent)
 {
-  m_pix = NULL;
-  m_firstTime = true;
-  m_type = IV_NO_IMAGE;
+    m_pix = NULL;
+    m_firstTime = true;
+    m_type = IV_NO_IMAGE;
 
-  showFullScreen();
-  showMaximized();
+    showFullScreen();
+    showMaximized();
 
-  setCursor(Qt::OpenHandCursor);
+    setCursor(Qt::OpenHandCursor);
 
-  m_waiting = new QMovie(":/res/load.gif");
+    m_waiting = new QMovie(":/res/load.gif");
 
-  m_label = new QLabel(this);
-  m_label->setAlignment(Qt::AlignCenter);
+    m_label = new QLabel(this);
+    m_label->setAlignment(Qt::AlignCenter);
 
-  m_btReset = new QPushButton("X", this);
-  m_btReset->resize(m_btReset->height(), m_btReset->height());
-  m_btReset->setCursor(QCursor(Qt::ArrowCursor));
-  m_btReset->setToolTip(tr("Rescale to screen size"));
+    m_btReset = new QPushButton("X", this);
+    m_btReset->resize(m_btReset->height(), m_btReset->height());
+    m_btReset->setCursor(QCursor(Qt::ArrowCursor));
+    m_btReset->setToolTip(tr("Rescale to screen size"));
 
-  connect(m_btReset, SIGNAL(clicked()), this, SLOT(slotReset()));
+    connect(m_btReset, SIGNAL(clicked()), this, SLOT(slotReset()));
 
-  m_bt100 = new QPushButton(tr("100%"), this);
-  m_bt100->resize(60, m_bt100->height());
-  m_bt100->setCursor(QCursor(Qt::ArrowCursor));
-  m_bt100->setToolTip(tr("Resize to 100%"));
+    m_bt100 = new QPushButton(tr("100%"), this);
+    m_bt100->resize(60, m_bt100->height());
+    m_bt100->setCursor(QCursor(Qt::ArrowCursor));
+    m_bt100->setToolTip(tr("Resize to 100%"));
 
-  connect(m_bt100, SIGNAL(clicked()), this, SLOT(slot100()));
+    connect(m_bt100, SIGNAL(clicked()), this, SLOT(slot100()));
 
-  setAttribute(Qt::WA_OpaquePaintEvent, true);
-  setAttribute(Qt::WA_NoSystemBackground, true);
+    setAttribute(Qt::WA_OpaquePaintEvent, true);
+    setAttribute(Qt::WA_NoSystemBackground, true);
 }
 
 /////////////////////////
 CImageView::~CImageView()
 /////////////////////////
 {
-  delete m_waiting;
-  delete m_pix;
+    delete m_waiting;
+    delete m_pix;
 }
 
 //////////////////////////////////////////
 void CImageView::paintEvent(QPaintEvent *)
 //////////////////////////////////////////
 {
-  QPainter p(this);
+    QPainter p(this);
 
-  p.fillRect(rect(), Qt::black);
-  p.setRenderHint(QPainter::SmoothPixmapTransform);
+    p.fillRect(rect(), Qt::black);
+    p.setRenderHint(QPainter::SmoothPixmapTransform);
 
-  if (m_type == IV_IMAGE)
-  {
-    p.save();
+    if (m_type == IV_IMAGE)
+    {
+        p.save();
 
-    p.translate(width() / 2, height() / 2);
-    p.scale(m_scale, m_scale);
-    p.drawPixmap(-m_cx, -m_cy, *m_pix);
+        p.translate(width() / 2, height() / 2);
+        p.scale(m_scale, m_scale);
+        p.drawPixmap(-m_cx, -m_cy, *m_pix);
 
-    p.restore();
-  }
-  else
-  if (m_type == IV_NO_IMAGE)
-  {
-    p.setPen(Qt::white);
-    p.drawText(rect(), Qt::AlignCenter, tr("No image to view!!!"));
-  }
-  else
-  if (m_type == IV_WAITING)
-  {
-  }
+        p.restore();
+    }
+    else
+    if (m_type == IV_NO_IMAGE)
+    {
+        p.setPen(Qt::white);
+        p.drawText(rect(), Qt::AlignCenter, tr("No image to view!!!"));
+    }
+    else
+    if (m_type == IV_WAITING)
+    {
+    }
 }
 
 void CImageView::resizeEvent(QResizeEvent *)
 {
-  m_btReset->move(5, 5);
-  m_bt100->move(40, 5);
+    m_btReset->move(5, 5);
+    m_bt100->move(40, 5);
 
-  if (m_firstTime)
-  {
-    slotReset();
-  }
+    if (m_firstTime)
+    {
+        slotReset();
+    }
 
-  m_firstTime = false;
+    m_firstTime = false;
 }
 
 ////////////////////////////////////////////////
 void CImageView::mousePressEvent(QMouseEvent *e)
 ////////////////////////////////////////////////
 {
-  m_lastX = e->pos().x();
-  m_lastY = e->pos().y();
+    m_lastX = e->pos().x();
+    m_lastY = e->pos().y();
 
-  setCursor(Qt::ClosedHandCursor);
+    setCursor(Qt::ClosedHandCursor);
 }
 
 /////////////////////////////////////////////////
 void CImageView::mouseReleaseEvent(QMouseEvent *)
 /////////////////////////////////////////////////
 {
-  setCursor(Qt::OpenHandCursor);
+    setCursor(Qt::OpenHandCursor);
 }
 
 ///////////////////////////////////////////////
 void CImageView::mouseMoveEvent(QMouseEvent *e)
 ///////////////////////////////////////////////
 {
-  m_cx -= (e->pos().x() - m_lastX) / m_scale;
-  m_cy -= (e->pos().y() - m_lastY) / m_scale;
+    m_cx -= (e->pos().x() - m_lastX) / m_scale;
+    m_cy -= (e->pos().y() - m_lastY) / m_scale;
 
-  m_lastX = e->pos().x();
-  m_lastY = e->pos().y();
+    m_lastX = e->pos().x();
+    m_lastY = e->pos().y();
 
-  update();
+    update();
 }
 
 ///////////////////////////////////////////
 void CImageView::wheelEvent(QWheelEvent *e)
 ///////////////////////////////////////////
 {
-  if (e->angleDelta().y() > 0)
-  {
-    m_scale *= 1.1;
-    if (m_scale > 8)
-      m_scale = 8;
-  }
-  else
-  {
-    m_scale *= 0.9;
-    if (m_scale < 0.2)
-      m_scale = 0.2;
-  }
+    if (e->angleDelta().y() > 0)
+    {
+        m_scale *= 1.1;
+        if (m_scale > 8)
+            m_scale = 8;
+    }
+    else
+    {
+        m_scale *= 0.9;
+        if (m_scale < 0.2)
+            m_scale = 0.2;
+    }
 
-  update();
+    update();
 }
 
 ////////////////////////////
 void CImageView::slotReset()
 ////////////////////////////
 {
-  if (m_type == IV_NO_IMAGE)
-  {
-    return;
-  }
+    if (m_type == IV_NO_IMAGE)
+    {
+        return;
+    }
 
-  m_cx = m_pix->width() / 2;
-  m_cy = m_pix->height() / 2;
-  m_scale = qMin(width() / (double)m_pix->width(), height() / (double)m_pix->height());
+    m_cx = m_pix->width() / 2;
+    m_cy = m_pix->height() / 2;
+    m_scale = qMin(width() / (double)m_pix->width(), height() / (double)m_pix->height());
 
-  update();
+    update();
 }
 
 
@@ -189,80 +189,80 @@ void CImageView::slotReset()
 void CImageView::slot100()
 //////////////////////////
 {
-  if (m_type == IV_NO_IMAGE)
-  {
-    return;
-  }
+    if (m_type == IV_NO_IMAGE)
+    {
+        return;
+    }
 
-  m_cx = m_pix->width() / 2;
-  m_cy = m_pix->height() / 2;
-  m_scale = 1;
+    m_cx = m_pix->width() / 2;
+    m_cy = m_pix->height() / 2;
+    m_scale = 1;
 
-  update();
+    update();
 }
 
 ///////////////////////////////////
 void CImageView::setSourceNoImage()
 ///////////////////////////////////
 {
-  m_btReset->setEnabled(false);
-  m_bt100->setEnabled(false);
+    m_btReset->setEnabled(false);
+    m_bt100->setEnabled(false);
 
-  m_waiting->stop();
-  m_label->hide();
+    m_waiting->stop();
+    m_label->hide();
 
-  SAFE_DELETE(m_pix);
-  m_type = IV_NO_IMAGE;
-  update();
+    SAFE_DELETE(m_pix);
+    m_type = IV_NO_IMAGE;
+    update();
 }
 
 ///////////////////////////////////
 void CImageView::setSourceWaiting()
 ///////////////////////////////////
 {
-  m_btReset->setEnabled(false);
-  m_bt100->setEnabled(false);
+    m_btReset->setEnabled(false);
+    m_bt100->setEnabled(false);
 
-  m_label->show();
-  m_label->move(0, 0);
-  m_label->resize(size());
-  m_label->setMovie(m_waiting);
-  m_waiting->start();
+    m_label->show();
+    m_label->move(0, 0);
+    m_label->resize(size());
+    m_label->setMovie(m_waiting);
+    m_waiting->start();
 
-  SAFE_DELETE(m_pix);
-  m_type = IV_WAITING;
+    SAFE_DELETE(m_pix);
+    m_type = IV_WAITING;
 
-  update();
+    update();
 }
 
 ////////////////////////////////
 QPixmap *CImageView::getSource()
 ////////////////////////////////
 {
-  return(m_pix);
+    return(m_pix);
 }
 
 void CImageView::setOriginalSize()
 {
-  slot100();
+    slot100();
 }
 
 ////////////////////////////////////////
 void CImageView::setSource(QPixmap *pix)
 ////////////////////////////////////////
 {
-  SAFE_DELETE(m_pix);
+    SAFE_DELETE(m_pix);
 
-  m_pix = new QPixmap(*pix);
-  m_type = IV_IMAGE;
+    m_pix = new QPixmap(*pix);
+    m_type = IV_IMAGE;
 
-  m_waiting->stop();
-  m_label->hide();
+    m_waiting->stop();
+    m_label->hide();
 
-  m_cx = m_pix->width() / 2;
-  m_cy = m_pix->height() / 2;
-  m_scale = qMin(width() / (double)m_pix->width(), height() / (double)m_pix->height());
+    m_cx = m_pix->width() / 2;
+    m_cy = m_pix->height() / 2;
+    m_scale = qMin(width() / (double)m_pix->width(), height() / (double)m_pix->height());
 
-  m_btReset->setEnabled(true);
-  m_bt100->setEnabled(true);
+    m_btReset->setEnabled(true);
+    m_bt100->setEnabled(true);
 }

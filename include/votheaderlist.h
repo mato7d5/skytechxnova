@@ -42,26 +42,26 @@ class VOTHeaderList;
 
 class VOTHeaderList : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VOTHeaderList(QWidget *parent = 0);
-  ~VOTHeaderList();
+    explicit VOTHeaderList(QWidget *parent = 0);
+    ~VOTHeaderList();
 
 private slots:
-  void on_pushButton_clicked();
-  void slotFileDone(QNetworkReply::NetworkError error, const QString &errorString);
-  void slotHeaderDone(QNetworkReply::NetworkError error, const QString &errorString);
+    void on_pushButton_clicked();
+    void slotFileDone(QNetworkReply::NetworkError error, const QString &errorString);
+    void slotHeaderDone(QNetworkReply::NetworkError error, const QString &errorString);
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_treeView_doubleClicked(const QModelIndex &index);
+    void on_treeView_doubleClicked(const QModelIndex &index);
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
 private:
-  Ui::VOTHeaderList *ui;
-  QString getURL();
+    Ui::VOTHeaderList *ui;
+    QString getURL();
 };
 
 #endif // VOTHEADERLIST_H

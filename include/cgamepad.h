@@ -34,7 +34,7 @@ License text: COPYING (in the source tree),
 #include <QTimer>
 
 #ifdef Q_OS_WIN32
-  #include <windows.h>
+#include <windows.h>
 #endif
 
 // button 0-31
@@ -65,81 +65,81 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  int gamepad;            // GP_xxx
-  int skytechControl;     // SKC_
+    int gamepad;            // GP_xxx
+    int skytechControl;     // SKC_
 } gamepadControl_t;
 
 typedef struct
 {
-  QList<gamepadControl_t> config;
-  int                     device;
-  int                     period;
-  bool                    used;
-  double                  deadZone;
-  double                  speedMul;
+    QList<gamepadControl_t> config;
+    int                     device;
+    int                     period;
+    bool                    used;
+    double                  deadZone;
+    double                  speedMul;
 } gamepadConfig_t;
 
 typedef struct
 {
-  double starMagPlus;
-  double starMagMinus;
-  double DSOMagPlus;
-  double DSOMagMinus;
-  double left;
-  double right;
-  double up;
-  double down;
-  double zoomIn;
-  double zoomOut;
+    double starMagPlus;
+    double starMagMinus;
+    double DSOMagPlus;
+    double DSOMagMinus;
+    double left;
+    double right;
+    double up;
+    double down;
+    double zoomIn;
+    double zoomOut;
 } gamepad_t;
 
 typedef struct
 {
-  QString name;
-  int     numButtons;
-  int     numAxis;
-  bool    isPOV;
+    QString name;
+    int     numButtons;
+    int     numAxis;
+    bool    isPOV;
 } gamePadInfo_t;
 
 class CGamepad : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 
 #ifdef Q_OS_WIN32
 
 public:
-  explicit CGamepad(int period = 50, double deadZone = 0.1, double speedMul = 1.0, QObject *parent = 0);
-  ~CGamepad();
+    explicit CGamepad(int period = 50, double deadZone = 0.1, double speedMul = 1.0, QObject *parent = 0);
+    ~CGamepad();
 
-  static bool getDeviceInfo(int devId, gamePadInfo_t *info);
+    static bool getDeviceInfo(int devId, gamePadInfo_t *info);
 
-  bool configure(int devId, QList <gamepadControl_t> &list);
+    bool configure(int devId, QList <gamepadControl_t> &list);
 
 private:
-  QTimer *m_timer;
+    QTimer *m_timer;
 
-  QList <gamepadControl_t> m_list;
+    QList <gamepadControl_t> m_list;
 
-  int m_devId;
+    int m_devId;
 
-  double m_deadZone;
-  double m_speedMul;
+    double m_deadZone;
+    double m_speedMul;
 
-  int m_xMinMax[2];
-  int m_yMinMax[2];
-  int m_zMinMax[2];
-  int m_rMinMax[2];
+    int m_xMinMax[2];
+    int m_yMinMax[2];
+    int m_zMinMax[2];
+    int m_rMinMax[2];
 
-  bool m_ok;
+    bool m_ok;
 
-  double readData(int axis, JOYINFOEX * joy);
+    double readData(int axis, JOYINFOEX * joy);
 
 signals:
 
-  void sigChanged(const gamepad_t &state, double mul);
+    void sigChanged(const gamepad_t &state, double mul);
 
 public slots:
-  void slotTimeout();
+    void slotTimeout();
 
 #endif
 };

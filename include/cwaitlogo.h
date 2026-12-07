@@ -36,20 +36,20 @@ License text: COPYING (in the source tree),
 
 class CWaitLogo : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CWaitLogo(QWidget *parent = 0, QColor c1 = QColor(32, 32, 32), int width = 1);
+    explicit CWaitLogo(QWidget *parent = 0, QColor c1 = QColor(32, 32, 32), int width = 1);
   
 protected:
-  void   paintEvent(QPaintEvent *);
-  int    m_angle;
-  QColor m_c1;
-  int    m_width;
+    void   paintEvent(QPaintEvent *);
+    int    m_angle;
+    QColor m_c1;
+    int    m_width;
 
 signals:
   
 public slots:
-  void updateTime();
+    void updateTime();
   
 };
 

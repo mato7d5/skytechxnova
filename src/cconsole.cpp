@@ -35,23 +35,23 @@ CConsole *pcDebug;
 ///////////////////////////////////
 CConsole::CConsole(QWidget *parent) :
 ///////////////////////////////////
-  QWidget(parent)
+    QWidget(parent)
 {
-  setWindowTitle("SkytechX Nova Log Window");
-  resize(512, 320);
-  setWindowFlags(Qt::CustomizeWindowHint | Qt::WindowTitleHint | Qt::WindowMinMaxButtonsHint);
+    setWindowTitle("SkytechX Nova Log Window");
+    resize(512, 320);
+    setWindowFlags(Qt::CustomizeWindowHint | Qt::WindowTitleHint | Qt::WindowMinMaxButtonsHint);
 
-  QBoxLayout *b = new QBoxLayout(QBoxLayout::LeftToRight, this);
+    QBoxLayout *b = new QBoxLayout(QBoxLayout::LeftToRight, this);
 
-  m_edit = new QTextEdit;
-  m_edit->setStyleSheet("background:black");
-  m_edit->setReadOnly(true);
+    m_edit = new QTextEdit;
+    m_edit->setStyleSheet("background:black");
+    m_edit->setReadOnly(true);
 
-  b->addWidget(m_edit);
-  showMinimized();
+    b->addWidget(m_edit);
+    showMinimized();
 
-  write("SkytechX Nova Log");
-  write("");
+    write("SkytechX Nova Log");
+    write("");
 }
 
 
@@ -59,17 +59,17 @@ CConsole::CConsole(QWidget *parent) :
 void CConsole::write(const char *str, ...)
 ////////////////////////////////////
 {
-  va_list va;
-  char    temp[512];
+    va_list va;
+    char    temp[512];
 
-  va_start(va, str);
-  vsprintf(temp, str, va);
-  va_end(va);
+    va_start(va, str);
+    vsprintf(temp, str, va);
+    va_end(va);
 
-  m_edit->setTextColor(Qt::white);
-  m_edit->append(temp);
+    m_edit->setTextColor(Qt::white);
+    m_edit->append(temp);
 
-  qDebug(temp);
+    qDebug(temp);
 }
 
 
@@ -77,15 +77,15 @@ void CConsole::write(const char *str, ...)
 void CConsole::writeError(const char *str, ...)
 /////////////////////////////////////////
 {
-  va_list va;
-  char    temp[512];
+    va_list va;
+    char    temp[512];
 
-  va_start(va, str);
-  vsprintf(temp, str, va);
-  va_end(va);
+    va_start(va, str);
+    vsprintf(temp, str, va);
+    va_end(va);
 
-  m_edit->setTextColor(Qt::red);
-  m_edit->append(temp);
+    m_edit->setTextColor(Qt::red);
+    m_edit->append(temp);
 
-  qDebug("ERR : %s", temp);
+    qDebug("ERR : %s", temp);
 }

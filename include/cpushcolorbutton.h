@@ -35,15 +35,15 @@ License text: COPYING (in the source tree),
 
 class CPushColorButton : public QPushButton
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CPushColorButton(QWidget *parent = 0);
-  void setColor(QColor color);
+    explicit CPushColorButton(QWidget *parent = 0);
+    void setColor(QColor color);
   
 protected:
-   void paintEvent(QPaintEvent * e);   
+    void paintEvent(QPaintEvent * e);   
 
-   QColor m_color;
+    QColor m_color;
 
 signals:
   

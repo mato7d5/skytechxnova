@@ -48,7 +48,7 @@ public:
 signals:
 
 protected:
-  void paintEvent(QPaintEvent *e);
+    void paintEvent(QPaintEvent *e);
 
 public slots:
     void setPixmap ( const QPixmap & );
@@ -64,30 +64,30 @@ class CSkEventDocDialog;
 
 class CSkEventDocDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CSkEventDocDialog(QWidget *parent, SkEventDocument *event);
-  ~CSkEventDocDialog();
+    explicit CSkEventDocDialog(QWidget *parent, SkEventDocument *event);
+    ~CSkEventDocDialog();
 
 protected:
-  void resizeEvent(QResizeEvent *e);
+    void resizeEvent(QResizeEvent *e);
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_checkBox_toggled(bool checked);
+    void on_checkBox_toggled(bool checked);
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
 private:
-  Ui::CSkEventDocDialog *ui;
-  SkEventDocument *m_event;
-  AspectRatioPixmapLabel *m_label;
+    Ui::CSkEventDocDialog *ui;
+    SkEventDocument *m_event;
+    AspectRatioPixmapLabel *m_label;
 
-  QSize getSize();
+    QSize getSize();
 };
 
 #endif // CSKEVENTDOCDIALOG_H

@@ -37,17 +37,17 @@ License text: COPYING (in the source tree),
 class PixCache
 {
 public:
-  PixCache();  
+    PixCache();  
 
-  void clear();
-  void add(pixCacheKey_t &key, pixCacheItem_t *item, int cost);
-  pixCacheItem_t *get(pixCacheKey_t &key);
-  void setMaxCost(int maxCost);
-  void printCache();
-  int  used();
+    void clear();
+    void add(pixCacheKey_t &key, pixCacheItem_t *item, int cost);
+    pixCacheItem_t *get(pixCacheKey_t &key);
+    void setMaxCost(int maxCost);
+    void printCache();
+    int  used();
 
 private:  
-  QCache <pixCacheKey_t, pixCacheItem_t> m_cache;
+    QCache <pixCacheKey_t, pixCacheItem_t> m_cache;
 };
 
 #endif // PIXCACHE_H

@@ -38,39 +38,39 @@
 
 typedef struct
 {
-  int    delay;
-  double x, y;
-  double fov;
-  double jd;
-  double rot;
+    int    delay;
+    double x, y;
+    double fov;
+    double jd;
+    double rot;
 } curvePoint_t;
 
 class CDemonstration : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CDemonstration(void);
-  ~CDemonstration(void);
-  void setupPoints();
-  void start();
-  void stop();
-  void pause();
-  void rewind();
+    explicit CDemonstration(void);
+    ~CDemonstration(void);
+    void setupPoints();
+    void start();
+    void stop();
+    void pause();
+    void rewind();
 
 private:
-  QEasingCurve *m_curve;
-  QTimer       *m_timer;
-  double        m_progress;
+    QEasingCurve *m_curve;
+    QTimer       *m_timer;
+    double        m_progress;
 
-  QList <curvePoint_t> m_points;
-  bool m_loop;
+    QList <curvePoint_t> m_points;
+    bool m_loop;
 
 signals:
-  void sigAnimChanged(curvePoint_t &point);
+    void sigAnimChanged(curvePoint_t &point);
 
 public slots:
 
-  void slotTimer();
+    void slotTimer();
 
 };
 

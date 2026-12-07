@@ -35,47 +35,47 @@
 #include "cmapview.h"
 
 namespace Ui {
-  class CEphList;
+class CEphList;
 }
 
 class CEphList : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CEphList(QWidget *parent, mapView_t *view);
-  ~CEphList();
+    explicit CEphList(QWidget *parent, mapView_t *view);
+    ~CEphList();
 
 protected:
-  mapView_t m_view;
-  bool showNoObjectSelected(int obj);
-  void generateList();
-  void generateGraph();
+    mapView_t m_view;
+    bool showNoObjectSelected(int obj);
+    void generateList();
+    void generateGraph();
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_checkBox_2_toggled(bool checked);
+    void on_checkBox_2_toggled(bool checked);
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_tabWidget_currentChanged(int index);
+    void on_tabWidget_currentChanged(int index);
 
-  void on_listWidget_currentRowChanged(int currentRow);
+    void on_listWidget_currentRowChanged(int currentRow);
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void on_pushButton_6_clicked();
+    void on_pushButton_6_clicked();
 
-  void on_pushButton_7_clicked();
+    void on_pushButton_7_clicked();
 
 private:
-  Ui::CEphList *ui;
-  bool m_graph;
+    Ui::CEphList *ui;
+    bool m_graph;
 };
 
 #endif // CEPHLIST_H

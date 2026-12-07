@@ -41,17 +41,17 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  double fromFov;
-  double mag;
+    double fromFov;
+    double mag;
 } magRange_t;
 
 typedef struct
 {
-  QString name;
-  bool    italic;
-  int     weight;
-  int     size;
-  QRgb    color;
+    QString name;
+    bool    italic;
+    int     weight;
+    int     size;
+    QRgb    color;
 } font_t;
 
 #define  DSO_COL_NEBULA         0
@@ -94,250 +94,250 @@ typedef struct
 
 typedef struct
 {
-  int  style;
-  int  width;
-  QRgb color;
+    int  style;
+    int  width;
+    QRgb color;
 } penStyle_t;
 
 typedef struct
 {
-  int  type;           // GRID_xx
-  QRgb color;
+    int  type;           // GRID_xx
+    QRgb color;
 } setGrid_t;
 
 typedef struct
 {
-  bool  bStatic;
-  QRgb  staticColor;
-  QRgb  dynamicColor[3];
-  bool  useAltAzmOnly;
+    bool  bStatic;
+    QRgb  staticColor;
+    QRgb  dynamicColor[3];
+    bool  useAltAzmOnly;
 } setBk_t;
 
 typedef struct
 {
-  QRgb  penColor;
-  QRgb  brColor;
-  QRgb  satColor;
-  QRgb  satColorShd;
-  QRgb  lunarFeatures;  
-  float phaseAlpha;
-  int   plnRad;
-  int   satRad;
-  double jupGRSLon;
-  double jupGRSYearDrift;
-  double jupGRSDate;
-  QString moonImage;
-  bool    useCustomMoonTexture;  
+    QRgb  penColor;
+    QRgb  brColor;
+    QRgb  satColor;
+    QRgb  satColorShd;
+    QRgb  lunarFeatures;  
+    float phaseAlpha;
+    int   plnRad;
+    int   satRad;
+    double jupGRSLon;
+    double jupGRSYearDrift;
+    double jupGRSDate;
+    QString moonImage;
+    bool    useCustomMoonTexture;  
 } planet_t;
 
 typedef struct
 {
-  bool  real;
-  QRgb  color;
-  int   radius;
-  float plusMag;
-  float maxMag;
+    bool  real;
+    QRgb  color;
+    int   radius;
+    float plusMag;
+    float maxMag;
 } astCom_t;
 
 typedef struct
 {
-  double propNamesFromFov;
-  double bayerFromFov;
-  bool   bayerPriority;
-  bool   namePriority;
-  bool   useSpectralTp;
-  double flamsFromFov;
-  double varsFromFov;
-  double starSizeFactor;
-  int    saturation;
-  double properMotionYearVec;
-  bool   showVarLabels;
-  bool   showProperMotion; // show vector
-  bool   useProperMotion;  // set true position
-  bool   showGlow;
-  float  glowAlpha;
+    double propNamesFromFov;
+    double bayerFromFov;
+    bool   bayerPriority;
+    bool   namePriority;
+    bool   useSpectralTp;
+    double flamsFromFov;
+    double varsFromFov;
+    double starSizeFactor;
+    int    saturation;
+    double properMotionYearVec;
+    bool   showVarLabels;
+    bool   showProperMotion; // show vector
+    bool   useProperMotion;  // set true position
+    bool   showGlow;
+    float  glowAlpha;
 } setStar_t;
 
 typedef struct
 {
-  penStyle_t main;
-  penStyle_t sec;
-  penStyle_t bnd;
-  QString   linesFile;
-  QString   language;
-  bool      longNames;
-  bool      showNames;
+    penStyle_t main;
+    penStyle_t sec;
+    penStyle_t bnd;
+    QString   linesFile;
+    QString   language;
+    bool      longNames;
+    bool      showNames;
 } const_t;
 
 typedef struct
 {
-  QRgb  color;
-  bool  showDirections;
-  int   alpha;
-  bool  cb_hor_show_alt_azm;
-  bool  hideTextureWhenMove;
+    QRgb  color;
+    bool  showDirections;
+    int   alpha;
+    bool  cb_hor_show_alt_azm;
+    bool  hideTextureWhenMove;
 } horizon_t;
 
 typedef struct
 {
-  bool  bShow;
-  bool  sameAsBkColor;
-  QRgb  color;
-  float light;
-  float dark;
-  float darkest;
+    bool  bShow;
+    bool  sameAsBkColor;
+    QRgb  color;
+    float light;
+    float dark;
+    float darkest;
 } milkyWay_t;
 
 typedef struct
 {
-  bool   bShowAll;
-  double daysBeforeAfterDate;
-  double scale;
-  QRgb   color;
-  QRgb   nonActiveColor;
+    bool   bShowAll;
+    double daysBeforeAfterDate;
+    double scale;
+    QRgb   color;
+    QRgb   nonActiveColor;
 } shower_t;
 
 typedef struct
 {
-  QRgb  color;
+    QRgb  color;
 } setTrack_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setPpmxl_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setUsno2_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setUsnoB1_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setURAT1_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setUCAC4_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setUCAC5_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setNomad_t;
 
 typedef struct
 {
-  bool   show;
-  double fromFOV;
-  double fromMag;
+    bool   show;
+    double fromFOV;
+    double fromMag;
 } setGsc_t;
 
 typedef struct
 {
-  bool  show;
-  QRgb  color;
-  float alpha;
-  double  earthShadowDistance;
+    bool  show;
+    QRgb  color;
+    float alpha;
+    double  earthShadowDistance;
 } setES_t;
 
 typedef struct
 {
-  QRgb  color;
-  double size;
+    QRgb  color;
+    double size;
 } setSatellite_t;
 
 typedef struct
 {
-  bool       dsoTypeShow[DSOT_COUNT];
-  bool       dsoTypeShowAll[DSOT_COUNT];
-  QRgb       dsoColors[DSO_COL_COUNT];
-  int        dsoStyle[DSO_COL_COUNT];
-  int        dsoWidth[DSO_COL_COUNT];
-  QRgb       dsoShapeColor[3];
-  int        dsoShapeAlpha;
-  QString    starBitmapName;
-  magRange_t starRange[MAG_RNG_COUNT];
-  magRange_t dsoRange[MAG_RNG_COUNT];
-  double     dsoNoMagShapeFOV;
-  double     dsoNoMagOtherFOV;
-  double     dsoNoMagFadeFOV;
-  bool       dsoFadeTo;
-  QString    dsoFilter;  
-  bool       dsoFilterType;
+    bool       dsoTypeShow[DSOT_COUNT];
+    bool       dsoTypeShowAll[DSOT_COUNT];
+    QRgb       dsoColors[DSO_COL_COUNT];
+    int        dsoStyle[DSO_COL_COUNT];
+    int        dsoWidth[DSO_COL_COUNT];
+    QRgb       dsoShapeColor[3];
+    int        dsoShapeAlpha;
+    QString    starBitmapName;
+    magRange_t starRange[MAG_RNG_COUNT];
+    magRange_t dsoRange[MAG_RNG_COUNT];
+    double     dsoNoMagShapeFOV;
+    double     dsoNoMagOtherFOV;
+    double     dsoNoMagFadeFOV;
+    bool       dsoFadeTo;
+    QString    dsoFilter;  
+    bool       dsoFilterType;
 
-  setGrid_t  grid[SMCT_COUNT];
-  bool       autoGrid;
-  bool       showGridLabels;
-  bool       showMeridian;
-  QRgb       meridianColor;
+    setGrid_t  grid[SMCT_COUNT];
+    bool       autoGrid;
+    bool       showGridLabels;
+    bool       showMeridian;
+    QRgb       meridianColor;
 
-  bool       smartLabels;
+    bool       smartLabels;
 
-  QRgb       objSelectionColor;
-  penStyle_t measurePoint;
+    QRgb       objSelectionColor;
+    penStyle_t measurePoint;
 
-  setBk_t    background;
-  setStar_t  star;
+    setBk_t    background;
+    setStar_t  star;
 
-  milkyWay_t milkyWay;
-  horizon_t  hor;
-  const_t    constellation;
-  planet_t   planet;
-  shower_t   shower;
-  astCom_t   comet;
-  astCom_t   aster;
-  setSatellite_t satellite;
-  penStyle_t  drawing;
-  setTrack_t tracking;
-  setPpmxl_t ppmxl;
-  setUsno2_t  usno2;
-  setUsnoB1_t usnob1;
-  setNomad_t nomad;
-  setURAT1_t  urat1;
-  setUCAC4_t ucac4;
-  setUCAC5_t ucac5;
-  setGsc_t   gsc;
-  setES_t    es;
+    milkyWay_t milkyWay;
+    horizon_t  hor;
+    const_t    constellation;
+    planet_t   planet;
+    shower_t   shower;
+    astCom_t   comet;
+    astCom_t   aster;
+    setSatellite_t satellite;
+    penStyle_t  drawing;
+    setTrack_t tracking;
+    setPpmxl_t ppmxl;
+    setUsno2_t  usno2;
+    setUsnoB1_t usnob1;
+    setNomad_t nomad;
+    setURAT1_t  urat1;
+    setUCAC4_t ucac4;
+    setUCAC5_t ucac5;
+    setGsc_t   gsc;
+    setES_t    es;
 } setMap_t;
 
 typedef struct
 {
-  bool tracking;
-  bool drawing;
-  bool events;
-  bool mapPosition;
+    bool tracking;
+    bool drawing;
+    bool events;
+    bool mapPosition;
 } setAutosave_t;
 
 typedef struct
 {
-  setMap_t      map;
-  font_t        fonst[FONT_COUNT];
+    setMap_t      map;
+    font_t        fonst[FONT_COUNT];
 } setting_t;
 
 extern setAutosave_t g_autoSave;

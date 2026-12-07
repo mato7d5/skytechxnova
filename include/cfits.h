@@ -42,7 +42,7 @@ class CFits
 {
 public:
     CFits();
-   ~CFits();
+    ~CFits();
     bool    load(QString name, bool &memOk, bool bAll = true, int resizeTo = 0);
     QString getValue(QString name, QString defVal = "");
     QImage *getImage(void);
@@ -75,22 +75,22 @@ public:
     QString m_fileName;
 
 //protected:
-   QImage *m_pix;
-   QImage *m_ori;
+    QImage *m_pix;
+    QImage *m_ori;
 
-   QMap <QString, QString> tFitsMap;
-   void amdpos(double x, double y, double *ra, double *dec);
+    QMap <QString, QString> tFitsMap;
+    void amdpos(double x, double y, double *ra, double *dec);
 
-   double x_pixel_size;
-   double y_pixel_size;
-   double ppo_coef[6];
-   double amd_x_coeff[20];
-   double amd_y_coeff[20];
+    double x_pixel_size;
+    double y_pixel_size;
+    double ppo_coef[6];
+    double amd_x_coeff[20];
+    double amd_y_coeff[20];
 
-   bool   m_edited;
+    bool   m_edited;
 
 private:
-   void readHeader(QFile &f);
+    void readHeader(QFile &f);
 };
 
 #endif // CFITS_H

@@ -36,22 +36,22 @@ License text: COPYING (in the source tree),
 
 class CListWidget : public QListWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CListWidget(QWidget *parent = 0);
+    explicit CListWidget(QWidget *parent = 0);
 
 protected:
-  void keyPressEvent(QKeyEvent *event);
+    void keyPressEvent(QKeyEvent *event);
 
-  QTimer m_timer;
+    QTimer m_timer;
 
 private:
-  QString m_text;
+    QString m_text;
 
 signals:
 
 public slots:
-  void slotTimeout();
+    void slotTimeout();
 
 };
 

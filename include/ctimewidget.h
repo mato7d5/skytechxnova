@@ -40,18 +40,18 @@ class CTimeWidget;
 
 class CTimeWidget : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CTimeWidget(QWidget *parent = 0);
-  ~CTimeWidget();
-  void timeUpdate(mapView_t *view);
+    explicit CTimeWidget(QWidget *parent = 0);
+    ~CTimeWidget();
+    void timeUpdate(mapView_t *view);
 
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
 
 private:
-  Ui::CTimeWidget *ui;
+    Ui::CTimeWidget *ui;
 };
 
 #endif // CTIMEWIDGET_H

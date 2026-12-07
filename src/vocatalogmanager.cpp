@@ -41,156 +41,156 @@ VOCatalogManager::VOCatalogManager()
 
 VOCatalogManager::~VOCatalogManager()
 {
-  QDir dir; // TODO: nefunguje to
-  qDebug() << "remove" << dir.rmpath(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/vo_tables/VII");
+    QDir dir; // TODO: nefunguje to
+    qDebug() << "remove" << dir.rmpath(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/vo_tables/VII");
 }
 
 void VOCatalogManager::scanDir(QDir dir)
 {
-  dir.setNameFilters(QStringList() << "*.dat");
-  dir.setFilter(QDir::Files | QDir::NoDotAndDotDot | QDir::NoSymLinks);
+    dir.setNameFilters(QStringList() << "*.dat");
+    dir.setFilter(QDir::Files | QDir::NoDotAndDotDot | QDir::NoSymLinks);
 
-  //qDebug() << "Scanning: " << dir.path();
+    //qDebug() << "Scanning: " << dir.path();
 
-  QFileInfoList fileList = dir.entryInfoList();
-  for (int i = 0; i< fileList.count(); i++)
-  {
-    if(fileList[i].fileName() == "vo_data.dat")
+    QFileInfoList fileList = dir.entryInfoList();
+    for (int i = 0; i< fileList.count(); i++)
     {
-      m_paths << fileList[i].path();
-      //qDebug() << "Found file: " << fileList[i].filePath();
+        if(fileList[i].fileName() == "vo_data.dat")
+        {
+            m_paths << fileList[i].path();
+            //qDebug() << "Found file: " << fileList[i].filePath();
+        }
     }
-  }
 
-  dir.setFilter(QDir::AllDirs | QDir::NoDotAndDotDot | QDir::NoSymLinks);
-  QStringList dirList = dir.entryList();
-  for (int i=0; i<dirList.size(); ++i)
-  {
-    QString newPath = QString("%1/%2").arg(dir.absolutePath()).arg(dirList.at(i));
-    scanDir(QDir(newPath));
-  }
+    dir.setFilter(QDir::AllDirs | QDir::NoDotAndDotDot | QDir::NoSymLinks);
+    QStringList dirList = dir.entryList();
+    for (int i=0; i<dirList.size(); ++i)
+    {
+        QString newPath = QString("%1/%2").arg(dir.absolutePath()).arg(dirList.at(i));
+        scanDir(QDir(newPath));
+    }
 }
 
 void VOCatalogManager::renderAll(mapView_t *mapView, CSkPainter *pPainter)
 {    
-  foreach (VOCatalogRenderer *item, m_list)
-  {
-    item->render(mapView, pPainter);
-  }
+    foreach (VOCatalogRenderer *item, m_list)
+    {
+        item->render(mapView, pPainter);
+    }
 }
 
 void VOCatalogManager::removeAll()
 {
-  QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/vo_tables/");
+    QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/vo_tables/");
 
-  dir.removeRecursively();
+    dir.removeRecursively();
 
-  foreach (VOCatalogRenderer *item, m_list)
-  {
-    delete item;
-  }
+    foreach (VOCatalogRenderer *item, m_list)
+    {
+        delete item;
+    }
 
-  m_list.clear();
+    m_list.clear();
 }
 
 void VOCatalogManager::remove(const QString &path)
 {
-  QDir dir(path);
+    QDir dir(path);
 
-  dir.removeRecursively();
+    dir.removeRecursively();
 
-  foreach (VOCatalogRenderer *item, m_list)
-  {
-    if (item->m_path == path)
-    {      
-      m_list.removeOne(item);
-      delete item;
-      return;
+    foreach (VOCatalogRenderer *item, m_list)
+    {
+        if (item->m_path == path)
+        {      
+            m_list.removeOne(item);
+            delete item;
+            return;
+        }
     }
-  }
 }
 
 void VOCatalogManager::setShow(bool show, const QString &path)
 {
-  foreach (VOCatalogRenderer *item, m_list)
-  {
-    if (item->m_path == path)
+    foreach (VOCatalogRenderer *item, m_list)
     {
-      item->setShow(show);
-      return;
+        if (item->m_path == path)
+        {
+            item->setShow(show);
+            return;
+        }
     }
-  }
 }
 
 VOCatalogRenderer *VOCatalogManager::get(const QString &path)
 {
-  foreach (VOCatalogRenderer *item, m_list)
-  {
-    if (item->m_path == path)
+    foreach (VOCatalogRenderer *item, m_list)
     {
-      return item;
+        if (item->m_path == path)
+        {
+            return item;
+        }
     }
-  }
 
-  return nullptr;
+    return nullptr;
 }
 
 
 void VOCatalogManager::loadAll()
 {
-  scanDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/vo_tables/");
+    scanDir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/vo_tables/");
 
-  qDebug() << m_paths;
+    qDebug() << m_paths;
 
-  foreach (const QString &path, m_paths)
-  {
-    VOCatalogRenderer *renderer = new VOCatalogRenderer;
-
-    if (!renderer->load(path))
+    foreach (const QString &path, m_paths)
     {
-      qDebug() << "error";
-      delete renderer;
-      continue;
-    }
+        VOCatalogRenderer *renderer = new VOCatalogRenderer;
 
-    m_list.append(renderer);
-  }
+        if (!renderer->load(path))
+        {
+            qDebug() << "error";
+            delete renderer;
+            continue;
+        }
+
+        m_list.append(renderer);
+    }
 }
 
 void VOCatalogManager::load(const QString &path)
 {
-  VOCatalogRenderer *renderer = new VOCatalogRenderer;
+    VOCatalogRenderer *renderer = new VOCatalogRenderer;
 
-  if (!renderer->load(path))
-  {
-    qDebug() << "error loading ";    
-    delete renderer;  
-    return;
-  }
+    if (!renderer->load(path))
+    {
+        qDebug() << "error loading ";    
+        delete renderer;  
+        return;
+    }
 
-  m_list.append(renderer);
+    m_list.append(renderer);
 }
 
 bool VOCatalogManager::findObject(const QString &name, VOItem_t **objectPtr, VOCatalogRenderer **renderer)
 {
-  QByteArray nameArray = name.toLatin1();
+    QByteArray nameArray = name.toLatin1();
 
-  foreach (VOCatalogRenderer *item, m_list)
-  {
-    if (item->m_show)
+    foreach (VOCatalogRenderer *item, m_list)
     {
-      foreach (const VOItem_t &object, item->m_data)
-      {
-        if (qstricmp(object.name, nameArray) == 0)
+        if (item->m_show)
         {
-          VOItem_t &tmp =  const_cast<VOItem_t &>(object);
-          *objectPtr = &tmp;
-          *renderer = item;
-          return true;
+            foreach (const VOItem_t &object, item->m_data)
+            {
+                if (qstricmp(object.name, nameArray) == 0)
+                {
+                    VOItem_t &tmp =  const_cast<VOItem_t &>(object);
+                    *objectPtr = &tmp;
+                    *renderer = item;
+                    return true;
+                }
+            }
         }
-      }
     }
-  }
 
-  return false;
+    return false;
 }

@@ -31,63 +31,63 @@ License text: COPYING (in the source tree),
 #include "ui_csavetm.h"
 
 CSaveTM::CSaveTM(QWidget *parent, double jd, const radec_t &rd) :
-  QDialog(parent),
-  ui(new Ui::CSaveTM)
+    QDialog(parent),
+    ui(new Ui::CSaveTM)
 {
-  ui->setupUi(this);
-  ui->lineEdit->setFocus();
-  m_jd = jd;
-  m_rd = rd;
+    ui->setupUi(this);
+    ui->lineEdit->setFocus();
+    m_jd = jd;
+    m_rd = rd;
 
-  ui->label->setText(getStrDate(jd, 0) + " " + getStrTime(jd, 0));
+    ui->label->setText(getStrDate(jd, 0) + " " + getStrTime(jd, 0));
 }
 
 CSaveTM::~CSaveTM()
 {
-  delete ui;
+    delete ui;
 }
 
 void CSaveTM::changeEvent(QEvent *e)
 {
-  QDialog::changeEvent(e);
-  switch (e->type()) {
-  case QEvent::LanguageChange:
-    ui->retranslateUi(this);
-    break;
-  default:
-    break;
-  }
+    QDialog::changeEvent(e);
+    switch (e->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        break;
+    default:
+        break;
+    }
 }
 
 // OK
 void CSaveTM::on_pushButton_2_clicked()
 {
-  QString str = ui->lineEdit->text();
+    QString str = ui->lineEdit->text();
 
-  if (str.isEmpty() || str.contains(';'))
-  {
-    ui->lineEdit->setFocus();
-    return;
-  }
-
-  SkFile f(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/timemarks/timemarks.dat");
-  QTextStream s(&f);
-
-  if (f.open(SkFile::WriteOnly | SkFile::Text | SkFile::Append))
-  {
-    s << str << ";" << QString::number(m_jd, 'f', 8);
-    if (ui->checkBox->isChecked())
+    if (str.isEmpty() || str.contains(';'))
     {
-      s << ";" << R2D(m_rd.Ra) << ";" << R2D(m_rd.Dec);
+        ui->lineEdit->setFocus();
+        return;
     }
-    s << "\n";
-  }
 
-  done(DL_OK);
+    SkFile f(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/timemarks/timemarks.dat");
+    QTextStream s(&f);
+
+    if (f.open(SkFile::WriteOnly | SkFile::Text | SkFile::Append))
+    {
+        s << str << ";" << QString::number(m_jd, 'f', 8);
+        if (ui->checkBox->isChecked())
+        {
+            s << ";" << R2D(m_rd.Ra) << ";" << R2D(m_rd.Dec);
+        }
+        s << "\n";
+    }
+
+    done(DL_OK);
 }
 
 // cancel
 void CSaveTM::on_pushButton_clicked()
 {
-  done(DL_CANCEL);
+    done(DL_CANCEL);
 }

@@ -38,37 +38,37 @@ class VOCatalogManagerDialog;
 
 class VOCatalogManagerDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VOCatalogManagerDialog(QWidget *parent = 0);
-  ~VOCatalogManagerDialog();
+    explicit VOCatalogManagerDialog(QWidget *parent = 0);
+    ~VOCatalogManagerDialog();
 
 protected:
-  void closeEvent(QCloseEvent *event);
+    void closeEvent(QCloseEvent *event);
 
 private slots:
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void slotPreview();
+    void slotPreview();
 
-  void on_pushButton_6_clicked();
+    void on_pushButton_6_clicked();
 
-  void on_comboBox_currentIndexChanged(int index);
+    void on_comboBox_currentIndexChanged(int index);
 
 private:
-  Ui::VOCatalogManagerDialog *ui;
+    Ui::VOCatalogManagerDialog *ui;
 
-  void fillList();
-  void removeEmptyDir(QDir dir);
+    void fillList();
+    void removeEmptyDir(QDir dir);
 };
 
 #endif // VOCATALOGMANAGERDIALOG_H

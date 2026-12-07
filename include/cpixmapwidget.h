@@ -37,16 +37,16 @@ class QPixmap;
 
 class CPixmapWidget : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CPixmapWidget(QWidget *parent = 0);
-  void setPixmap(const QPixmap& pixmap);
+    explicit CPixmapWidget(QWidget *parent = 0);
+    void setPixmap(const QPixmap& pixmap);
 
 protected:
-  void paintEvent(QPaintEvent *);
+    void paintEvent(QPaintEvent *);
 
 private:
-  QPixmap m_pixmap;
+    QPixmap m_pixmap;
 
 signals:
 

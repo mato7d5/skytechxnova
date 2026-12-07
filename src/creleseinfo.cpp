@@ -35,50 +35,50 @@ License text: COPYING (in the source tree),
 #include <QDebug>
 
 CReleseInfo::CReleseInfo(QWidget *parent) :
-  QDialog(parent),
-  ui(new Ui::CReleseInfo)
+    QDialog(parent),
+    ui(new Ui::CReleseInfo)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  QString str;
+    QString str;
 
-  QFile f("../release.txt");
+    QFile f("../release.txt");
 
-  if (f.open(QFile::Text | QFile::ReadOnly))
-  {
-    QTextStream ts(&f);
-    ts.setEncoding(QStringConverter::Utf8);
-
-    int cnt = 0;
-    while (!ts.atEnd())
+    if (f.open(QFile::Text | QFile::ReadOnly))
     {
-      QString line = ts.readLine();
+        QTextStream ts(&f);
+        ts.setEncoding(QStringConverter::Utf8);
 
-      if (line.startsWith("="))
-      {
-        cnt++;
-      }
-      if (cnt == 3)
-      {
-        break;
-      }
-      str += line + "\n";
+        int cnt = 0;
+        while (!ts.atEnd())
+        {
+            QString line = ts.readLine();
+
+            if (line.startsWith("="))
+            {
+                cnt++;
+            }
+            if (cnt == 3)
+            {
+                break;
+            }
+            str += line + "\n";
+        }
+
+        f.close();
     }
 
-    f.close();
-  }
-
-  ui->plainTextEdit->appendPlainText(str);
-  ui->plainTextEdit->moveCursor(QTextCursor::Start) ;
-  ui->plainTextEdit->ensureCursorVisible();
+    ui->plainTextEdit->appendPlainText(str);
+    ui->plainTextEdit->moveCursor(QTextCursor::Start) ;
+    ui->plainTextEdit->ensureCursorVisible();
 }
 
 CReleseInfo::~CReleseInfo()
 {
-  delete ui;
+    delete ui;
 }
 
 void CReleseInfo::on_pushButton_clicked()
 {
-  done(0);
+    done(0);
 }

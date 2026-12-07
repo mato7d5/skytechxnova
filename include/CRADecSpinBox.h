@@ -35,9 +35,9 @@ License text: COPYING (in the source tree),
 
 class CDecSpinBox : public QFrame
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  typedef QFrame BASECLASS;
+    typedef QFrame BASECLASS;
 
 public:
     CDecSpinBox(QWidget* parent = 0);
@@ -60,9 +60,9 @@ private:
 
 class CRASpinBox : public QFrame
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  typedef QFrame BASECLASS;
+    typedef QFrame BASECLASS;
 
 public:
     CRASpinBox(QWidget* parent = 0);
@@ -82,9 +82,9 @@ private:
 
 class CRADecSpinBox : public QFrame
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  typedef QFrame BASECLASS;
+    typedef QFrame BASECLASS;
 
 public:
     CRADecSpinBox(QWidget* parent = 0);

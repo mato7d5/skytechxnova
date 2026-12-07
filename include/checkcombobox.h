@@ -34,8 +34,8 @@ License text: COPYING (in the source tree),
 class CheckComboBox : public QComboBox
 {
 public:
-  CheckComboBox(QWidget *parent = nullptr);
-  void addItem(bool checked, const QString &text, const QVariant &userData);
+    CheckComboBox(QWidget *parent = nullptr);
+    void addItem(bool checked, const QString &text, const QVariant &userData);
 };
 
 #endif // CHECKCOMBOBOX_H

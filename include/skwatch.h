@@ -44,30 +44,30 @@ class SkStopWatchCtrl;
 
 class SkWatch : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit SkWatch(QWidget *parent = 0);
-  void render();
-  void setTime(const QTime time);
-  void setCtrl(SkStopWatchCtrl *ctrl);
+    explicit SkWatch(QWidget *parent = 0);
+    void render();
+    void setTime(const QTime time);
+    void setCtrl(SkStopWatchCtrl *ctrl);
 
 public slots:
-  void setStyle(int style);
-  void updateStopWatch(const QTime &time);
+    void setStyle(int style);
+    void updateStopWatch(const QTime &time);
 
 protected:
-  void paintEvent(QPaintEvent *e);
-  void resizeEvent(QResizeEvent *e);
-  int heightForWidth(int w) const;
-  QSize sizeHint() const;
+    void paintEvent(QPaintEvent *e);
+    void resizeEvent(QResizeEvent *e);
+    int heightForWidth(int w) const;
+    QSize sizeHint() const;
 
 private:
-  int      m_style;
-  QPixmap *m_background;
-  QTime    m_time;
-  QTime    m_stopWatch;
+    int      m_style;
+    QPixmap *m_background;
+    QTime    m_time;
+    QTime    m_stopWatch;
 
-  SkStopWatchCtrl *m_ctrl;
+    SkStopWatchCtrl *m_ctrl;
 
 signals:
 

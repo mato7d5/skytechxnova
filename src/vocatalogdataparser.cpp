@@ -32,32 +32,32 @@ License text: COPYING (in the source tree),
 #include <QDebug>
 
 VOCatalogDataParser::VOCatalogDataParser() :
-  m_inTable(false)
+    m_inTable(false)
 {
 
 }
 
 bool VOCatalogDataParser::parse(const QByteArray &data, QList<VOCatalogHeader> &catalogs, QList<VOCooSys> &cooSys, QList<QStringList> &dataOut)
 {
-  if (data.isEmpty())
-  {
+    if (data.isEmpty())
+    {
+        return false;
+    }
+
+    if (parseXml(data))
+    {
+        catalogs = m_list;
+        cooSys = m_cooSys;
+        dataOut = m_data;
+        return true;
+    }
+
     return false;
-  }
-
-  if (parseXml(data))
-  {
-    catalogs = m_list;
-    cooSys = m_cooSys;
-    dataOut = m_data;
-    return true;
-  }
-
-  return false;
 }
 
 void VOCatalogDataParser::dataRowEnd(QStringList row)
 {
-  m_data.append(row);  
+    m_data.append(row);  
 }
 
 void VOCatalogDataParser::dataEnd()

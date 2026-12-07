@@ -47,67 +47,67 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  quint64 srcid;  
-  qint32  rag,dcg;
-  qint16  erg, edg;
-  qint8   flg, nu1;
-  qint16  epi;
-  qint32  ira,idc;
-  qint16  pmir,pmid,pmer,pmed, phgm,im1,rmag,jmag,hmag,kmag;
+    quint64 srcid;  
+    qint32  rag,dcg;
+    qint16  erg, edg;
+    qint8   flg, nu1;
+    qint16  epi;
+    qint32  ira,idc;
+    qint16  pmir,pmid,pmer,pmed, phgm,im1,rmag,jmag,hmag,kmag;
 } ucac5CatStar_t;
 
 #pragma pack ()
 
 typedef struct
 {
-  radec_t rd;
-  qint64  id;
-  short   zone;
-  qint32  num;
-  short   pm[2];  
-  short   mag;
-  short   rmag;
-  short   hmag;
-  short   jmag;
-  short   kmag;
+    radec_t rd;
+    qint64  id;
+    short   zone;
+    qint32  num;
+    short   pm[2];  
+    short   mag;
+    short   rmag;
+    short   hmag;
+    short   jmag;
+    short   kmag;
 } ucac5Star_t;
 
 typedef struct
 {
-  QList <ucac5Star_t> stars;
-  ulong               timer;
+    QList <ucac5Star_t> stars;
+    ulong               timer;
 } ucac5Region_t;
 
 typedef struct
 {
-  int ra; // 0..1440
-  int index;
+    int ra; // 0..1440
+    int index;
 } ucac5AccItem_t;
 
 typedef struct
 {
-  QList <ucac5AccItem_t> item;
+    QList <ucac5AccItem_t> item;
 } ucac5Acc_t;
 
 class CUCAC5
 {
 public:
-  CUCAC5();
-  ucac5Region_t *getRegion(int gscRegion);
-  void getStarPos(radec_t &rd, const ucac5Star_t &s, double yr);
-  bool getStar(ucac5Star_t &s, int zone, int pos);
-  bool loadAccFile();
-  void setUCAC5Dir(const QString dir);
+    CUCAC5();
+    ucac5Region_t *getRegion(int gscRegion);
+    void getStarPos(radec_t &rd, const ucac5Star_t &s, double yr);
+    bool getStar(ucac5Star_t &s, int zone, int pos);
+    bool loadAccFile();
+    void setUCAC5Dir(const QString dir);
 
 private:
-  bool loadRegion(int gscRegion, ucac5Region_t *region);
-  bool setStar(ucac5Star_t &star, const ucac5CatStar_t &ucac5, int z, int num);
+    bool loadRegion(int gscRegion, ucac5Region_t *region);
+    bool setStar(ucac5Star_t &star, const ucac5CatStar_t &ucac5, int z, int num);
 
-  QMap <int, ucac5Region_t> m_region;
-  QMap <int, ucac5Acc_t>    m_acc;
-  bool                      m_accLoaded;
-  QString                   m_folder;
-  int                       m_maxRegions;
+    QMap <int, ucac5Region_t> m_region;
+    QMap <int, ucac5Acc_t>    m_acc;
+    bool                      m_accLoaded;
+    QString                   m_folder;
+    int                       m_maxRegions;
 };
 
 extern CUCAC5 cUcac5;

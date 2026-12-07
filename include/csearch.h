@@ -58,8 +58,8 @@ License text: COPYING (in the source tree),
 class CSearch
 {
 public:
-  CSearch();
-  static bool search(mapView_t *mapView, QString str, double &ra, double &dec, double &fov, mapObj_t &obj);
+    CSearch();
+    static bool search(mapView_t *mapView, QString str, double &ra, double &dec, double &fov, mapObj_t &obj);
 };
 
 #endif // CSEARCH_H

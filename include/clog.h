@@ -35,12 +35,12 @@ License text: COPYING (in the source tree),
 class CLog
 {
 public:
-  CLog();
- ~CLog();
-  void write(const char *msg, ...);
+    CLog();
+    ~CLog();
+    void write(const char *msg, ...);
 
 private:
-  FILE *m_pLog;
+    FILE *m_pLog;
 };
 
 extern CLog slog;

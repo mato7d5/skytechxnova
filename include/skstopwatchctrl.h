@@ -38,28 +38,28 @@ class SkStopWatchCtrl;
 
 class SkStopWatchCtrl : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit SkStopWatchCtrl(QWidget *parent = 0);
-  ~SkStopWatchCtrl();  
+    explicit SkStopWatchCtrl(QWidget *parent = 0);
+    ~SkStopWatchCtrl();  
 
 private slots:
-  void on_pushButton_clicked();
-  void on_pushButton_3_clicked();
-  void slotUpdate();
+    void on_pushButton_clicked();
+    void on_pushButton_3_clicked();
+    void slotUpdate();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
 signals:
-  void sigTime(const QTime &time);
+    void sigTime(const QTime &time);
 
 private:
-  Ui::SkStopWatchCtrl *ui;  
-  QElapsedTimer m_timer;
-  bool m_running;
+    Ui::SkStopWatchCtrl *ui;  
+    QElapsedTimer m_timer;
+    bool m_running;
 };
 
 #endif // SKSTOPWATCHCTRL_H

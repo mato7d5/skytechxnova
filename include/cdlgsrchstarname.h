@@ -39,7 +39,7 @@
 class CLWI_SStars: public QListWidgetItem
 {
 public:
-  bool operator< ( const QListWidgetItem & other ) const;
+    bool operator< ( const QListWidgetItem & other ) const;
 };
 
 namespace Ui {
@@ -48,27 +48,27 @@ class CDlgSrchStarName;
 
 class CDlgSrchStarName : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CDlgSrchStarName(QWidget *parent, const mapView_t *view);
-  ~CDlgSrchStarName();
+    explicit CDlgSrchStarName(QWidget *parent, const mapView_t *view);
+    ~CDlgSrchStarName();
 
-  tychoStar_t *m_tycho;
-  mapObj_t     m_mapObj;
+    tychoStar_t *m_tycho;
+    mapObj_t     m_mapObj;
 
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_treeView_doubleClicked(const QModelIndex &);
+    void on_treeView_doubleClicked(const QModelIndex &);
 
 private:
-  Ui::CDlgSrchStarName *ui;
+    Ui::CDlgSrchStarName *ui;
 };
 
 #endif // CDLGSRCHSTARNAME_H

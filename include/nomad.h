@@ -42,44 +42,44 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  qint32 ra;
-  qint32 dec;
-  float pmRa;
-  float pmDec;
-  qint16 magR;
-  qint16 magV;
-  qint16 magB;
-  qint16 magJ;
-  qint16 magH;
-  qint16 magK;
+    qint32 ra;
+    qint32 dec;
+    float pmRa;
+    float pmDec;
+    qint16 magR;
+    qint16 magV;
+    qint16 magB;
+    qint16 magJ;
+    qint16 magH;
+    qint16 magK;
 
-  qint32 id;  // not part of file
-  qint16 zone;
+    qint32 id;  // not part of file
+    qint16 zone;
 } nomad_t;
 
 typedef struct
 {
-  QList  <nomad_t> stars;
-  ulong            timer;
+    QList  <nomad_t> stars;
+    ulong            timer;
 } NomadRegion_t;
 
 class Nomad
 {
 public:
-  Nomad();
-  bool getStar(int zone, int id, nomad_t *star);
-  void setNomadDir(const QString &name);
-  NomadRegion_t *getRegion(int gscRegion);
-  static float getMagnitude(const nomad_t *star);
-  static float getBVIndex(const nomad_t *star);
+    Nomad();
+    bool getStar(int zone, int id, nomad_t *star);
+    void setNomadDir(const QString &name);
+    NomadRegion_t *getRegion(int gscRegion);
+    static float getMagnitude(const nomad_t *star);
+    static float getBVIndex(const nomad_t *star);
 
 private:
-  bool loadRegion(int gscRegion, NomadRegion_t *region);
+    bool loadRegion(int gscRegion, NomadRegion_t *region);
 
-  QMap <int, NomadRegion_t> m_region;
-  bool m_notFound[NUM_GSC_REGS];
-  QString m_folder;
-  int m_maxRegions;
+    QMap <int, NomadRegion_t> m_region;
+    bool m_notFound[NUM_GSC_REGS];
+    QString m_folder;
+    int m_maxRegions;
 };
 
 extern Nomad g_nomad;

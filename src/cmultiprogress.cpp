@@ -40,36 +40,36 @@ CMultiProgress::CMultiProgress(QWidget *parent) :
 
 void CMultiProgress::paintEvent(QPaintEvent *)
 {
-  QPainter p(this);  
+    QPainter p(this);  
 
-  p.fillRect(rect(), QColor(255, 255, 255));
+    p.fillRect(rect(), QColor(255, 255, 255));
 
-  QList <int> tList;
-  QMap <qint64, int>::iterator i;
-  for (i = tMap.begin(); i != tMap.end(); ++i)
-  {
-    tList.append(i.value());
-  }
+    QList <int> tList;
+    QMap <qint64, int>::iterator i;
+    for (i = tMap.begin(); i != tMap.end(); ++i)
+    {
+        tList.append(i.value());
+    }
 
-  std::sort(tList.begin(), tList.end(), std::greater<int>());
+    std::sort(tList.begin(), tList.end(), std::greater<int>());
 
-  float delta = width() / 100.0;
+    float delta = width() / 100.0;
 
-  for (int i = 0; i < tList.count(); i++)
-  {
-    QColor col;
+    for (int i = 0; i < tList.count(); i++)
+    {
+        QColor col;
 
-    if ((i % 2) == 0)
-      col = QColor(32, 32, 128);
-    else
-      col = QColor(64, 64, 200);
+        if ((i % 2) == 0)
+            col = QColor(32, 32, 128);
+        else
+            col = QColor(64, 64, 200);
 
-    p.fillRect(0, 0, tList[i] * delta, height(), col);
-  }
+        p.fillRect(0, 0, tList[i] * delta, height(), col);
+    }
 
-  p.setBrush(Qt::NoBrush);
-  p.setPen(QColor(32, 32, 32));
-  p.drawRect(rect());
+    p.setBrush(Qt::NoBrush);
+    p.setPen(QColor(32, 32, 32));
+    p.drawRect(rect());
 }
 
 
@@ -77,21 +77,21 @@ void CMultiProgress::paintEvent(QPaintEvent *)
 // value 0..100
 void CMultiProgress::setProgressValue(qint64 id, int value)
 {
-  if (value <= 0)
-  {
-    tMap.remove(id);
+    if (value <= 0)
+    {
+        tMap.remove(id);
 
-    if (tMap.count() == 0)
-      qDebug("MultiProgress is empty.");
+        if (tMap.count() == 0)
+            qDebug("MultiProgress is empty.");
+
+        update();
+        return;
+    }
+
+    if (tMap[id] == value)
+        return;
+
+    tMap[id] = value;
 
     update();
-    return;
-  }
-
-  if (tMap[id] == value)
-    return;
-
-  tMap[id] = value;
-
-  update();
 }

@@ -35,13 +35,13 @@ License text: COPYING (in the source tree),
 
 class PlanetReport : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  PlanetReport(const mapView_t *view);
-  QString generate();
+    PlanetReport(const mapView_t *view);
+    QString generate();
 
 private:
-  mapView_t m_view;
+    mapView_t m_view;
 };
 
 #endif // PLANETREPORT_H

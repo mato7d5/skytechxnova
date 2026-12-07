@@ -38,63 +38,63 @@ XmlAttrParser::XmlAttrParser()
 bool XmlAttrParser::begin(const QString &data)
 {
 
-  m_result = true;
+    m_result = true;
 
-  if (data.isEmpty())
-  {
-    return false;
-  }
+    if (data.isEmpty())
+    {
+        return false;
+    }
 
-  parseXml(data);
+    parseXml(data);
 
-  return m_result;
+    return m_result;
 }
 
 bool XmlAttrParser::error(const SkXmlParseException &exception)
 {
-  qDebug() << "xml error";
-  m_result = false;
+    qDebug() << "xml error";
+    m_result = false;
 
-  return true;
+    return true;
 }
 
 bool XmlAttrParser::fatalError(const SkXmlParseException &exception)
 {
-  qDebug() << "xml fatal error";
-  m_result = false;
+    qDebug() << "xml fatal error";
+    m_result = false;
 
-  return true;
+    return true;
 }
 
 bool XmlAttrParser::endElement(const QString &namespaceURI, const QString &localName, const QString &qName)
 {
-  if (!m_item.m_element.isEmpty())
-  {
-    m_list.append(m_item);
-  }
+    if (!m_item.m_element.isEmpty())
+    {
+        m_list.append(m_item);
+    }
 
-  m_item.clear();
+    m_item.clear();
 
-  return true;
+    return true;
 }
 
 bool XmlAttrParser::startElement(const QString &namespaceURI, const QString &localName, const QString &qName, const SkXmlAttributes &attributes)
 {
-  m_item.m_element = qName;
+    m_item.m_element = qName;
 
-  for (int i = 0; i < attributes.count(); i++)
-  {
-    XmlAttrItem::pair_t attr;
+    for (int i = 0; i < attributes.count(); i++)
+    {
+        XmlAttrItem::pair_t attr;
 
-    QString name = attributes.qName(i);
-    QString value = attributes.value(i);
+        QString name = attributes.qName(i);
+        QString value = attributes.value(i);
 
-    attr.name = name;
-    attr.value = value;
+        attr.name = name;
+        attr.value = value;
 
-    m_item.m_attr.append(attr);
-  }
+        m_item.m_attr.append(attr);
+    }
 
-  return true;
+    return true;
 }
 

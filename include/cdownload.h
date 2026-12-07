@@ -40,30 +40,30 @@
 
 class CDownload : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CDownload(QObject *parent = 0);
-  void     beginBkImage(QString &url, QString &fileName);
-  void     beginFile(QString url, QString fileName);
+    explicit CDownload(QObject *parent = 0);
+    void     beginBkImage(QString &url, QString &fileName);
+    void     beginFile(QString url, QString fileName);
 
 protected:
-  QNetworkAccessManager manager;
-  QString               m_fileName;  
-  QNetworkReply        *m_reply;
-  SkFile                m_file;
+    QNetworkAccessManager manager;
+    QString               m_fileName;  
+    QNetworkReply        *m_reply;
+    SkFile                m_file;
 
 signals:
-  void sigFinished(void);
-  void sigProgress(qint64 id, int val);
-  void sigProgressTotal(qint64 total, int val, QNetworkReply *reply);
-  void sigError(QString str);  
-  void sigFileDone(QNetworkReply::NetworkError error, const QString &errorString);
+    void sigFinished(void);
+    void sigProgress(qint64 id, int val);
+    void sigProgressTotal(qint64 total, int val, QNetworkReply *reply);
+    void sigError(QString str);  
+    void sigFileDone(QNetworkReply::NetworkError error, const QString &errorString);
 
 public slots:
-  void slotProgress(qint64 recv ,qint64 total);
-  void slotDownloadFinished(QNetworkReply*reply);  
-  void slotDownloadFileFinished(QNetworkReply*reply);
-  void slotFileReadyRead();
+    void slotProgress(qint64 recv ,qint64 total);
+    void slotDownloadFinished(QNetworkReply*reply);  
+    void slotDownloadFileFinished(QNetworkReply*reply);
+    void slotFileReadyRead();
 
 };
 

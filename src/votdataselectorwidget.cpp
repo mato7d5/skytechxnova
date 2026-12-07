@@ -33,61 +33,61 @@ License text: COPYING (in the source tree),
 
 
 VOTDataSelectorWidget::VOTDataSelectorWidget(QWidget *parent, const VOCatalogHeader &header) :
-  QWidget(parent),
-  ui(new Ui::VOTDataSelectorWidget)
+    QWidget(parent),
+    ui(new Ui::VOTDataSelectorWidget)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  // FIXME: remove LaTeX formating
-  //ui->label_2->setText(header.m_desc.mid(0, 80));
-  ui->label_2->setText(header.m_desc);
-  ui->label_2->setToolTip(getStringSeparated(header.m_desc, 60));
+    // FIXME: remove LaTeX formating
+    //ui->label_2->setText(header.m_desc.mid(0, 80));
+    ui->label_2->setText(header.m_desc);
+    ui->label_2->setToolTip(getStringSeparated(header.m_desc, 60));
 
-  ui->label->setText(tr("Count : ") + getNumber(header.m_count));
+    ui->label->setText(tr("Count : ") + getNumber(header.m_count));
 
-  QStandardItemModel *model = new QStandardItemModel(0, 4);
-  model->setHeaderData(0, Qt::Horizontal, tr("Name"));
-  model->setHeaderData(1, Qt::Horizontal, tr("UCD"));
-  model->setHeaderData(2, Qt::Horizontal, tr("Unit"));
-  model->setHeaderData(3, Qt::Horizontal, tr("Description"));
+    QStandardItemModel *model = new QStandardItemModel(0, 4);
+    model->setHeaderData(0, Qt::Horizontal, tr("Name"));
+    model->setHeaderData(1, Qt::Horizontal, tr("UCD"));
+    model->setHeaderData(2, Qt::Horizontal, tr("Unit"));
+    model->setHeaderData(3, Qt::Horizontal, tr("Description"));
 
-  ui->treeView->setModel(model);
-  ui->treeView->setRootIsDecorated(false);
-  ui->treeView->setSortingEnabled(false);
+    ui->treeView->setModel(model);
+    ui->treeView->setRootIsDecorated(false);
+    ui->treeView->setSortingEnabled(false);
 
-  foreach (const VOField &item, header.m_field)
-  {
-    QStandardItem *item1 = new QStandardItem;
-    QStandardItem *item2 = new QStandardItem;
-    QStandardItem *item3 = new QStandardItem;
-    QStandardItem *item4 = new QStandardItem;
+    foreach (const VOField &item, header.m_field)
+    {
+        QStandardItem *item1 = new QStandardItem;
+        QStandardItem *item2 = new QStandardItem;
+        QStandardItem *item3 = new QStandardItem;
+        QStandardItem *item4 = new QStandardItem;
 
-    QList <QStandardItem *> row;
+        QList <QStandardItem *> row;
 
-    item1->setText(item.m_name);
-    item1->setEditable(false);
+        item1->setText(item.m_name);
+        item1->setEditable(false);
 
-    item2->setText(item.m_ucd);
-    item2->setEditable(false);
+        item2->setText(item.m_ucd);
+        item2->setEditable(false);
 
-    item3->setText(item.m_unit);
-    item3->setEditable(false);
+        item3->setText(item.m_unit);
+        item3->setEditable(false);
 
-    item4->setText(item.m_desc);
-    item4->setEditable(false);
+        item4->setText(item.m_desc);
+        item4->setEditable(false);
 
-    row << item1 << item2 << item3 << item4;
+        row << item1 << item2 << item3 << item4;
 
-    model->appendRow(row);
-  }
+        model->appendRow(row);
+    }
 
-  ui->treeView->resizeColumnToContents(0);
-  ui->treeView->resizeColumnToContents(1);
-  ui->treeView->resizeColumnToContents(2);
-  ui->treeView->resizeColumnToContents(3);
+    ui->treeView->resizeColumnToContents(0);
+    ui->treeView->resizeColumnToContents(1);
+    ui->treeView->resizeColumnToContents(2);
+    ui->treeView->resizeColumnToContents(3);
 }
 
 VOTDataSelectorWidget::~VOTDataSelectorWidget()
 {
-  delete ui;
+    delete ui;
 }

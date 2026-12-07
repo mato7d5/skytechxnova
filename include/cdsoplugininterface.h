@@ -38,21 +38,21 @@ class CDSOPluginInterface
 {
 public:
 
-  typedef struct
-  {
-    QString  label;
-    QString  value;
-  } dsoPlgItem_t;
+    typedef struct
+    {
+        QString  label;
+        QString  value;
+    } dsoPlgItem_t;
 
-  typedef struct
-  {
-    QString title;
-    QList <dsoPlgItem_t> items;
-  } dsoPlgOut_t;
+    typedef struct
+    {
+        QString title;
+        QList <dsoPlgItem_t> items;
+    } dsoPlgOut_t;
 
-  virtual void init(QString path) = 0;
-  virtual dsoPlgOut_t getDesc(const QString name1, const QString name2) = 0;
-  virtual QString getTitle() = 0;
+    virtual void init(QString path) = 0;
+    virtual dsoPlgOut_t getDesc(const QString name1, const QString name2) = 0;
+    virtual QString getTitle() = 0;
 };
 
 QT_BEGIN_NAMESPACE

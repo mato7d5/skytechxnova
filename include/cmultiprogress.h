@@ -46,7 +46,7 @@ protected:
 signals:
 
 public slots:
-  void setProgressValue(qint64 id, int value); // 0.100
+    void setProgressValue(qint64 id, int value); // 0.100
 
 };
 

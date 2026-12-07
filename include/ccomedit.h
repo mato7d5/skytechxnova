@@ -40,40 +40,40 @@ class CComEdit;
 
 class CComEdit : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CComEdit(QWidget *parent, bool bNew, comet_t *a);
-  ~CComEdit();
+    explicit CComEdit(QWidget *parent, bool bNew, comet_t *a);
+    ~CComEdit();
 
-  comet_t *m_a;
+    comet_t *m_a;
 
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
 
 private slots:
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_spinBox_valueChanged(int arg1);
+    void on_spinBox_valueChanged(int arg1);
 
-  void on_spinBox_2_valueChanged(int arg1);
+    void on_spinBox_2_valueChanged(int arg1);
 
-  void on_doubleSpinBox_5_valueChanged(double arg1);
+    void on_doubleSpinBox_5_valueChanged(double arg1);
 
-  void on_doubleSpinBox_7_valueChanged(double arg1);
+    void on_doubleSpinBox_7_valueChanged(double arg1);
 
-  void on_dsb_a_valueChanged(double arg1);
+    void on_dsb_a_valueChanged(double arg1);
 
-  void on_pb_copy_clicked();
+    void on_pb_copy_clicked();
 
-  void on_pb_from_clip_clicked();
+    void on_pb_from_clip_clicked();
 
 private:
-  Ui::CComEdit *ui;
-  void calcA(double q);
-  void calcQ(double a);
+    Ui::CComEdit *ui;
+    void calcA(double q);
+    void calcQ(double a);
 };
 
 #endif // CCOMEDIT_H

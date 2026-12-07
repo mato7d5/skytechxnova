@@ -47,22 +47,22 @@
 
 typedef struct
 {
-  SKPOINT p[4];
+    SKPOINT p[4];
 } dsoRect_t;
 
 typedef struct
 {
-  char     catName[32];
-  QString  commonName;
+    char     catName[32];
+    QString  commonName;
 } dsoCommonName_t;
 
 class CDso : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  public:
+public:
     CDso();
-   ~CDso();
+    ~CDso();
     void load();
     void createSectors();
     void setPainter(CSkPainter *p, QImage *pImg);

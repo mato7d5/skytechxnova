@@ -41,30 +41,30 @@ class CAstComSearch;
 
 class CAstComSearch : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CAstComSearch(QWidget *parent, double jd, bool isComet);
-  ~CAstComSearch();
+    explicit CAstComSearch(QWidget *parent, double jd, bool isComet);
+    ~CAstComSearch();
 
-  radec_t m_rd;
-  double  m_fov;
-  mapObj_t m_mapObj;
+    radec_t m_rd;
+    double  m_fov;
+    mapObj_t m_mapObj;
 
 protected:
-  void changeEvent(QEvent *e);
-  bool m_bComet;
+    void changeEvent(QEvent *e);
+    bool m_bComet;
 
 private slots:
-  void slotSelChange(QModelIndex &index);
-  void on_pushButton_2_clicked();
+    void slotSelChange(QModelIndex &index);
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_treeView_doubleClicked(const QModelIndex &);
+    void on_treeView_doubleClicked(const QModelIndex &);
 
 private:
-  Ui::CAstComSearch *ui;
+    Ui::CAstComSearch *ui;
 };
 
 #endif // CASTCOMSEARCH_H

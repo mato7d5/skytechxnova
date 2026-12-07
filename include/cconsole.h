@@ -36,18 +36,18 @@
 
 class CConsole : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CConsole(QWidget *parent = 0);
+    explicit CConsole(QWidget *parent = 0);
 
-  void write(const char *str...);
-  void writeError(const char *str...);
+    void write(const char *str...);
+    void writeError(const char *str...);
 signals:
 
 public slots:
 
 protected:
-  QTextEdit *m_edit;
+    QTextEdit *m_edit;
 
 };
 

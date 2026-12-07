@@ -51,48 +51,48 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  double    lon;
-  double    lat;
-  double    rad;  // in km.
-  QString   name;
-  int       type; // LFT_xxx
-  QString   desc;
+    double    lon;
+    double    lat;
+    double    rad;  // in km.
+    QString   name;
+    int       type; // LFT_xxx
+    QString   desc;
 } lunarItem_t;
 
 typedef struct lfParam_t
 {
-  lfParam_t ()
-  {
-    bShowLF = true;
-    bShowDiam = false;
-    bShowLabels = true;
-    minDetail = 10;
-    maxKmDiam = 10;
-    filter = 2;
-  }
+    lfParam_t ()
+    {
+        bShowLF = true;
+        bShowDiam = false;
+        bShowLabels = true;
+        minDetail = 10;
+        maxKmDiam = 10;
+        filter = 2;
+    }
 
-  bool    bShowLF;
-  bool    bShowDiam;
-  bool    bShowLabels;
-  qint32  minDetail;
-  qint32  maxKmDiam;
-  qint32  filter;
+    bool    bShowLF;
+    bool    bShowDiam;
+    bool    bShowLabels;
+    qint32  minDetail;
+    qint32  maxKmDiam;
+    qint32  filter;
 } lfParam_t;
 
 class CLunarFeatures : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  CLunarFeatures();
-  void load(QString name);
-  void draw(CSkPainter *p, SKPOINT *pt, int rad, orbit_t *moon, mapView_t *view);
-  bool search(QString str, mapView_t *view, double &ra, double &dec, double &fov, int searchIndex = -1);
-  bool getCoordinates(const mapView_t *view, const QPointF &center, const QPointF &pos, double &lon, double &lat, QString &desc);
-  bool isVisible(int index, mapView_t *view);
-  static QString getTypeName(int id);
-  QStringList getNames();
+    CLunarFeatures();
+    void load(QString name);
+    void draw(CSkPainter *p, SKPOINT *pt, int rad, orbit_t *moon, mapView_t *view);
+    bool search(QString str, mapView_t *view, double &ra, double &dec, double &fov, int searchIndex = -1);
+    bool getCoordinates(const mapView_t *view, const QPointF &center, const QPointF &pos, double &lon, double &lat, QString &desc);
+    bool isVisible(int index, mapView_t *view);
+    static QString getTypeName(int id);
+    QStringList getNames();
 
-  QList <lunarItem_t>  tLunarItems;
+    QList <lunarItem_t>  tLunarItems;
 };
 
 extern CLunarFeatures cLunarFeatures;

@@ -47,26 +47,26 @@ class CSelTelePlug;
 
 class CSelTelePlug : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
   
 public:
-  explicit CSelTelePlug(QWidget *parent = 0);
-  ~CSelTelePlug();
+    explicit CSelTelePlug(QWidget *parent = 0);
+    ~CSelTelePlug();
 
-  QString m_libName;
+    QString m_libName;
   
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
   
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_listWidget_doubleClicked(const QModelIndex &index);
+    void on_listWidget_doubleClicked(const QModelIndex &index);
 
 private:
-  Ui::CSelTelePlug *ui;
+    Ui::CSelTelePlug *ui;
 };
 
 #endif // CSELTELEPLUG_H

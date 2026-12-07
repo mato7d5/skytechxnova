@@ -42,47 +42,47 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  bool     used;
-  SGP4    *sgp4;
-  QString  name;
-  QString  id;
-  double   period;
-  double   inclination;
-  double   perigee;
-  double   epoch;
-  QString  data[3];
+    bool     used;
+    SGP4    *sgp4;
+    QString  name;
+    QString  id;
+    double   period;
+    double   inclination;
+    double   perigee;
+    double   epoch;
+    QString  data[3];
 } tleItem_t;
 
 typedef struct
 {
-  QString name;
+    QString name;
 
-  double  longitude;
-  double  latitude;
-  double  altitude;
+    double  longitude;
+    double  latitude;
+    double  altitude;
 
-  double azimuth;
-  double elevation;
-  double range;
+    double azimuth;
+    double elevation;
+    double range;
 
 } satellite_t;
 
 class CSGP4
 {
 public:
-  CSGP4();
-  bool loadTLEData(const QString &fileName);
-  bool solve(int index, const mapView_t *view, satellite_t *out);
-  void setObserver(mapView_t *view);
-  tleItem_t *tleItem(int index);
-  QString getName(int index);
-  QString getID(int index);
-  int count();
-  void removeAll();
+    CSGP4();
+    bool loadTLEData(const QString &fileName);
+    bool solve(int index, const mapView_t *view, satellite_t *out);
+    void setObserver(mapView_t *view);
+    tleItem_t *tleItem(int index);
+    QString getName(int index);
+    QString getID(int index);
+    int count();
+    void removeAll();
 
 private:
-  QList <tleItem_t> m_data;
-  Observer m_obs;
+    QList <tleItem_t> m_data;
+    Observer m_obs;
 };
 
 extern CSGP4 sgp4;

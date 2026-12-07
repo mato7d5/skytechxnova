@@ -50,22 +50,22 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  double rise;
-  double transit;
-  double set;
-  double rAzm, sAzm, tAlt;
-     int flag; // RTS_xxx
-     int rts;  // RTS_T_xxx or
+    double rise;
+    double transit;
+    double set;
+    double rAzm, sAzm, tAlt;
+    int flag; // RTS_xxx
+    int rts;  // RTS_T_xxx or
 } rts_t;
 
 typedef struct
 {
-  double beginAstroTw;
-  double beginNauticalTw;
-  double beginCivilTw;
-  double endCivilTw;
-  double endNauticalTw;
-  double endAstroTw;
+    double beginAstroTw;
+    double beginNauticalTw;
+    double beginCivilTw;
+    double endCivilTw;
+    double endNauticalTw;
+    double endAstroTw;
 } daylight_t;
 
 class CRts
@@ -83,11 +83,11 @@ public:
 protected:
     bool calcSunPosAtAlt(double start, double atAlt, double *jdTo, mapView_t *view, bool center, bool ascent);
 
-  double getRTSRaDecFromPtr(radec_t *rd, qint64 ptr, int type, double jd);
+    double getRTSRaDecFromPtr(radec_t *rd, qint64 ptr, int type, double jd);
 
-  CAstro *ast;
-  bool   m_bLow;
-  double m_limit;
+    CAstro *ast;
+    bool   m_bLow;
+    double m_limit;
 };
 
 #endif // CRTS_H

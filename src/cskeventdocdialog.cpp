@@ -42,116 +42,116 @@ AspectRatioPixmapLabel::AspectRatioPixmapLabel(QWidget *parent) :
 
 void AspectRatioPixmapLabel::paintEvent(QPaintEvent *)
 {
-  QPainter p(this);
+    QPainter p(this);
 
-  if (m_pix.isNull())
-  {
-    return;
-  }
-  QPixmap pix = m_pix.scaled(size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    if (m_pix.isNull())
+    {
+        return;
+    }
+    QPixmap pix = m_pix.scaled(size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
 
-  p.setRenderHint(QPainter::SmoothPixmapTransform);
-  p.drawPixmap(width() / 2 - pix.width() / 2, height() / 2 - pix.height() / 2, pix);
+    p.setRenderHint(QPainter::SmoothPixmapTransform);
+    p.drawPixmap(width() / 2 - pix.width() / 2, height() / 2 - pix.height() / 2, pix);
 }
 
 void AspectRatioPixmapLabel::setPixmap(const QPixmap &p)
 {
-  m_pix = p;
-  update();
+    m_pix = p;
+    update();
 }
 
 CSkEventDocDialog::CSkEventDocDialog(QWidget *parent, SkEventDocument *event) :
-  QDialog(parent),
-  ui(new Ui::CSkEventDocDialog)
+    QDialog(parent),
+    ui(new Ui::CSkEventDocDialog)
 {
-  setWindowFlags(windowFlags() | Qt::WindowMaximizeButtonHint);
-  m_event = event;
+    setWindowFlags(windowFlags() | Qt::WindowMaximizeButtonHint);
+    m_event = event;
 
-  const int screenHeight = QGuiApplication::primaryScreen()->geometry().height();
+    const int screenHeight = QGuiApplication::primaryScreen()->geometry().height();
 
-  ui->setupUi(this);
-  resize(screenHeight * 0.8 / 1.414, screenHeight * 0.8);
+    ui->setupUi(this);
+    resize(screenHeight * 0.8 / 1.414, screenHeight * 0.8);
 
-  AspectRatioPixmapLabel *label = new AspectRatioPixmapLabel();
-  m_label = label;
-  ui->verticalLayout->addWidget(label);
-  updateGeometry();
+    AspectRatioPixmapLabel *label = new AspectRatioPixmapLabel();
+    m_label = label;
+    ui->verticalLayout->addWidget(label);
+    updateGeometry();
 
-  QGraphicsDropShadowEffect *eff = new QGraphicsDropShadowEffect();
-  eff->setBlurRadius(13);
+    QGraphicsDropShadowEffect *eff = new QGraphicsDropShadowEffect();
+    eff->setBlurRadius(13);
 
-  label->setGraphicsEffect(eff);
-  label->setMinimumSize(512, 512);
-  label->setFrameStyle(QFrame::Box);
+    label->setGraphicsEffect(eff);
+    label->setMinimumSize(512, 512);
+    label->setFrameStyle(QFrame::Box);
 }
 
 CSkEventDocDialog::~CSkEventDocDialog()
 {
-  delete ui;
+    delete ui;
 }
 
 void CSkEventDocDialog::resizeEvent(QResizeEvent *)
 {
-  QImage image(getSize(), QImage::Format_ARGB32);
-  m_event->create(&image, ui->checkBox->isChecked());
+    QImage image(getSize(), QImage::Format_ARGB32);
+    m_event->create(&image, ui->checkBox->isChecked());
 
-  QPixmap pixmap = QPixmap::fromImage(image);
-  m_label->setPixmap(pixmap);
+    QPixmap pixmap = QPixmap::fromImage(image);
+    m_label->setPixmap(pixmap);
 }
 
 void CSkEventDocDialog::on_pushButton_clicked()
 {
-  done(DL_OK);
+    done(DL_OK);
 }
 
 void CSkEventDocDialog::on_pushButton_2_clicked()
 {
-  QPrinter prn(QPrinter::ScreenResolution);
-  QPrintDialog dlg(&prn, this);
+    QPrinter prn(QPrinter::ScreenResolution);
+    QPrintDialog dlg(&prn, this);
 
-  prn.setPageOrientation(QPageLayout::Portrait);
-  prn.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout::Millimeter);
+    prn.setPageOrientation(QPageLayout::Portrait);
+    prn.setPageMargins(QMarginsF(10, 10, 10, 10), QPageLayout::Millimeter);
 
-  if (dlg.exec() == DL_CANCEL)
-  {
-    return;
-  }
+    if (dlg.exec() == DL_CANCEL)
+    {
+        return;
+    }
 
-  m_event->create(&prn, ui->checkBox->isChecked());
+    m_event->create(&prn, ui->checkBox->isChecked());
 }
 
 void CSkEventDocDialog::on_checkBox_toggled(bool checked)
 {
-  QImage image(getSize(), QImage::Format_ARGB32);
+    QImage image(getSize(), QImage::Format_ARGB32);
 
-  m_event->create(&image, checked);
+    m_event->create(&image, checked);
 
-  QPixmap pixmap = QPixmap::fromImage(image);
-  m_label->setPixmap(pixmap);
+    QPixmap pixmap = QPixmap::fromImage(image);
+    m_label->setPixmap(pixmap);
 }
 
 QSize CSkEventDocDialog::getSize()
 {
-  int width = 800;
-  return QSize(width, width * 1.414);
+    int width = 800;
+    return QSize(width, width * 1.414);
 }
 
 void CSkEventDocDialog::on_pushButton_3_clicked()
 {
-  QFileDialog dlg(this);
+    QFileDialog dlg(this);
 
-  QString file = dlg.getSaveFileName(this, tr("Save PDF File"), "", "PDF (*.pdf)");
-  if (!file.isEmpty())
-  {
-    QPrinter printer(QPrinter::ScreenResolution);
+    QString file = dlg.getSaveFileName(this, tr("Save PDF File"), "", "PDF (*.pdf)");
+    if (!file.isEmpty())
+    {
+        QPrinter printer(QPrinter::ScreenResolution);
 
-    printer.setOutputFormat(QPrinter::PdfFormat);
-    printer.setPageMargins(QMarginsF(5, 5, 5, 5), QPageLayout::Millimeter);
-    printer.setPageSize(QPageSize(QPageSize::A4));
-    printer.setOutputFileName(file);
+        printer.setOutputFormat(QPrinter::PdfFormat);
+        printer.setPageMargins(QMarginsF(5, 5, 5, 5), QPageLayout::Millimeter);
+        printer.setPageSize(QPageSize(QPageSize::A4));
+        printer.setOutputFileName(file);
 
-    qDebug() << printer.paperRect(QPrinter::DevicePixel);
+        qDebug() << printer.paperRect(QPrinter::DevicePixel);
 
-    m_event->create(&printer, ui->checkBox->isChecked());
-  }
+        m_event->create(&printer, ui->checkBox->isChecked());
+    }
 }

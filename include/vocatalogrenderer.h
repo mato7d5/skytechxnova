@@ -40,40 +40,40 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  QString name;
-  QString ucd;
-  QString unit;
-  QString desc;
-  QString value;
+    QString name;
+    QString ucd;
+    QString unit;
+    QString desc;
+    QString value;
 } VOTableItem_t;
 
 class VOCatalogRenderer
 {
 public:
-  VOCatalogRenderer();
-  bool load(const QString &filePath);
-  void render(mapView_t *mapView, CSkPainter *pPainter);
-  void setShow(bool show);  
-  QList <VOTableItem_t> getTableItem(VOItem_t &object);
+    VOCatalogRenderer();
+    bool load(const QString &filePath);
+    void render(mapView_t *mapView, CSkPainter *pPainter);
+    void setShow(bool show);  
+    QList <VOTableItem_t> getTableItem(VOItem_t &object);
 
-  radec_t            m_minRD;
-  radec_t            m_maxRD;
+    radec_t            m_minRD;
+    radec_t            m_maxRD;
 
-  bool               m_show;
-  QVector <VOItem_t> m_data;
-  int                m_type;
-  QString            m_path;
-  QString            m_desc;
-  QString            m_name;
-  QString            m_id;
-  QString            m_comment;
-  float              m_brightestMag;  
-  QImage             m_preview;
-  BBox               m_bbox;
+    bool               m_show;
+    QVector <VOItem_t> m_data;
+    int                m_type;
+    QString            m_path;
+    QString            m_desc;
+    QString            m_name;
+    QString            m_id;
+    QString            m_comment;
+    float              m_brightestMag;  
+    QImage             m_preview;
+    BBox               m_bbox;
 
-  double             m_raCenter;
-  double             m_decCenter;
-  double             m_fov;
+    double             m_raCenter;
+    double             m_decCenter;
+    double             m_fov;
 };
 
 #endif // VOCATALOGRENDERER_H

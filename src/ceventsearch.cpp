@@ -62,111 +62,111 @@ using namespace searchEvent;
 static int getVisibility(int type, mapView_t *view, double jd1, double jd2, int m_id = -1)
 //////////////////////////////////////////////////////////////////////////////////////////
 {
-  if (type == EVT_OCCULTATION)
-  {
-    orbit_t o, s;
-
-    view->jd = jd1;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(m_id, &o);
-    cAstro.calcPlanet(PT_SUN, &s);
-    bool oVis1 = o.lAlt > 0;
-    bool sVis1 = s.lAlt + DMS2RAD(0, 0, s.sy / 2) > 0;
-
-    view->jd = jd2;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(m_id, &o);
-    cAstro.calcPlanet(PT_SUN, &s);
-    bool oVis2 = o.lAlt > 0;
-    bool sVis2 = s.lAlt + DMS2RAD(0, 0, s.sy / 2) > 0;
-
-    if (sVis1 && sVis2)
-    { // sun above horizon
-      return(EVV_NONE);
-    }
-
-    if (oVis1 && oVis2)
+    if (type == EVT_OCCULTATION)
     {
-      return(EVV_FULL);
-    }
+        orbit_t o, s;
 
-    if (oVis1 || oVis2)
+        view->jd = jd1;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(m_id, &o);
+        cAstro.calcPlanet(PT_SUN, &s);
+        bool oVis1 = o.lAlt > 0;
+        bool sVis1 = s.lAlt + DMS2RAD(0, 0, s.sy / 2) > 0;
+
+        view->jd = jd2;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(m_id, &o);
+        cAstro.calcPlanet(PT_SUN, &s);
+        bool oVis2 = o.lAlt > 0;
+        bool sVis2 = s.lAlt + DMS2RAD(0, 0, s.sy / 2) > 0;
+
+        if (sVis1 && sVis2)
+        { // sun above horizon
+            return(EVV_NONE);
+        }
+
+        if (oVis1 && oVis2)
+        {
+            return(EVV_FULL);
+        }
+
+        if (oVis1 || oVis2)
+        {
+            return(EVV_PARTIAL);
+        }
+
+        return(EVV_NONE);
+    }
+    else
+    if (type == EVT_ELONGATION || type == EVT_OPPOSITION || type == EVT_CONJUCTION)
     {
-      return(EVV_PARTIAL);
+        orbit_t o, s;
+
+        view->jd = jd1;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(PT_SUN, &s);
+        cAstro.calcPlanet(m_id, &o);
+
+        bool sVis = s.lAlt + DMS2RAD(0, 0, s.sy / 2) > 0;
+        bool oVis = o.lAlt > 0;
+
+        if (!oVis)
+            return(EVV_NONE);
+        if (sVis)
+            return(EVV_NONE);
+
+        return(EVV_FULL);
+    }
+    else
+    if (type == EVT_SOLARECL || type == EVT_SUNTRANSIT)
+    {
+        orbit_t s1, s2;
+
+        view->jd = jd1;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(PT_SUN, &s1);
+
+        view->jd = jd2;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(PT_SUN, &s2);
+
+        bool s1Vis = s1.lAlt + DMS2RAD(0, 0, s1.sy / 2) > 0;
+        bool s2Vis = s2.lAlt + DMS2RAD(0, 0, s2.sy / 2) > 0;
+
+        if (!s1Vis && !s2Vis)
+            return(EVV_NONE);
+
+        if ((s1Vis && !s2Vis) || (!s1Vis && s2Vis))
+            return(EVV_PARTIAL);
+
+        return(EVV_FULL);
+    }
+    else
+    if (type == EVT_LUNARECL)
+    {
+        orbit_t s1, s2;
+
+        view->jd = jd1;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(PT_MOON, &s1);
+
+        view->jd = jd2;
+        cAstro.setParam(view);
+        cAstro.calcPlanet(PT_MOON, &s2);
+
+        bool s1Vis = s1.lAlt + DMS2RAD(0, 0, s1.sy / 2) > 0;
+        bool s2Vis = s2.lAlt + DMS2RAD(0, 0, s2.sy / 2) > 0;
+
+        if (!s1Vis && !s2Vis)
+            return(EVV_NONE);
+
+        if ((s1Vis && !s2Vis) || (!s1Vis && s2Vis))
+            return(EVV_PARTIAL);
+
+        return(EVV_FULL);
     }
 
-    return(EVV_NONE);
-  }
-  else
-  if (type == EVT_ELONGATION || type == EVT_OPPOSITION || type == EVT_CONJUCTION)
-  {
-    orbit_t o, s;
-
-    view->jd = jd1;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(PT_SUN, &s);
-    cAstro.calcPlanet(m_id, &o);
-
-    bool sVis = s.lAlt + DMS2RAD(0, 0, s.sy / 2) > 0;
-    bool oVis = o.lAlt > 0;
-
-    if (!oVis)
-      return(EVV_NONE);
-    if (sVis)
-      return(EVV_NONE);
-
     return(EVV_FULL);
-  }
-  else
-  if (type == EVT_SOLARECL || type == EVT_SUNTRANSIT)
-  {
-    orbit_t s1, s2;
-
-    view->jd = jd1;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(PT_SUN, &s1);
-
-    view->jd = jd2;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(PT_SUN, &s2);
-
-    bool s1Vis = s1.lAlt + DMS2RAD(0, 0, s1.sy / 2) > 0;
-    bool s2Vis = s2.lAlt + DMS2RAD(0, 0, s2.sy / 2) > 0;
-
-    if (!s1Vis && !s2Vis)
-      return(EVV_NONE);
-
-    if ((s1Vis && !s2Vis) || (!s1Vis && s2Vis))
-      return(EVV_PARTIAL);
-
-    return(EVV_FULL);
-  }
-  else
-  if (type == EVT_LUNARECL)
-  {
-    orbit_t s1, s2;
-
-    view->jd = jd1;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(PT_MOON, &s1);
-
-    view->jd = jd2;
-    cAstro.setParam(view);
-    cAstro.calcPlanet(PT_MOON, &s2);
-
-    bool s1Vis = s1.lAlt + DMS2RAD(0, 0, s1.sy / 2) > 0;
-    bool s2Vis = s2.lAlt + DMS2RAD(0, 0, s2.sy / 2) > 0;
-
-    if (!s1Vis && !s2Vis)
-      return(EVV_NONE);
-
-    if ((s1Vis && !s2Vis) || (!s1Vis && s2Vis))
-      return(EVV_PARTIAL);
-
-    return(EVV_FULL);
-  }
-
-  return(EVV_FULL);
 }
 
 CEventSearch::CEventSearch(QWidget *parent, mapView_t *view) :
@@ -181,37 +181,37 @@ CEventSearch::CEventSearch(QWidget *parent, mapView_t *view) :
 
     if (geocentric)
     {
-      ui->rb_geo_2->setChecked(true);
+        ui->rb_geo_2->setChecked(true);
     }
     else
     {
-      ui->rb_topo_2->setChecked(true);
+        ui->rb_topo_2->setChecked(true);
     }
 
     switch (evType)
     {
-      case 0:
+    case 0:
         ui->radioButton->setChecked(true);
         break;
-      case 1:
+    case 1:
         ui->radioButton_2->setChecked(true);
         break;
-      case 2:
+    case 2:
         ui->radioButton_3->setChecked(true);
         break;
-      case 3:
+    case 3:
         ui->radioButton_4->setChecked(true);
         break;
-      case 4:
+    case 4:
         ui->radioButton_5->setChecked(true);
         break;
-      case 5:
+    case 5:
         ui->radioButton_6->setChecked(true);
         break;
-      case 6:
+    case 6:
         ui->radioButton_7->setChecked(true);
         break;
-      case 7:
+    case 7:
         ui->radioButton_8->setChecked(true);
         break;
     }
@@ -231,13 +231,13 @@ CEventSearch::CEventSearch(QWidget *parent, mapView_t *view) :
 
     for (int i = 0; i < 9; i++)
     {
-      QStandardItem *item = new QStandardItem;
-      item->setText(cAstro.getName(i));
-      item->setCheckable(true);
-      item->setCheckState(Qt::Unchecked);
-      item->setEditable(false);
-      item->setData(i);
-      model->appendRow(item);
+        QStandardItem *item = new QStandardItem;
+        item->setText(cAstro.getName(i));
+        item->setCheckable(true);
+        item->setCheckState(Qt::Unchecked);
+        item->setEditable(false);
+        item->setData(i);
+        model->appendRow(item);
     }
 
     ui->listView->setModel(model);
@@ -246,10 +246,10 @@ CEventSearch::CEventSearch(QWidget *parent, mapView_t *view) :
 
     if (bFirst)
     {
-      int y = (int)jdGetYearFromJD(view->jd);
-      bFirst = false;
-      sFrom = QDate(y, 1, 1);
-      sTo = QDate(y, 12, 31);
+        int y = (int)jdGetYearFromJD(view->jd);
+        bFirst = false;
+        sFrom = QDate(y, 1, 1);
+        sTo = QDate(y, 12, 31);
     }
 
     ui->dateEdit->setDate(sFrom);
@@ -258,104 +258,104 @@ CEventSearch::CEventSearch(QWidget *parent, mapView_t *view) :
 
 CEventSearch::~CEventSearch()
 {
-  g_geocentric = oldGeocentric;
-  delete ui;
+    g_geocentric = oldGeocentric;
+    delete ui;
 }
 
 
 void CEventSearch::setObjects(void)
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
 
-  ui->listView->selectionModel()->reset();
+    ui->listView->selectionModel()->reset();
 
-  for (int i = 0; i < 9; i++)
-  {
-    item = model->item(i);
-    item->setCheckState(Qt::Unchecked);
-    item->setEnabled(true);
-  }
+    for (int i = 0; i < 9; i++)
+    {
+        item = model->item(i);
+        item->setCheckState(Qt::Unchecked);
+        item->setEnabled(true);
+    }
 
-  switch (evType)
-  {
+    switch (evType)
+    {
     case 0: // solar ecl.
     case 1: // lunar ecl.
-      ui->listView->setEnabled(false);
-      item = model->item(PT_SUN);
-      item->setCheckState(Qt::Checked);
-      item = model->item(PT_MOON);
-      item->setCheckState(Qt::Checked);
-      break;
+        ui->listView->setEnabled(false);
+        item = model->item(PT_SUN);
+        item->setCheckState(Qt::Checked);
+        item = model->item(PT_MOON);
+        item->setCheckState(Qt::Checked);
+        break;
 
     case 7:
-      ui->listView->setEnabled(false);
-      item = model->item(PT_MOON);
-      item->setCheckState(Qt::Checked);
-      break;
+        ui->listView->setEnabled(false);
+        item = model->item(PT_MOON);
+        item->setCheckState(Qt::Checked);
+        break;
 
     case 2: // conjuction
-      ui->listView->setEnabled(true);
-      item = model->item(PT_SUN);
-      item->setEnabled(false);
-      break;
+        ui->listView->setEnabled(true);
+        item = model->item(PT_SUN);
+        item->setEnabled(false);
+        break;
 
-   case 3: // opposition
-      ui->listView->setEnabled(true);
-      item = model->item(PT_MERCURY);
-      item->setEnabled(false);
-      item = model->item(PT_VENUS);
-      item->setEnabled(false);
-      item = model->item(PT_SUN);
-      item->setEnabled(false);
-      item = model->item(PT_MOON);
-      item->setEnabled(false);
-      break;
+    case 3: // opposition
+        ui->listView->setEnabled(true);
+        item = model->item(PT_MERCURY);
+        item->setEnabled(false);
+        item = model->item(PT_VENUS);
+        item->setEnabled(false);
+        item = model->item(PT_SUN);
+        item->setEnabled(false);
+        item = model->item(PT_MOON);
+        item->setEnabled(false);
+        break;
 
-   case 4: // sun transit
-      ui->listView->setEnabled(true);
-      item = model->item(PT_MARS);
-      item->setEnabled(false);
-      item = model->item(PT_JUPITER);
-      item->setEnabled(false);
-      item = model->item(PT_SATURN);
-      item->setEnabled(false);
-      item = model->item(PT_URANUS);
-      item->setEnabled(false);
-      item = model->item(PT_NEPTUNE);
-      item->setEnabled(false);
-      item = model->item(PT_SUN);
-      item->setEnabled(false);
-      item = model->item(PT_MOON);
-      item->setEnabled(false);
-      break;
+    case 4: // sun transit
+        ui->listView->setEnabled(true);
+        item = model->item(PT_MARS);
+        item->setEnabled(false);
+        item = model->item(PT_JUPITER);
+        item->setEnabled(false);
+        item = model->item(PT_SATURN);
+        item->setEnabled(false);
+        item = model->item(PT_URANUS);
+        item->setEnabled(false);
+        item = model->item(PT_NEPTUNE);
+        item->setEnabled(false);
+        item = model->item(PT_SUN);
+        item->setEnabled(false);
+        item = model->item(PT_MOON);
+        item->setEnabled(false);
+        break;
 
     case 5: // lunar occultation
-      ui->listView->setEnabled(true);
-      item = model->item(PT_SUN);
-      item->setEnabled(false);
-      item = model->item(PT_MOON);
-      item->setEnabled(false);
-      break;
+        ui->listView->setEnabled(true);
+        item = model->item(PT_SUN);
+        item->setEnabled(false);
+        item = model->item(PT_MOON);
+        item->setEnabled(false);
+        break;
 
     case 6: // max. elongation
-      ui->listView->setEnabled(true);
-      item = model->item(PT_MARS);
-      item->setEnabled(false);
-      item = model->item(PT_JUPITER);
-      item->setEnabled(false);
-      item = model->item(PT_SATURN);
-      item->setEnabled(false);
-      item = model->item(PT_URANUS);
-      item->setEnabled(false);
-      item = model->item(PT_NEPTUNE);
-      item->setEnabled(false);
-      item = model->item(PT_SUN);
-      item->setEnabled(false);
-      item = model->item(PT_MOON);
-      item->setEnabled(false);
-      break;
-  }
+        ui->listView->setEnabled(true);
+        item = model->item(PT_MARS);
+        item->setEnabled(false);
+        item = model->item(PT_JUPITER);
+        item->setEnabled(false);
+        item = model->item(PT_SATURN);
+        item->setEnabled(false);
+        item = model->item(PT_URANUS);
+        item->setEnabled(false);
+        item = model->item(PT_NEPTUNE);
+        item->setEnabled(false);
+        item = model->item(PT_SUN);
+        item->setEnabled(false);
+        item = model->item(PT_MOON);
+        item->setEnabled(false);
+        break;
+    }
 }
 
 void CEventSearch::changeEvent(QEvent *e)
@@ -372,426 +372,426 @@ void CEventSearch::changeEvent(QEvent *e)
 
 void CEventSearch::on_radioButton_8_clicked()
 {
-  evType = 7;
-  setObjects();
+    evType = 7;
+    setObjects();
 }
 
 void CEventSearch::on_radioButton_7_clicked()
 {
-  evType = 6;
-  setObjects();
+    evType = 6;
+    setObjects();
 }
 
 
 void CEventSearch::on_radioButton_6_clicked()
 {
-  evType = 5;
-  setObjects();
+    evType = 5;
+    setObjects();
 }
 
 void CEventSearch::on_radioButton_5_clicked()
 {
-  evType = 4;
-  setObjects();
+    evType = 4;
+    setObjects();
 }
 
 void CEventSearch::on_radioButton_4_clicked()
 {
-  evType = 3;
-  setObjects();
+    evType = 3;
+    setObjects();
 }
 
 void CEventSearch::on_radioButton_3_clicked()
 {
-  evType = 2;
-  setObjects();
+    evType = 2;
+    setObjects();
 }
 
 void CEventSearch::on_radioButton_2_clicked()
 {
-  evType = 1;
-  setObjects();
+    evType = 1;
+    setObjects();
 }
 
 void CEventSearch::on_radioButton_clicked()
 {
-  evType = 0;
-  setObjects();
+    evType = 0;
+    setObjects();
 }
 
 void CEventSearch::on_pushButton_2_clicked()
 {
-  QDateTime t1(QDate(ui->dateEdit->date()), QTime(0, 0, 0));
-  QDateTime t2(QDate(ui->dateEdit_2->date()), QTime(0, 0, 0));
+    QDateTime t1(QDate(ui->dateEdit->date()), QTime(0, 0, 0));
+    QDateTime t2(QDate(ui->dateEdit_2->date()), QTime(0, 0, 0));
 
-  sFrom = ui->dateEdit->date();
-  sTo = ui->dateEdit_2->date();
+    sFrom = ui->dateEdit->date();
+    sTo = ui->dateEdit_2->date();
 
-  jdFrom = jdGetJDFrom_DateTime(&t1);
-  jdTo   = jdGetJDFrom_DateTime(&t2);
+    jdFrom = jdGetJDFrom_DateTime(&t1);
+    jdTo   = jdGetJDFrom_DateTime(&t2);
 
-  if (jdFrom >= jdTo)
-  {
-    msgBoxError(this, tr("Invalid date interval!!!"));
-    return;
-  }
+    if (jdFrom >= jdTo)
+    {
+        msgBoxError(this, tr("Invalid date interval!!!"));
+        return;
+    }
 
-  geocentric = ui->rb_geo_2->isChecked();
+    geocentric = ui->rb_geo_2->isChecked();
 
-  g_geocentric = geocentric;
+    g_geocentric = geocentric;
 
-  SK_DEBUG_TIMER_START(1);
+    SK_DEBUG_TIMER_START(1);
 
-  highPrec = ui->checkBox->checkState();
-  totLEcl = ui->checkBox_2->checkState();
-  totSEcl = ui->checkBox_3->checkState();
+    highPrec = ui->checkBox->checkState();
+    totLEcl = ui->checkBox_2->checkState();
+    totSEcl = ui->checkBox_3->checkState();
 
-  maxConjDist = ui->spinBox->value();
+    maxConjDist = ui->spinBox->value();
 
-  bool bOk;
+    bool bOk;
 
-  switch (evType)
-  {
+    switch (evType)
+    {
     case 0:
-      bOk = commonEvent(EVT_SOLARECL);
-      break;
+        bOk = commonEvent(EVT_SOLARECL);
+        break;
 
     case 1:
-      bOk = commonEvent(EVT_LUNARECL);
-      break;
+        bOk = commonEvent(EVT_LUNARECL);
+        break;
 
     case 2:
-      bOk = conjuction();
-      break;
+        bOk = conjuction();
+        break;
 
     case 3:
-      bOk = opposition();
-      break;
+        bOk = opposition();
+        break;
 
     case 4:
-      bOk = commonEvent(EVT_SUNTRANSIT);
-      break;
+        bOk = commonEvent(EVT_SUNTRANSIT);
+        break;
 
     case 5:
-      bOk = commonEvent(EVT_OCCULTATION);
-      break;
+        bOk = commonEvent(EVT_OCCULTATION);
+        break;
 
     case 6:
-      bOk = maxElongation();
-      break;
+        bOk = maxElongation();
+        break;
 
     case 7:
-      bOk = biggestMoon();
-      break;
+        bOk = biggestMoon();
+        break;
 
     default:
-      return;
-  }
-
-  if (!bOk)
-  {
-    for (int i = 0; i < tThread.count(); i++)
-    {
-      delete tThread[i];
+        return;
     }
-    tThread.clear();
 
-    if (evType == 2)
-      msgBoxError(this, tr("You must select least two objects!"));
-    else
-      msgBoxError(this, tr("No object is selected!"));
-    return;
-  }
+    if (!bOk)
+    {
+        for (int i = 0; i < tThread.count(); i++)
+        {
+            delete tThread[i];
+        }
+        tThread.clear();
 
-  CEventProgDlg dlg(this);
+        if (evType == 2)
+            msgBoxError(this, tr("You must select least two objects!"));
+        else
+            msgBoxError(this, tr("No object is selected!"));
+        return;
+    }
 
-  dlg.setMaxThreads(tThread.count());
+    CEventProgDlg dlg(this);
 
-  for (int i = 0; i < tThread.count(); i++)
-  {
-    connect(tThread[i], SIGNAL(sigDone()), &dlg, SLOT(slotThreadDone()));
-    connect(tThread[i], SIGNAL(sigProgress(int,int,int)), &dlg, SLOT(slotProgress(int,int,int)));
-    tThread[i]->start();
-  }
+    dlg.setMaxThreads(tThread.count());
 
-  eventCount = 0;
-
-  qDebug("start");
-  QElapsedTimer tt;
-
-  tt.start();
-
-  if (dlg.exec())
-  { // ok
-
-  }
-  else
-  { // cancel
     for (int i = 0; i < tThread.count(); i++)
     {
-      tThread[i]->m_end = true;
+        connect(tThread[i], SIGNAL(sigDone()), &dlg, SLOT(slotThreadDone()));
+        connect(tThread[i], SIGNAL(sigProgress(int,int,int)), &dlg, SLOT(slotProgress(int,int,int)));
+        tThread[i]->start();
+    }
+
+    eventCount = 0;
+
+    qDebug("start");
+    QElapsedTimer tt;
+
+    tt.start();
+
+    if (dlg.exec())
+    { // ok
+
+    }
+    else
+    { // cancel
+        for (int i = 0; i < tThread.count(); i++)
+        {
+            tThread[i]->m_end = true;
+        }
+
+        int c;
+        do
+        { // wait to finish all threads
+            c = tThread.count();
+            for (int i = 0; i < tThread.count(); i++)
+            {
+                if (tThread[i]->isFinished())
+                    c--;
+            }
+        } while (c != 0);
+
+        for (int i = 0; i < eventCount; i++)
+            tEventList.removeLast();
+
+        for (int i = 0; i < tThread.count(); i++)
+            delete tThread[i];
+        tThread.clear();
+
+        return;
     }
 
     int c;
     do
     { // wait to finish all threads
-      c = tThread.count();
-      for (int i = 0; i < tThread.count(); i++)
-      {
-        if (tThread[i]->isFinished())
-          c--;
-      }
+        c = tThread.count();
+        for (int i = 0; i < tThread.count(); i++)
+        {
+            if (tThread[i]->isFinished())
+            {
+                c--;
+                qDebug("thread %d end", i);
+            }
+        }
     } while (c != 0);
 
-    for (int i = 0; i < eventCount; i++)
-      tEventList.removeLast();
 
     for (int i = 0; i < tThread.count(); i++)
-      delete tThread[i];
+        delete tThread[i];
     tThread.clear();
 
-    return;
-  }
 
-  int c;
-  do
-  { // wait to finish all threads
-    c = tThread.count();
-    for (int i = 0; i < tThread.count(); i++)
+    qDebug("end = %lld ms", tt.elapsed());
+
+    // show info
+    QString str;
+
+    if (eventCount == 0)
+        str = tr("No event found!");
+    else
     {
-      if (tThread[i]->isFinished())
-      {
-        c--;
-        qDebug("thread %d end", i);
-      }
+        str = QString(tr("%1 event(s) found!\nThe results are shown in the sidebar tab 'Event information'")).arg(eventCount);
     }
-  } while (c != 0);
 
+    SK_DEBUG_TIMER_STOP(1);
 
-  for (int i = 0; i < tThread.count(); i++)
-    delete tThread[i];
-  tThread.clear();
+    msgBoxInfo(this, str);
+    nLastEventCount = eventCount;
 
-
-  qDebug("end = %lld ms", tt.elapsed());
-
-  // show info
-  QString str;
-
-  if (eventCount == 0)
-    str = tr("No event found!");
-  else
-  {
-    str = QString(tr("%1 event(s) found!\nThe results are shown in the sidebar tab 'Event information'")).arg(eventCount);
-  }
-
-  SK_DEBUG_TIMER_STOP(1);
-
-  msgBoxInfo(this, str);
-  nLastEventCount = eventCount;
-
-  if (eventCount > 0)
-    done(1);
+    if (eventCount > 0)
+        done(1);
 }
 
 
 bool CEventSearch::maxElongation(void)
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
-  int            c = 0;
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
+    int            c = 0;
 
-  for (int i = PT_MERCURY; i <= PT_VENUS; i++)
-  {
-    item = model->item(i);
-    if (item->checkState() == Qt::Checked)
+    for (int i = PT_MERCURY; i <= PT_VENUS; i++)
     {
-      CMaxElongation *t = new CMaxElongation;
+        item = model->item(i);
+        if (item->checkState() == Qt::Checked)
+        {
+            CMaxElongation *t = new CMaxElongation;
 
-      t->m_view = m_view;
-      t->m_jdFrom = jdFrom;
-      t->m_jdTo = jdTo;
-      t->m_id = i;
-      t->m_highPrec = highPrec;
-      t->m_end = false;
+            t->m_view = m_view;
+            t->m_jdFrom = jdFrom;
+            t->m_jdTo = jdTo;
+            t->m_id = i;
+            t->m_highPrec = highPrec;
+            t->m_end = false;
 
-      tThread.append(t);
-      c++;
+            tThread.append(t);
+            c++;
+        }
     }
-  }
 
-  return(c == 0 ? false : true);
+    return(c == 0 ? false : true);
 }
 
 
 bool CEventSearch::opposition(void)
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
-  int            c = 0;
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
+    int            c = 0;
 
-  for (int i = PT_MARS; i <= PT_NEPTUNE; i++)
-  {
-    item = model->item(i);
-    if (item->checkState() == Qt::Checked)
+    for (int i = PT_MARS; i <= PT_NEPTUNE; i++)
     {
-      COpposition *t = new COpposition;
+        item = model->item(i);
+        if (item->checkState() == Qt::Checked)
+        {
+            COpposition *t = new COpposition;
 
-      t->m_view = m_view;
-      t->m_jdFrom = jdFrom;
-      t->m_jdTo = jdTo;
-      t->m_id = i;
-      t->m_highPrec = highPrec;
-      t->m_end = false;
+            t->m_view = m_view;
+            t->m_jdFrom = jdFrom;
+            t->m_jdTo = jdTo;
+            t->m_id = i;
+            t->m_highPrec = highPrec;
+            t->m_end = false;
 
-      tThread.append(t);
-      c++;
+            tThread.append(t);
+            c++;
+        }
     }
-  }
 
-  return(c == 0 ? false : true);
+    return(c == 0 ? false : true);
 }
 
 
 bool CEventSearch::conjuction(void)
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
-  QList          <int> idList;
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
+    QList          <int> idList;
 
-  for (int i = PT_MERCURY; i <= PT_MOON; i++)
-  {
-    item = model->item(i);
-    if (item->checkState() == Qt::Checked)
+    for (int i = PT_MERCURY; i <= PT_MOON; i++)
     {
-      idList.append(i);
+        item = model->item(i);
+        if (item->checkState() == Qt::Checked)
+        {
+            idList.append(i);
+        }
     }
-  }
 
-  CConjuction *t = new CConjuction;
-
-  t->m_view = m_view;
-  t->m_jdFrom = jdFrom;
-  t->m_jdTo = jdTo;
-  t->m_idList = idList;
-  t->m_highPrec = highPrec;
-  t->m_maxDist = DEG2RAD(maxConjDist);
-  t->m_end = false;
-
-  tThread.append(t);
-
-  return(idList.count() >= 2);
-}
-
-bool CEventSearch::biggestMoon()
-{
-  CBigMoon *t = new CBigMoon;
-
-  t->m_view = m_view;
-  t->m_jdFrom = jdFrom;
-  t->m_jdTo = jdTo;
-  t->m_highPrec = highPrec;
-  t->m_end = false;
-
-  tThread.append(t);
-
-  return true;
-}
-
-bool CEventSearch::commonEvent(int type)
-{
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
-  int            c = 0;
-
-  if (type == EVT_SOLARECL)
-  {
-    CCommonEvent *t = new CCommonEvent;
+    CConjuction *t = new CConjuction;
 
     t->m_view = m_view;
     t->m_jdFrom = jdFrom;
     t->m_jdTo = jdTo;
-    t->m_id0 = PT_SUN;
-    t->m_id1 = PT_MOON;
-    t->m_type = type;
+    t->m_idList = idList;
+    t->m_highPrec = highPrec;
+    t->m_maxDist = DEG2RAD(maxConjDist);
+    t->m_end = false;
+
+    tThread.append(t);
+
+    return(idList.count() >= 2);
+}
+
+bool CEventSearch::biggestMoon()
+{
+    CBigMoon *t = new CBigMoon;
+
+    t->m_view = m_view;
+    t->m_jdFrom = jdFrom;
+    t->m_jdTo = jdTo;
     t->m_highPrec = highPrec;
     t->m_end = false;
 
     tThread.append(t);
 
-    return(true);
-  }
-  else
-  if (type == EVT_SUNTRANSIT)
-  {
-    for (int i = PT_MERCURY; i <= PT_VENUS; i++)
+    return true;
+}
+
+bool CEventSearch::commonEvent(int type)
+{
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
+    int            c = 0;
+
+    if (type == EVT_SOLARECL)
     {
-      item = model->item(i);
-      if (item->checkState() == Qt::Checked)
-      {
         CCommonEvent *t = new CCommonEvent;
 
         t->m_view = m_view;
         t->m_jdFrom = jdFrom;
         t->m_jdTo = jdTo;
         t->m_id0 = PT_SUN;
-        t->m_id1 = i;
+        t->m_id1 = PT_MOON;
         t->m_type = type;
         t->m_highPrec = highPrec;
         t->m_end = false;
 
         tThread.append(t);
-        c++;
-      }
+
+        return(true);
     }
-    return(c == 0 ? false : true);
-  }
-  else
-  if (type == EVT_OCCULTATION)
-  {
-    for (int i = PT_MERCURY; i <= PT_NEPTUNE; i++)
+    else
+    if (type == EVT_SUNTRANSIT)
     {
-      item = model->item(i);
-      if (item->checkState() == Qt::Checked)
-      {
+        for (int i = PT_MERCURY; i <= PT_VENUS; i++)
+        {
+            item = model->item(i);
+            if (item->checkState() == Qt::Checked)
+            {
+                CCommonEvent *t = new CCommonEvent;
+
+                t->m_view = m_view;
+                t->m_jdFrom = jdFrom;
+                t->m_jdTo = jdTo;
+                t->m_id0 = PT_SUN;
+                t->m_id1 = i;
+                t->m_type = type;
+                t->m_highPrec = highPrec;
+                t->m_end = false;
+
+                tThread.append(t);
+                c++;
+            }
+        }
+        return(c == 0 ? false : true);
+    }
+    else
+    if (type == EVT_OCCULTATION)
+    {
+        for (int i = PT_MERCURY; i <= PT_NEPTUNE; i++)
+        {
+            item = model->item(i);
+            if (item->checkState() == Qt::Checked)
+            {
+                CCommonEvent *t = new CCommonEvent;
+
+                t->m_view = m_view;
+                t->m_jdFrom = jdFrom;
+                t->m_jdTo = jdTo;
+                t->m_id0 = PT_MOON;
+                t->m_id1 = i;
+                t->m_type = type;
+                t->m_highPrec = highPrec;
+                t->m_end = false;
+
+                tThread.append(t);
+                c++;
+            }
+        }
+
+        return(c == 0 ? false : true);
+    }
+    else
+    if (type == EVT_LUNARECL)
+    {
         CCommonEvent *t = new CCommonEvent;
 
         t->m_view = m_view;
         t->m_jdFrom = jdFrom;
         t->m_jdTo = jdTo;
-        t->m_id0 = PT_MOON;
-        t->m_id1 = i;
+        t->m_id0 = PT_SUN;
+        t->m_id1 = PT_MOON;
         t->m_type = type;
         t->m_highPrec = highPrec;
         t->m_end = false;
 
         tThread.append(t);
-        c++;
-      }
+
+        return(true);
     }
 
-    return(c == 0 ? false : true);
-  }
-  else
-  if (type == EVT_LUNARECL)
-  {
-    CCommonEvent *t = new CCommonEvent;
-
-    t->m_view = m_view;
-    t->m_jdFrom = jdFrom;
-    t->m_jdTo = jdTo;
-    t->m_id0 = PT_SUN;
-    t->m_id1 = PT_MOON;
-    t->m_type = type;
-    t->m_highPrec = highPrec;
-    t->m_end = false;
-
-    tThread.append(t);
-
     return(true);
-  }
-
-  return(true);
 }
 
 ////// COMMON EVENTS ////////////////////////
@@ -799,453 +799,453 @@ bool CEventSearch::commonEvent(int type)
 #define H2JD(h)     (h / 24.0)
 
 void searchEvent::CCommonEvent::findFirstLastContact(double from,
-                                                     double *jdF,
-                                                     double *jdL,
-                                                     double *jdI1,
-                                                     double *jdI2,
-                                                     bool inner)
+        double *jdF,
+        double *jdL,
+        double *jdI1,
+        double *jdI2,
+        bool inner)
 {
-  double step = 1 / 24.0 / 60.0; // 1 min
+    double step = 1 / 24.0 / 60.0; // 1 min
 
-  if (m_highPrec)
-    step = 1 / 24.0 / 60.0 / 60.0; // 1 sec
+    if (m_highPrec)
+        step = 1 / 24.0 / 60.0 / 60.0; // 1 sec
 
-  int it = 0;
+    int it = 0;
 
-  double add = step;
-  orbit_t o0;
-  orbit_t o1;
-  double s1;
-  double s2;
-  double s3;
-  CAstro cEphem;
-  bool   first = false;
-  bool   i1 = false;
-  bool   i2 = false;
-  bool   first2 = true;
+    double add = step;
+    orbit_t o0;
+    orbit_t o1;
+    double s1;
+    double s2;
+    double s3;
+    CAstro cEphem;
+    bool   first = false;
+    bool   i1 = false;
+    bool   i2 = false;
+    bool   first2 = true;
 
-  m_view.jd = from;
-  qDebug(" start %f", from);
-
-  cEphem.setParam(&m_view);
-  cEphem.calcPlanet(m_id1, &o1);
-  if (m_type == EVT_LUNARECL)
-    cEphem.calcEarthShadow(&o0, &o1);
-  else
-    cEphem.calcPlanet(m_id0, &o0);
-
-  s2 = s3 = anSep(o0.lRD.Ra, o0.lRD.Dec,
-                  o1.lRD.Ra, o1.lRD.Dec);
-
-  while (true)
-  {
-    if (m_end)
-      break; // forced quit
+    m_view.jd = from;
+    qDebug(" start %f", from);
 
     cEphem.setParam(&m_view);
     cEphem.calcPlanet(m_id1, &o1);
     if (m_type == EVT_LUNARECL)
-      cEphem.calcEarthShadow(&o0, &o1);
+        cEphem.calcEarthShadow(&o0, &o1);
     else
-      cEphem.calcPlanet(m_id0, &o0);
+        cEphem.calcPlanet(m_id0, &o0);
 
-    s1 = anSep(o0.lRD.Ra, o0.lRD.Dec,
-               o1.lRD.Ra, o1.lRD.Dec);
+    s2 = s3 = anSep(o0.lRD.Ra, o0.lRD.Dec,
+                    o1.lRD.Ra, o1.lRD.Dec);
 
-    it++;
-
-    double r;
-    double ir;
-
-    if (inner)
+    while (true)
     {
-      r = DEG2RAD(((o0.sx + o1.sx) / 2.0) / 3600.0);
-      ir = DEG2RAD(((fabs(o0.sx - o1.sx)) / 2.0) / 3600.0);
+        if (m_end)
+            break; // forced quit
+
+        cEphem.setParam(&m_view);
+        cEphem.calcPlanet(m_id1, &o1);
+        if (m_type == EVT_LUNARECL)
+            cEphem.calcEarthShadow(&o0, &o1);
+        else
+            cEphem.calcPlanet(m_id0, &o0);
+
+        s1 = anSep(o0.lRD.Ra, o0.lRD.Dec,
+                   o1.lRD.Ra, o1.lRD.Dec);
+
+        it++;
+
+        double r;
+        double ir;
+
+        if (inner)
+        {
+            r = DEG2RAD(((o0.sx + o1.sx) / 2.0) / 3600.0);
+            ir = DEG2RAD(((fabs(o0.sx - o1.sx)) / 2.0) / 3600.0);
+        }
+        else
+        {
+            r = DEG2RAD(((o0.sy + o1.sx) / 2.0) / 3600.0);
+            ir = DEG2RAD(((fabs(o0.sy - o1.sx)) / 2.0) / 3600.0);
+        }
+
+        if (first2)
+        {
+            qDebug("   %f %f", r, ir);
+            first2 = false;
+        }
+
+        if (!i1 && (s1 < ir && s2 > ir))
+        { // first inner contact
+            qDebug() << "first" << m_view.jd - add << ir << s1 << s2 << r << i1;
+            *jdI1 = m_view.jd;
+            i1 = true;
+        }
+
+        if (!i2 && (s1 > ir && s2 < ir))
+        { // last inner contact
+            qDebug("  last i %f", m_view.jd - add);
+            *jdI2 = m_view.jd;
+            i2 = true;
+        }
+
+        if ((!first) && (s1 < r && s2 > r))
+        { // first outer contact
+            first = true;
+            *jdF = m_view.jd;
+            qDebug("  first %f", m_view.jd - add);
+        }
+
+        if (first && (s1 > r && s2 < r))
+        { // last outer contact
+            qDebug("  last %f", m_view.jd - add);
+            *jdL = m_view.jd;
+            break;
+        }
+
+        s3 = s2;
+        s2 = s1;
+
+        m_view.jd += add;
     }
-    else
-    {
-      r = DEG2RAD(((o0.sy + o1.sx) / 2.0) / 3600.0);
-      ir = DEG2RAD(((fabs(o0.sy - o1.sx)) / 2.0) / 3600.0);
-    }
 
-    if (first2)
-    {
-      qDebug("   %f %f", r, ir);
-      first2 = false;
-    }
-
-    if (!i1 && (s1 < ir && s2 > ir))
-    { // first inner contact
-      qDebug() << "first" << m_view.jd - add << ir << s1 << s2 << r << i1;
-      *jdI1 = m_view.jd;
-      i1 = true;
-    }
-
-    if (!i2 && (s1 > ir && s2 < ir))
-    { // last inner contact
-      qDebug("  last i %f", m_view.jd - add);
-      *jdI2 = m_view.jd;
-      i2 = true;
-    }
-
-    if ((!first) && (s1 < r && s2 > r))
-    { // first outer contact
-      first = true;
-      *jdF = m_view.jd;
-      qDebug("  first %f", m_view.jd - add);
-    }
-
-    if (first && (s1 > r && s2 < r))
-    { // last outer contact
-      qDebug("  last %f", m_view.jd - add);
-      *jdL = m_view.jd;
-      break;
-    }
-
-    s3 = s2;
-    s2 = s1;
-
-    m_view.jd += add;
-  }
-
-  qDebug() << "it" << it;
+    qDebug() << "it" << it;
 }
 
 // http://hemel.waarnemen.com/Computing/eclipse.html
 
 void searchEvent::CCommonEvent::run(void)
 {
-  double  stepMin = 1 / 24.0 / 60.0; // 1 min
-  double  step = 1 / 2.0; // 12hr
-  double  add = step;
-  orbit_t o0;
-  orbit_t o1;
-  int count = 0;
-  double s1;
-  double s2;
-  double s3;
-  CAstro cEphem;
+    double  stepMin = 1 / 24.0 / 60.0; // 1 min
+    double  step = 1 / 2.0; // 12hr
+    double  add = step;
+    orbit_t o0;
+    orbit_t o1;
+    int count = 0;
+    double s1;
+    double s2;
+    double s3;
+    CAstro cEphem;
 
-  if (m_highPrec)
-    stepMin = 1 / 24.0 / 60.0 / 60.0; // 1 sec
+    if (m_highPrec)
+        stepMin = 1 / 24.0 / 60.0 / 60.0; // 1 sec
 
-  qDebug("Common ids %d %d", m_id0, m_id1);
+    qDebug("Common ids %d %d", m_id0, m_id1);
 
-  m_view.jd = m_jdFrom;
-
-  cEphem.setParam(&m_view);
-  cEphem.calcPlanet(m_id1, &o1);
-  if (m_type == EVT_LUNARECL)
-    cEphem.calcEarthShadow(&o0, &o1);
-  else
-    cEphem.calcPlanet(m_id0, &o0);
-
-  s2 = s3 = anSep(o0.lRD.Ra, o0.lRD.Dec,
-                  o1.lRD.Ra, o1.lRD.Dec);
-
-  while (true)
-  {
-    if (m_end)
-      break; // forced quit
+    m_view.jd = m_jdFrom;
 
     cEphem.setParam(&m_view);
     cEphem.calcPlanet(m_id1, &o1);
     if (m_type == EVT_LUNARECL)
-      cEphem.calcEarthShadow(&o0, &o1);
+        cEphem.calcEarthShadow(&o0, &o1);
     else
-      cEphem.calcPlanet(m_id0, &o0);
+        cEphem.calcPlanet(m_id0, &o0);
 
-    s1 = anSep(o0.lRD.Ra, o0.lRD.Dec,
-               o1.lRD.Ra, o1.lRD.Dec);
+    s2 = s3 = anSep(o0.lRD.Ra, o0.lRD.Dec,
+                    o1.lRD.Ra, o1.lRD.Dec);
 
-    if (s2 < s1 && s2 < s3)
+    while (true)
     {
-      double tmpJD = m_view.jd - add;
+        if (m_end)
+            break; // forced quit
 
-      m_view.jd -= add * 2;
-      add /= 2.0;
-
-      if (add <= stepMin)
-      { // center of event
-        double r = DEG2RAD(((o0.sx + o1.sx) / 2.0) / 3600.0);
-
-        //qDebug("sss %f %f %d", s2, r, m_type);
-
-        if (s2 < r)
-        { //////////////////////////////////////////////////////////////////////////////////////////
-          if (m_type == EVT_LUNARECL)
-          {
-            qDebug("lunar ecl. %f", tmpJD);
-
-            m_event.event_u.lunarEcl_u.p2 = m_event.event_u.lunarEcl_u.p3 = -1;
-            m_event.event_u.lunarEcl_u.u1 = m_event.event_u.lunarEcl_u.u2 = -1;
-            m_event.event_u.lunarEcl_u.u3 = m_event.event_u.lunarEcl_u.u4 = -1;
-            m_event.event_u.lunarEcl_u.type = EVLE_PARTIAL_PENUMBRA;
-
-            findFirstLastContact(tmpJD - H2JD(4.0),
-                                &m_event.event_u.lunarEcl_u.p1, &m_event.event_u.lunarEcl_u.p4,
-                                &m_event.event_u.lunarEcl_u.p2, &m_event.event_u.lunarEcl_u.p3, true);
-
-            if (m_event.event_u.lunarEcl_u.p2 != -1 && m_event.event_u.lunarEcl_u.p3 != -1)
-              m_event.event_u.lunarEcl_u.type = EVLE_FULL_PENUMBRA;
-
-            if (s2 < DEG2RAD(((o0.sy + o1.sx) / 2.0) / 3600.0))
-            {
-              m_event.event_u.lunarEcl_u.type = EVLE_PARTIAL_UMBRA;
-              findFirstLastContact(tmpJD - H2JD(4.0),
-                                  &m_event.event_u.lunarEcl_u.u1, &m_event.event_u.lunarEcl_u.u4,
-                                  &m_event.event_u.lunarEcl_u.u2, &m_event.event_u.lunarEcl_u.u3, false);
-              if (m_event.event_u.lunarEcl_u.u2 != -1 && m_event.event_u.lunarEcl_u.u3 != -1)
-                m_event.event_u.lunarEcl_u.type = EVLE_FULL_UMBRA;
-            }
-
-            if (!totLEcl || (totLEcl && m_event.event_u.lunarEcl_u.type == EVLE_FULL_UMBRA))
-            {
-              event_t *e = new event_t;
-
-              memcpy(e, &m_event, sizeof(event_t));
-
-              e->type = EVT_LUNARECL;
-              e->vis = getVisibility(e->type, &m_view, m_event.event_u.lunarEcl_u.p1, m_event.event_u.lunarEcl_u.p4);
-              e->jd = tmpJD;
-              e->geoHash = CGeoHash::calculate(&m_view.geo);
-              e->locationName = m_view.geo.name;
-              e->geocentric = geocentric;
-
-              mutex.lock();
-              tEventList.append(e);
-              eventCount++;
-              mutex.unlock();
-            }
-          }
-          else
-          ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-          if (m_type == EVT_OCCULTATION)
-          {
-            qDebug("occ %f", tmpJD);
-
-            m_event.event_u.moonOcc_u.i1 = -1;
-            m_event.event_u.moonOcc_u.i2 = -1;
-            m_event.event_u.moonOcc_u.id = m_id1;
-
-            // cas podle rychlosti mesice
-            findFirstLastContact(tmpJD - H2JD(10.0),
-                                &m_event.event_u.moonOcc_u.c1, &m_event.event_u.moonOcc_u.c2,
-                                &m_event.event_u.moonOcc_u.i1, &m_event.event_u.moonOcc_u.i2);
-
-            m_view.jd = tmpJD;
-            cEphem.setParam(&m_view);
+        cEphem.setParam(&m_view);
+        cEphem.calcPlanet(m_id1, &o1);
+        if (m_type == EVT_LUNARECL)
+            cEphem.calcEarthShadow(&o0, &o1);
+        else
             cEphem.calcPlanet(m_id0, &o0);
-            cEphem.calcPlanet(m_id1, &o1);
 
-            event_t *e = new event_t;
+        s1 = anSep(o0.lRD.Ra, o0.lRD.Dec,
+                   o1.lRD.Ra, o1.lRD.Dec);
 
-            memcpy(e, &m_event, sizeof(event_t));
+        if (s2 < s1 && s2 < s3)
+        {
+            double tmpJD = m_view.jd - add;
 
-            e->type = EVT_OCCULTATION;
-            e->vis = getVisibility(e->type, &m_view, m_event.event_u.moonOcc_u.c1, m_event.event_u.moonOcc_u.c2, m_id1);
-            e->jd = tmpJD;
-            e->id = m_id1;
-            e->geoHash = CGeoHash::calculate(&m_view.geo);
-            e->locationName = m_view.geo.name;
-            e->geocentric = geocentric;
+            m_view.jd -= add * 2;
+            add /= 2.0;
 
-            mutex.lock();
-            tEventList.append(e);
-            eventCount++;
-            mutex.unlock();
-          }
-          else ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-          if (m_type == EVT_SOLARECL)
-          {
-            qDebug("eclipse %f", tmpJD);
+            if (add <= stepMin)
+            { // center of event
+                double r = DEG2RAD(((o0.sx + o1.sx) / 2.0) / 3600.0);
 
-            m_event.event_u.solarEcl_u.i1 = -1;
-            m_event.event_u.solarEcl_u.i2 = -1;
+                //qDebug("sss %f %f %d", s2, r, m_type);
 
-            findFirstLastContact(tmpJD - H2JD(3.5),
-                                &m_event.event_u.solarEcl_u.c1, &m_event.event_u.solarEcl_u.c2,
-                                &m_event.event_u.solarEcl_u.i1, &m_event.event_u.solarEcl_u.i2);
+                if (s2 < r)
+                { //////////////////////////////////////////////////////////////////////////////////////////
+                    if (m_type == EVT_LUNARECL)
+                    {
+                        qDebug("lunar ecl. %f", tmpJD);
 
-            if ((m_event.event_u.solarEcl_u.i1 == -1 && m_event.event_u.solarEcl_u.i1 != -1) ||
-                (m_event.event_u.solarEcl_u.i1 != -1 && m_event.event_u.solarEcl_u.i1 == -1))
-            {
-              qDebug("CCommonEvent::run fail!!!!");
+                        m_event.event_u.lunarEcl_u.p2 = m_event.event_u.lunarEcl_u.p3 = -1;
+                        m_event.event_u.lunarEcl_u.u1 = m_event.event_u.lunarEcl_u.u2 = -1;
+                        m_event.event_u.lunarEcl_u.u3 = m_event.event_u.lunarEcl_u.u4 = -1;
+                        m_event.event_u.lunarEcl_u.type = EVLE_PARTIAL_PENUMBRA;
+
+                        findFirstLastContact(tmpJD - H2JD(4.0),
+                                             &m_event.event_u.lunarEcl_u.p1, &m_event.event_u.lunarEcl_u.p4,
+                                             &m_event.event_u.lunarEcl_u.p2, &m_event.event_u.lunarEcl_u.p3, true);
+
+                        if (m_event.event_u.lunarEcl_u.p2 != -1 && m_event.event_u.lunarEcl_u.p3 != -1)
+                            m_event.event_u.lunarEcl_u.type = EVLE_FULL_PENUMBRA;
+
+                        if (s2 < DEG2RAD(((o0.sy + o1.sx) / 2.0) / 3600.0))
+                        {
+                            m_event.event_u.lunarEcl_u.type = EVLE_PARTIAL_UMBRA;
+                            findFirstLastContact(tmpJD - H2JD(4.0),
+                                                 &m_event.event_u.lunarEcl_u.u1, &m_event.event_u.lunarEcl_u.u4,
+                                                 &m_event.event_u.lunarEcl_u.u2, &m_event.event_u.lunarEcl_u.u3, false);
+                            if (m_event.event_u.lunarEcl_u.u2 != -1 && m_event.event_u.lunarEcl_u.u3 != -1)
+                                m_event.event_u.lunarEcl_u.type = EVLE_FULL_UMBRA;
+                        }
+
+                        if (!totLEcl || (totLEcl && m_event.event_u.lunarEcl_u.type == EVLE_FULL_UMBRA))
+                        {
+                            event_t *e = new event_t;
+
+                            memcpy(e, &m_event, sizeof(event_t));
+
+                            e->type = EVT_LUNARECL;
+                            e->vis = getVisibility(e->type, &m_view, m_event.event_u.lunarEcl_u.p1, m_event.event_u.lunarEcl_u.p4);
+                            e->jd = tmpJD;
+                            e->geoHash = CGeoHash::calculate(&m_view.geo);
+                            e->locationName = m_view.geo.name;
+                            e->geocentric = geocentric;
+
+                            mutex.lock();
+                            tEventList.append(e);
+                            eventCount++;
+                            mutex.unlock();
+                        }
+                    }
+                    else
+                        ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+                        if (m_type == EVT_OCCULTATION)
+                        {
+                            qDebug("occ %f", tmpJD);
+
+                            m_event.event_u.moonOcc_u.i1 = -1;
+                            m_event.event_u.moonOcc_u.i2 = -1;
+                            m_event.event_u.moonOcc_u.id = m_id1;
+
+                            // cas podle rychlosti mesice
+                            findFirstLastContact(tmpJD - H2JD(10.0),
+                                                 &m_event.event_u.moonOcc_u.c1, &m_event.event_u.moonOcc_u.c2,
+                                                 &m_event.event_u.moonOcc_u.i1, &m_event.event_u.moonOcc_u.i2);
+
+                            m_view.jd = tmpJD;
+                            cEphem.setParam(&m_view);
+                            cEphem.calcPlanet(m_id0, &o0);
+                            cEphem.calcPlanet(m_id1, &o1);
+
+                            event_t *e = new event_t;
+
+                            memcpy(e, &m_event, sizeof(event_t));
+
+                            e->type = EVT_OCCULTATION;
+                            e->vis = getVisibility(e->type, &m_view, m_event.event_u.moonOcc_u.c1, m_event.event_u.moonOcc_u.c2, m_id1);
+                            e->jd = tmpJD;
+                            e->id = m_id1;
+                            e->geoHash = CGeoHash::calculate(&m_view.geo);
+                            e->locationName = m_view.geo.name;
+                            e->geocentric = geocentric;
+
+                            mutex.lock();
+                            tEventList.append(e);
+                            eventCount++;
+                            mutex.unlock();
+                        }
+                        else ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+                            if (m_type == EVT_SOLARECL)
+                            {
+                                qDebug("eclipse %f", tmpJD);
+
+                                m_event.event_u.solarEcl_u.i1 = -1;
+                                m_event.event_u.solarEcl_u.i2 = -1;
+
+                                findFirstLastContact(tmpJD - H2JD(3.5),
+                                                     &m_event.event_u.solarEcl_u.c1, &m_event.event_u.solarEcl_u.c2,
+                                                     &m_event.event_u.solarEcl_u.i1, &m_event.event_u.solarEcl_u.i2);
+
+                                if ((m_event.event_u.solarEcl_u.i1 == -1 && m_event.event_u.solarEcl_u.i1 != -1) ||
+                                        (m_event.event_u.solarEcl_u.i1 != -1 && m_event.event_u.solarEcl_u.i1 == -1))
+                                {
+                                    qDebug("CCommonEvent::run fail!!!!");
+                                }
+
+                                m_view.jd = tmpJD;
+                                cEphem.setParam(&m_view);
+                                cEphem.calcPlanet(m_id0, &o0);
+                                cEphem.calcPlanet(m_id1, &o1);
+
+                                if (m_event.event_u.solarEcl_u.i1 == -1 && m_event.event_u.solarEcl_u.i1 == -1)
+                                {
+                                    double rs = 1;
+                                    double rm = o1.sx / o0.sx;
+                                    double delta = 2 * RAD2DEG(s2) / (o0.sx / 3600.0);
+
+                                    m_event.event_u.solarEcl_u.mag = (rs + rm - delta) / (2 * rs);
+                                    m_event.event_u.solarEcl_u.type = EVE_PARTIAL;
+                                }
+                                else
+                                if (o0.sx <= o1.sx)
+                                {
+                                    m_event.event_u.solarEcl_u.type = EVE_FULL;
+                                    m_event.event_u.solarEcl_u.mag = o1.sx / o0.sy;
+                                }
+                                else
+                                {
+                                    m_event.event_u.solarEcl_u.type = EVE_RING;
+                                    m_event.event_u.solarEcl_u.mag = o1.sx / o0.sy;
+                                }
+
+                                if (!totSEcl || (totSEcl && m_event.event_u.solarEcl_u.mag >= 1.0))
+                                {
+                                    event_t *e = new event_t;
+
+                                    qDebug("sol %d %f", totSEcl, m_event.event_u.solarEcl_u.mag);
+
+                                    memcpy(e, &m_event, sizeof(event_t));
+
+                                    e->type = EVT_SOLARECL;
+                                    e->vis = getVisibility(e->type, &m_view, m_event.event_u.solarEcl_u.c1, m_event.event_u.solarEcl_u.c2);
+                                    e->jd = tmpJD;
+                                    e->geoHash = CGeoHash::calculate(&m_view.geo);
+                                    e->locationName = m_view.geo.name;
+                                    e->geocentric = geocentric;
+
+                                    mutex.lock();
+                                    tEventList.append(e);
+                                    eventCount++;
+                                    mutex.unlock();
+                                }
+                            }
+                            else ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+                                if (m_type == EVT_SUNTRANSIT)
+                                {
+                                    if (o0.R > o1.R)
+                                    { // je pred sluncem
+                                        qDebug("transit %f", tmpJD);
+
+                                        m_event.event_u.sunTransit_u.i1 = -1;
+                                        m_event.event_u.sunTransit_u.i2 = -1;
+                                        m_event.event_u.sunTransit_u.id = m_id1;
+
+                                        findFirstLastContact(tmpJD - H2JD(12.0),
+                                                             &m_event.event_u.sunTransit_u.c1, &m_event.event_u.sunTransit_u.c2,
+                                                             &m_event.event_u.sunTransit_u.i1, &m_event.event_u.sunTransit_u.i2);
+
+                                        m_view.jd = tmpJD;
+                                        cEphem.setParam(&m_view);
+                                        cEphem.calcPlanet(m_id0, &o0);
+                                        cEphem.calcPlanet(m_id1, &o1);
+
+                                        event_t *e = new event_t;
+
+                                        memcpy(e, &m_event, sizeof(event_t));
+
+                                        e->type = EVT_SUNTRANSIT;
+                                        e->vis = getVisibility(e->type, &m_view, m_event.event_u.sunTransit_u.c1, m_event.event_u.sunTransit_u.c2);
+                                        e->jd = tmpJD;
+                                        e->geoHash = CGeoHash::calculate(&m_view.geo);
+                                        e->locationName = m_view.geo.name;
+                                        e->geocentric = geocentric;
+
+                                        mutex.lock();
+                                        tEventList.append(e);
+                                        eventCount++;
+                                        mutex.unlock();
+                                    }
+                                }
+                    /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+                }
+                add = step;
+                m_view.jd = tmpJD + add;
             }
-
-            m_view.jd = tmpJD;
-            cEphem.setParam(&m_view);
-            cEphem.calcPlanet(m_id0, &o0);
-            cEphem.calcPlanet(m_id1, &o1);
-
-            if (m_event.event_u.solarEcl_u.i1 == -1 && m_event.event_u.solarEcl_u.i1 == -1)
-            {
-              double rs = 1;
-              double rm = o1.sx / o0.sx;
-              double delta = 2 * RAD2DEG(s2) / (o0.sx / 3600.0);
-
-              m_event.event_u.solarEcl_u.mag = (rs + rm - delta) / (2 * rs);
-              m_event.event_u.solarEcl_u.type = EVE_PARTIAL;
-            }
-            else
-            if (o0.sx <= o1.sx)
-            {
-              m_event.event_u.solarEcl_u.type = EVE_FULL;
-              m_event.event_u.solarEcl_u.mag = o1.sx / o0.sy;
-            }
-            else
-            {
-              m_event.event_u.solarEcl_u.type = EVE_RING;
-              m_event.event_u.solarEcl_u.mag = o1.sx / o0.sy;
-            }
-
-           if (!totSEcl || (totSEcl && m_event.event_u.solarEcl_u.mag >= 1.0))
-            {
-              event_t *e = new event_t;
-
-              qDebug("sol %d %f", totSEcl, m_event.event_u.solarEcl_u.mag);
-
-              memcpy(e, &m_event, sizeof(event_t));
-
-              e->type = EVT_SOLARECL;
-              e->vis = getVisibility(e->type, &m_view, m_event.event_u.solarEcl_u.c1, m_event.event_u.solarEcl_u.c2);
-              e->jd = tmpJD;
-              e->geoHash = CGeoHash::calculate(&m_view.geo);
-              e->locationName = m_view.geo.name;
-              e->geocentric = geocentric;
-
-              mutex.lock();
-              tEventList.append(e);
-              eventCount++;
-              mutex.unlock();
-            }
-          }
-          else ///////////////////////////////////////////////////////////////////////////////////////////////////////////
-          if (m_type == EVT_SUNTRANSIT)
-          {
-            if (o0.R > o1.R)
-            { // je pred sluncem
-              qDebug("transit %f", tmpJD);
-
-              m_event.event_u.sunTransit_u.i1 = -1;
-              m_event.event_u.sunTransit_u.i2 = -1;
-              m_event.event_u.sunTransit_u.id = m_id1;
-
-              findFirstLastContact(tmpJD - H2JD(12.0),
-                                  &m_event.event_u.sunTransit_u.c1, &m_event.event_u.sunTransit_u.c2,
-                                  &m_event.event_u.sunTransit_u.i1, &m_event.event_u.sunTransit_u.i2);
-
-              m_view.jd = tmpJD;
-              cEphem.setParam(&m_view);
-              cEphem.calcPlanet(m_id0, &o0);
-              cEphem.calcPlanet(m_id1, &o1);
-
-              event_t *e = new event_t;
-
-              memcpy(e, &m_event, sizeof(event_t));
-
-              e->type = EVT_SUNTRANSIT;
-              e->vis = getVisibility(e->type, &m_view, m_event.event_u.sunTransit_u.c1, m_event.event_u.sunTransit_u.c2);
-              e->jd = tmpJD;
-              e->geoHash = CGeoHash::calculate(&m_view.geo);
-              e->locationName = m_view.geo.name;
-              e->geocentric = geocentric;
-
-              mutex.lock();
-              tEventList.append(e);
-              eventCount++;
-              mutex.unlock();
-            }
-          }
-          /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
         }
-        add = step;
-        m_view.jd = tmpJD + add;
-      }
+
+        s3 = s2;
+        s2 = s1;
+
+        m_view.jd += add;
+        if (m_view.jd >= m_jdTo)
+            break;
+
+        if ((count % 10) == 0)
+            sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_id1, eventCount);
+        count++;
     }
 
-    s3 = s2;
-    s2 = s1;
-
-    m_view.jd += add;
-    if (m_view.jd >= m_jdTo)
-      break;
-
-    if ((count % 10) == 0)
-      sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_id1, eventCount);
-    count++;
-  }
-
-  emit sigDone();
+    emit sigDone();
 }
 
 ///// MAX ELONGATION ////////////////////////
 
 void searchEvent::CMaxElongation::run(void)
 {
-  orbit_t o;
-  int     count = 0;
-  double  aSep;
-  double  pe1, pe2;
-  double  add = 1 / 12.0; // 2hr
-  CAstro  cEphem;
-  event_t *e;
+    orbit_t o;
+    int     count = 0;
+    double  aSep;
+    double  pe1, pe2;
+    double  add = 1 / 12.0; // 2hr
+    CAstro  cEphem;
+    event_t *e;
 
-  m_view.jd = m_jdFrom;
+    m_view.jd = m_jdFrom;
 
-  if (m_highPrec)
-    add = 1 / 24.0; // 1hr
-
-  cEphem.setParam(&m_view);
-  cEphem.calcPlanet(m_id, &o);
-  pe1 = pe2 = fabs(o.elongation);
-
-  while (true)
-  {
-    if ((count % 10) == 0)
-      sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_id, eventCount);
-
-    if (m_end)
-      break; // forced quit
+    if (m_highPrec)
+        add = 1 / 24.0; // 1hr
 
     cEphem.setParam(&m_view);
     cEphem.calcPlanet(m_id, &o);
+    pe1 = pe2 = fabs(o.elongation);
 
-    aSep = fabs(o.elongation);
-
-    if (pe1 > pe2 && pe1 > aSep)
+    while (true)
     {
-      mutex.lock();
+        if ((count % 10) == 0)
+            sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_id, eventCount);
 
-      e = new event_t;
+        if (m_end)
+            break; // forced quit
 
-      e->type = EVT_ELONGATION;
-      e->vis = getVisibility(e->type, &m_view, m_view.jd, 0, m_id);
-      e->id = m_id;
-      e->jd = m_view.jd;
-      e->event_u.elongation_u.elong = o.elongation;
-      e->geoHash = CGeoHash::calculate(&m_view.geo);
-      e->locationName = m_view.geo.name;
-      e->geocentric = geocentric;
+        cEphem.setParam(&m_view);
+        cEphem.calcPlanet(m_id, &o);
 
-      tEventList.append(e);
-      eventCount++;
+        aSep = fabs(o.elongation);
 
-      mutex.unlock();
+        if (pe1 > pe2 && pe1 > aSep)
+        {
+            mutex.lock();
+
+            e = new event_t;
+
+            e->type = EVT_ELONGATION;
+            e->vis = getVisibility(e->type, &m_view, m_view.jd, 0, m_id);
+            e->id = m_id;
+            e->jd = m_view.jd;
+            e->event_u.elongation_u.elong = o.elongation;
+            e->geoHash = CGeoHash::calculate(&m_view.geo);
+            e->locationName = m_view.geo.name;
+            e->geocentric = geocentric;
+
+            tEventList.append(e);
+            eventCount++;
+
+            mutex.unlock();
+        }
+
+        pe2 = pe1;
+        pe1 = aSep;
+
+        m_view.jd += add;
+        if (m_view.jd >= m_jdTo)
+            break;
+        count++;
     }
 
-    pe2 = pe1;
-    pe1 = aSep;
+    //qDebug("count %d = %d", m_id, count);
 
-    m_view.jd += add;
-    if (m_view.jd >= m_jdTo)
-      break;
-    count++;
-  }
-
-  //qDebug("count %d = %d", m_id, count);
-
-  emit sigDone();
+    emit sigDone();
 }
 
 
@@ -1254,37 +1254,19 @@ void searchEvent::CMaxElongation::run(void)
 
 void searchEvent::COpposition::run(void)
 {
-  orbit_t o;
-  orbit_t s;
-  int     count = 0;
-  double  aSep;
-  double  pe1;
-  double  add = 1 / 12.0; // 2hr
-  CAstro  cEphem;
-  event_t *e;
+    orbit_t o;
+    orbit_t s;
+    int     count = 0;
+    double  aSep;
+    double  pe1;
+    double  add = 1 / 12.0; // 2hr
+    CAstro  cEphem;
+    event_t *e;
 
-  m_view.jd = m_jdFrom;
+    m_view.jd = m_jdFrom;
 
-  if (m_highPrec)
-    add = 1 / 24.0; // 1hr
-
-  cEphem.setParam(&m_view);
-  cEphem.calcPlanet(m_id, &o);
-  cEphem.calcPlanet(PT_SUN, &s);
-
-  double ol = o.hLon - R180;
-  rangeDbl(&ol, R360);
-
-  pe1 = sin(s.hLon - ol);
-  // TODO: opravit ??????
-
-  while (true)
-  {
-    if ((count % 10) == 0)
-      sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_id, eventCount);
-
-    if (m_end)
-      break; // forced quit
+    if (m_highPrec)
+        add = 1 / 24.0; // 1hr
 
     cEphem.setParam(&m_view);
     cEphem.calcPlanet(m_id, &o);
@@ -1293,159 +1275,38 @@ void searchEvent::COpposition::run(void)
     double ol = o.hLon - R180;
     rangeDbl(&ol, R360);
 
-    aSep = sin(s.hLon - ol);
+    pe1 = sin(s.hLon - ol);
+    // TODO: opravit ??????
 
-    if (aSep >= 0 && pe1 <= 0)
+    while (true)
     {
-      mutex.lock();
+        if ((count % 10) == 0)
+            sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_id, eventCount);
 
-      e = new event_t;
+        if (m_end)
+            break; // forced quit
 
-      e->type = EVT_OPPOSITION;
-      e->vis = getVisibility(e->type, &m_view, m_view.jd, 0, m_id);
-      e->id = m_id;
-      e->jd = m_view.jd;
-      e->event_u.opposition_u.size = o.sx;
-      e->event_u.opposition_u.R = o.R;
-      e->geoHash = CGeoHash::calculate(&m_view.geo);
-      e->locationName = m_view.geo.name;
-      e->geocentric = geocentric;
+        cEphem.setParam(&m_view);
+        cEphem.calcPlanet(m_id, &o);
+        cEphem.calcPlanet(PT_SUN, &s);
 
-      tEventList.append(e);
-      eventCount++;
+        double ol = o.hLon - R180;
+        rangeDbl(&ol, R360);
 
-      mutex.unlock();
-    }
+        aSep = sin(s.hLon - ol);
 
-    pe1 = aSep;
-
-    m_view.jd += add;
-    if (m_view.jd >= m_jdTo)
-      break;
-    count++;
-  }
-
-  emit sigDone();
-}
-
-//////// CONJUCTION //////////////////////////////////
-
-void searchEvent::CConjuction::run(void)
-{
-  double  step = 1 / 12.0;
-  double  add = step;
-  orbit_t orbit[PT_PLANET_COUNT];
-  int count = 0;
-  double s1;
-  double s2;
-  double s3;
-  double stepMin = 1 / 24.0 / 60.0;
-  CAstro cEphem;
-
-  if (m_highPrec)
-    stepMin = 1 / 24.0 / 60.0 / 60;
-
-  m_view.jd = m_jdFrom;
-
-  cEphem.setParam(&m_view);
-
-  foreach (int i, m_idList)
-  {
-    cEphem.calcPlanet(i, &orbit[i]);
-  }
-
-  double maxSep = 0;
-  foreach (int i, m_idList)
-  {
-    foreach (int j, m_idList)
-    {
-      if (i == j)
-      {
-        continue;
-      }
-      double sep = anSep(orbit[i].lRD.Ra, orbit[i].lRD.Dec,
-                         orbit[j].lRD.Ra, orbit[j].lRD.Dec);
-      maxSep = qMax(sep, maxSep);
-    }
-  }
-  s2 = s3 = maxSep;
-
-  while (true)
-  {
-    if (m_end)
-      break; // forced quit
-
-    cEphem.setParam(&m_view);
-    foreach (int i, m_idList)
-    {
-      cEphem.calcPlanet(i, &orbit[i]);
-    }
-    double maxSep = 0;
-    foreach (int i, m_idList)
-    {
-      foreach (int j, m_idList)
-      {
-        if (i == j)
+        if (aSep >= 0 && pe1 <= 0)
         {
-          continue;
-        }
-        double sep = anSep(orbit[i].lRD.Ra, orbit[i].lRD.Dec,
-                           orbit[j].lRD.Ra, orbit[j].lRD.Dec);
-        maxSep = qMax(sep, maxSep);
-      }
-    }
-    s1 = maxSep;
-
-    //qDebug() << m_view.jd << s1 << s2 << s3;
-
-    if (s2 < s1 && s2 < s3)
-    {
-      m_view.jd -= add * 2;
-      add /= 2.0;
-
-      if (add <= stepMin)
-      {
-        /*
-        qDebug("found! %s", getStrDeg(s2).toLatin1().data());
-        qDebug(" d = %s", getStrDate(m_view.jd, 0).toLatin1().data());
-        qDebug(" t = %s", getStrTime(m_view.jd, 0).toLatin1().data());
-        */
-
-        if (s2 <= m_maxDist)
-        {
-          int vis = EVV_FULL;
-
-          /*
-          if (o0.lAlt > 0 && o1.lAlt > 0)
-            vis = EVV_FULL;
-          else
-          if (o0.lAlt > 0 || o1.lAlt > 0)
-            vis = EVV_PARTIAL;
-          else
-            vis = EVV_NONE;
-            */
-
-          //if (!m_visOnly || (m_visOnly && vis >= EVV_PARTIAL))
-          {
-            event_t *e;
-
             mutex.lock();
 
             e = new event_t;
-            e->type = EVT_CONJUCTION;
-            e->vis = vis;
-            e->id = -1;
+
+            e->type = EVT_OPPOSITION;
+            e->vis = getVisibility(e->type, &m_view, m_view.jd, 0, m_id);
+            e->id = m_id;
             e->jd = m_view.jd;
-            e->event_u.conjuction_u.dist = s2;
-
-            int c = 0;
-            foreach (int i, m_idList)
-            {
-              e->event_u.conjuction_u.idList[c] = i;
-              c++;
-            }
-
-            e->event_u.conjuction_u.idCount = m_idList.count();
+            e->event_u.opposition_u.size = o.sx;
+            e->event_u.opposition_u.R = o.R;
             e->geoHash = CGeoHash::calculate(&m_view.geo);
             e->locationName = m_view.geo.name;
             e->geocentric = geocentric;
@@ -1454,158 +1315,297 @@ void searchEvent::CConjuction::run(void)
             eventCount++;
 
             mutex.unlock();
-          }
         }
 
-        add = step;
-      }
+        pe1 = aSep;
+
+        m_view.jd += add;
+        if (m_view.jd >= m_jdTo)
+            break;
+        count++;
     }
 
-    s3 = s2;
-    s2 = s1;
+    emit sigDone();
+}
 
-    m_view.jd += add;
-    if (m_view.jd >= m_jdTo)
-      break;
+//////// CONJUCTION //////////////////////////////////
 
-    if ((count % 10) == 0)
-      sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_idList.at(0), eventCount);
-    count++;
-  }
-  emit sigDone();
+void searchEvent::CConjuction::run(void)
+{
+    double  step = 1 / 12.0;
+    double  add = step;
+    orbit_t orbit[PT_PLANET_COUNT];
+    int count = 0;
+    double s1;
+    double s2;
+    double s3;
+    double stepMin = 1 / 24.0 / 60.0;
+    CAstro cEphem;
+
+    if (m_highPrec)
+        stepMin = 1 / 24.0 / 60.0 / 60;
+
+    m_view.jd = m_jdFrom;
+
+    cEphem.setParam(&m_view);
+
+    foreach (int i, m_idList)
+    {
+        cEphem.calcPlanet(i, &orbit[i]);
+    }
+
+    double maxSep = 0;
+    foreach (int i, m_idList)
+    {
+        foreach (int j, m_idList)
+        {
+            if (i == j)
+            {
+                continue;
+            }
+            double sep = anSep(orbit[i].lRD.Ra, orbit[i].lRD.Dec,
+                               orbit[j].lRD.Ra, orbit[j].lRD.Dec);
+            maxSep = qMax(sep, maxSep);
+        }
+    }
+    s2 = s3 = maxSep;
+
+    while (true)
+    {
+        if (m_end)
+            break; // forced quit
+
+        cEphem.setParam(&m_view);
+        foreach (int i, m_idList)
+        {
+            cEphem.calcPlanet(i, &orbit[i]);
+        }
+        double maxSep = 0;
+        foreach (int i, m_idList)
+        {
+            foreach (int j, m_idList)
+            {
+                if (i == j)
+                {
+                    continue;
+                }
+                double sep = anSep(orbit[i].lRD.Ra, orbit[i].lRD.Dec,
+                                   orbit[j].lRD.Ra, orbit[j].lRD.Dec);
+                maxSep = qMax(sep, maxSep);
+            }
+        }
+        s1 = maxSep;
+
+        //qDebug() << m_view.jd << s1 << s2 << s3;
+
+        if (s2 < s1 && s2 < s3)
+        {
+            m_view.jd -= add * 2;
+            add /= 2.0;
+
+            if (add <= stepMin)
+            {
+                /*
+                qDebug("found! %s", getStrDeg(s2).toLatin1().data());
+                qDebug(" d = %s", getStrDate(m_view.jd, 0).toLatin1().data());
+                qDebug(" t = %s", getStrTime(m_view.jd, 0).toLatin1().data());
+                */
+
+                if (s2 <= m_maxDist)
+                {
+                    int vis = EVV_FULL;
+
+                    /*
+                    if (o0.lAlt > 0 && o1.lAlt > 0)
+                      vis = EVV_FULL;
+                    else
+                    if (o0.lAlt > 0 || o1.lAlt > 0)
+                      vis = EVV_PARTIAL;
+                    else
+                      vis = EVV_NONE;
+                      */
+
+                    //if (!m_visOnly || (m_visOnly && vis >= EVV_PARTIAL))
+                    {
+                        event_t *e;
+
+                        mutex.lock();
+
+                        e = new event_t;
+                        e->type = EVT_CONJUCTION;
+                        e->vis = vis;
+                        e->id = -1;
+                        e->jd = m_view.jd;
+                        e->event_u.conjuction_u.dist = s2;
+
+                        int c = 0;
+                        foreach (int i, m_idList)
+                        {
+                            e->event_u.conjuction_u.idList[c] = i;
+                            c++;
+                        }
+
+                        e->event_u.conjuction_u.idCount = m_idList.count();
+                        e->geoHash = CGeoHash::calculate(&m_view.geo);
+                        e->locationName = m_view.geo.name;
+                        e->geocentric = geocentric;
+
+                        tEventList.append(e);
+                        eventCount++;
+
+                        mutex.unlock();
+                    }
+                }
+
+                add = step;
+            }
+        }
+
+        s3 = s2;
+        s2 = s1;
+
+        m_view.jd += add;
+        if (m_view.jd >= m_jdTo)
+            break;
+
+        if ((count % 10) == 0)
+            sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), m_idList.at(0), eventCount);
+        count++;
+    }
+    emit sigDone();
 }
 
 //////////////////////////////////////////
 void CEventSearch::on_pushButton_clicked()
 //////////////////////////////////////////
 {
-  done(0);
+    done(0);
 }
 
 ////////////////////////////////////////////
 void CEventSearch::on_pushButton_3_clicked()
 ////////////////////////////////////////////
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
 
-  if (!ui->listView->isEnabled())
-  {
-    return;
-  }
-
-  for (int i = 0; i < model->rowCount(); i++)
-  {
-    item = model->item(i);
-    if (item->isEnabled())
+    if (!ui->listView->isEnabled())
     {
-      item->setCheckState(Qt::Checked);
+        return;
     }
-  }
+
+    for (int i = 0; i < model->rowCount(); i++)
+    {
+        item = model->item(i);
+        if (item->isEnabled())
+        {
+            item->setCheckState(Qt::Checked);
+        }
+    }
 }
 
 ////////////////////////////////////////////
 void CEventSearch::on_pushButton_4_clicked()
 ////////////////////////////////////////////
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
-  QStandardItem *item;
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItem *item;
 
-  if (!ui->listView->isEnabled())
-  {
-    return;
-  }
+    if (!ui->listView->isEnabled())
+    {
+        return;
+    }
 
-  for (int i = 0; i < model->rowCount(); i++)
-  {
-    item = model->item(i);
-    item->setCheckState(Qt::Unchecked);
-  }
+    for (int i = 0; i < model->rowCount(); i++)
+    {
+        item = model->item(i);
+        item->setCheckState(Qt::Unchecked);
+    }
 }
 
 
 void CBigMoon::run()
 {
-  double step = 1 / 4.0; // 6hr
-  CAstro cEphem;
-  int count = 0;
-  orbit_t orbit;
-  double phase1;
-  double phase2;
-  double phase3;
-  double jd = m_jdFrom;
+    double step = 1 / 4.0; // 6hr
+    CAstro cEphem;
+    int count = 0;
+    orbit_t orbit;
+    double phase1;
+    double phase2;
+    double phase3;
+    double jd = m_jdFrom;
 
-  if (m_highPrec)
-  {
-    step = 1 / 24.0; // 1hr
-  }
-
-  m_view.jd = m_jdFrom;
-  cEphem.setParam(&m_view);
-  cEphem.calcPlanet(PT_MOON, &orbit);
-  phase1 = phase2 = qAbs(orbit.FV);
-
-  while (true)
-  {
-    if ((count % 10) == 0)
+    if (m_highPrec)
     {
-      sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), PT_MOON, eventCount);
+        step = 1 / 24.0; // 1hr
     }
 
-    if (m_end)
-    {
-      break; // forced quit
-    }
-
+    m_view.jd = m_jdFrom;
     cEphem.setParam(&m_view);
     cEphem.calcPlanet(PT_MOON, &orbit);
-    phase3 = qAbs(orbit.FV);
+    phase1 = phase2 = qAbs(orbit.FV);
 
-    if (phase1 > phase2 && phase2 < phase3 && (orbit.R * 6371 < 358000.0)) // FIX: spravnou hodnotuS
+    while (true)
     {
-      mutex.lock();
+        if ((count % 10) == 0)
+        {
+            sigProgress(GET_PERC(m_jdFrom, m_jdTo, m_view.jd), PT_MOON, eventCount);
+        }
 
-      event_t *e;
+        if (m_end)
+        {
+            break; // forced quit
+        }
 
-      e = new event_t;
-      e->type = EVT_BIG_MOON;
-      e->vis = EVV_FULL;
-      e->id = PT_MOON;
-      e->jd = jd;
-      e->geoHash = CGeoHash::calculate(&m_view.geo);
-      e->locationName = m_view.geo.name;
-      e->event_u.bigMoon_u.R = orbit.R;
-      e->geocentric = geocentric;
+        cEphem.setParam(&m_view);
+        cEphem.calcPlanet(PT_MOON, &orbit);
+        phase3 = qAbs(orbit.FV);
 
-      //qDebug() << getStrDate(jd, 0) << orbit.R;
+        if (phase1 > phase2 && phase2 < phase3 && (orbit.R * 6371 < 358000.0)) // FIX: spravnou hodnotuS
+        {
+            mutex.lock();
 
-      tEventList.append(e);
-      eventCount++;
-      mutex.unlock();
+            event_t *e;
+
+            e = new event_t;
+            e->type = EVT_BIG_MOON;
+            e->vis = EVV_FULL;
+            e->id = PT_MOON;
+            e->jd = jd;
+            e->geoHash = CGeoHash::calculate(&m_view.geo);
+            e->locationName = m_view.geo.name;
+            e->event_u.bigMoon_u.R = orbit.R;
+            e->geocentric = geocentric;
+
+            //qDebug() << getStrDate(jd, 0) << orbit.R;
+
+            tEventList.append(e);
+            eventCount++;
+            mutex.unlock();
+        }
+
+        jd = m_view.jd;
+        m_view.jd += step;
+        if (m_view.jd >= m_jdTo)
+        {
+            break;
+        }
+
+        phase1 = phase2;
+        phase2 = phase3;
+
+        count++;
     }
-
-    jd = m_view.jd;
-    m_view.jd += step;
-    if (m_view.jd >= m_jdTo)
-    {
-      break;
-    }
-
-    phase1 = phase2;
-    phase2 = phase3;
-
-    count++;
-  }
-  emit sigDone();
+    emit sigDone();
 }
 
 void CEventSearch::on_pushButton_5_clicked()
 {
-  ui->dateEdit->setDate(QDate::currentDate());
-  ui->dateEdit_2->setDate(QDate::currentDate().addDays(365));
+    ui->dateEdit->setDate(QDate::currentDate());
+    ui->dateEdit_2->setDate(QDate::currentDate().addDays(365));
 }
 
 void CEventSearch::on_pushButton_6_clicked()
 {
-  ui->dateEdit_2->setDate(ui->dateEdit->date().addDays(365));
+    ui->dateEdit_2->setDate(ui->dateEdit->date().addDays(365));
 }

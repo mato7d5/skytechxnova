@@ -58,188 +58,188 @@ extern QImage *g_pSunTexture;
 extern QString g_horizonName;
 
 CLoadingDlg::CLoadingDlg(QWidget *parent) :
-  QDialog(parent),
-  ui(new Ui::CLoadingDlg)
+    QDialog(parent),
+    ui(new Ui::CLoadingDlg)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  setWindowFlags(Qt::WindowStaysOnTopHint);
+    setWindowFlags(Qt::WindowStaysOnTopHint);
 
-  const QRect screen = QGuiApplication::primaryScreen()->geometry();
-  move(screen.center() - this->rect().center());
+    const QRect screen = QGuiApplication::primaryScreen()->geometry();
+    move(screen.center() - this->rect().center());
 
-  m_logo = new QPixmap(":/res/skytech.png");
+    m_logo = new QPixmap(":/res/skytech.png");
 
-  setWindowFlags(Qt::Popup);
-  setFixedSize(size());
-  ui->label_3->setText(SK_VERSION);
+    setWindowFlags(Qt::Popup);
+    setFixedSize(size());
+    ui->label_3->setText(SK_VERSION);
 
-  ui->progressBar->setRange(0, 15);
+    ui->progressBar->setRange(0, 15);
 
-  ui->progressBar->setStyleSheet("QProgressBar { border: none; border-radius: 3px; background-color: #1C2F60; }  QProgressBar::chunk { border-radius: 3px; background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #FF7A3D, stop:1 #FFC861); }");
-  ui->label_3->setStyleSheet("color: #9AA8C7;");
+    ui->progressBar->setStyleSheet("QProgressBar { border: none; border-radius: 3px; background-color: #1C2F60; }  QProgressBar::chunk { border-radius: 3px; background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #FF7A3D, stop:1 #FFC861); }");
+    ui->label_3->setStyleSheet("color: #9AA8C7;");
 
-  QTimer::singleShot(0, this, SLOT(slotLoad()));
+    QTimer::singleShot(0, this, SLOT(slotLoad()));
 }
 
 CLoadingDlg::~CLoadingDlg()
 {
-  delete m_logo;
-  delete ui;
+    delete m_logo;
+    delete ui;
 }
 
 void CLoadingDlg::changeEvent(QEvent *e)
 {
-  QDialog::changeEvent(e);
-  switch (e->type()) {
-  case QEvent::LanguageChange:
-    ui->retranslateUi(this);
-    break;
-  default:
-    break;
-  }
+    QDialog::changeEvent(e);
+    switch (e->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        break;
+    default:
+        break;
+    }
 }
 
 void CLoadingDlg::paintEvent(QPaintEvent *)
 {
-  QPainter p(this);
+    QPainter p(this);
 
-  p.drawPixmap(0, 0, *m_logo);
+    p.drawPixmap(0, 0, *m_logo);
 
-  // authors (one per line, right aligned under the tagline)
-  const QStringList authors =
-  {
-    QString::fromUtf8("© " SK_ORIGINAL_YEARS " " SK_ORIGINAL_AUTHOR).replace('-', QChar(0x2013)),
-    QString::fromUtf8("© 2026 " SK_AUTHOR),
-  };
+    // authors (one per line, right aligned under the tagline)
+    const QStringList authors =
+    {
+        QString::fromUtf8("© " SK_ORIGINAL_YEARS " " SK_ORIGINAL_AUTHOR).replace('-', QChar(0x2013)),
+        QString::fromUtf8("© 2026 " SK_AUTHOR),
+    };
 
-  QFont font = p.font();
-  font.setPixelSize(11);
-  p.setFont(font);
-  p.setPen(QColor(125, 139, 174));
-  p.setRenderHint(QPainter::TextAntialiasing, true);
+    QFont font = p.font();
+    font.setPixelSize(11);
+    p.setFont(font);
+    p.setPen(QColor(125, 139, 174));
+    p.setRenderHint(QPainter::TextAntialiasing, true);
 
-  const int lineHeight = 15;
-  QRect rc(0, 208 - lineHeight * authors.count(), width() - 20, lineHeight);
+    const int lineHeight = 15;
+    QRect rc(0, 208 - lineHeight * authors.count(), width() - 20, lineHeight);
 
-  for (const QString &author : authors)
-  {
-    p.drawText(rc, Qt::AlignRight | Qt::AlignVCenter, author);
-    rc.translate(0, lineHeight);
-  }
+    for (const QString &author : authors)
+    {
+        p.drawText(rc, Qt::AlignRight | Qt::AlignVCenter, author);
+        rc.translate(0, lineHeight);
+    }
 }
 
 void CLoadingDlg::sigProgress(int val)
 {
-  ui->progressBar->setValue(val);
-  qApp->processEvents(QEventLoop::AllEvents);
+    ui->progressBar->setValue(val);
+    qApp->processEvents(QEventLoop::AllEvents);
 }
 
 void CLoadingDlg::slotLoad()
 {
-  QSettings set;
+    QSettings set;
 
-  setSetDefaultVal();
+    setSetDefaultVal();
 
-  g_setName = set.value("set_profile", "default").toString();
-  qDebug("prof = %s", qPrintable(g_setName));
-  setLoad(g_setName);
+    g_setName = set.value("set_profile", "default").toString();
+    qDebug("prof = %s", qPrintable(g_setName));
+    setLoad(g_setName);
 
-  cStarRenderer.open(g_skSet.map.starBitmapName);
-  if (!cPlanetRenderer.load())
-  {
-    qDebug() << g_skSet.map.planet.moonImage;
-    qFatal("Cannot find moon image!!!");
-  }
+    cStarRenderer.open(g_skSet.map.starBitmapName);
+    if (!cPlanetRenderer.load())
+    {
+        qDebug() << g_skSet.map.planet.moonImage;
+        qFatal("Cannot find moon image!!!");
+    }
 
-  loadConstelNonLatinNames("./data/constellation/" + g_skSet.map.constellation.language);
+    loadConstelNonLatinNames("./data/constellation/" + g_skSet.map.constellation.language);
 
-  qDebug() << "L1";
-  //constLoad();
-  sigProgress(1);
+    qDebug() << "L1";
+    //constLoad();
+    sigProgress(1);
 
-  qDebug() << "L2";
-  cDSO.load();
-  g_voCatalogManager.loadAll();
-  sigProgress(2);
+    qDebug() << "L2";
+    cDSO.load();
+    g_voCatalogManager.loadAll();
+    sigProgress(2);
 
-  qDebug() << "L3";
-  cGSCReg.loadRegions();
-  sigProgress(3);
+    qDebug() << "L3";
+    cGSCReg.loadRegions();
+    sigProgress(3);
 
-  qDebug() << "L4";
-  cTYC.load();
-  constLoad();
-  sigProgress(4);
+    qDebug() << "L4";
+    cTYC.load();
+    constLoad();
+    sigProgress(4);
 
-  qDebug() << "L5";
-  cMilkyWay.load();
-  sigProgress(5);
+    qDebug() << "L5";
+    cMilkyWay.load();
+    sigProgress(5);
 
-  qDebug() << "L7";
-  curAsteroidCatName = set.value("asteroid_file", "").toString();
-  astLoad(curAsteroidCatName);
-  sigProgress(6);
+    qDebug() << "L7";
+    curAsteroidCatName = set.value("asteroid_file", "").toString();
+    astLoad(curAsteroidCatName);
+    sigProgress(6);
 
-  qDebug() << "L8";
-  curCometCatName = set.value("comet_file", "").toString();
-  comLoad(curCometCatName);
-  sigProgress(7);
+    qDebug() << "L8";
+    curCometCatName = set.value("comet_file", "").toString();
+    comLoad(curCometCatName);
+    sigProgress(7);
 
-  qDebug() << "L9";
-  g_pSunTexture = new QImage(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/sun/sun_tex.png");
-  if (g_pSunTexture->isNull())
-  {
-    delete g_pSunTexture;
-    g_pSunTexture = NULL;
-  }
-  sigProgress(8);
+    qDebug() << "L9";
+    g_pSunTexture = new QImage(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/sun/sun_tex.png");
+    if (g_pSunTexture->isNull())
+    {
+        delete g_pSunTexture;
+        g_pSunTexture = NULL;
+    }
+    sigProgress(8);
 
-  qDebug() << "L10";
-  g_pDb = new CDB(QSqlDatabase::addDatabase("QSQLITE", "sql_skytech"));
-  g_pDb->setDatabaseName(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/db/skytech.sql");
-  qDebug() << QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/db/skytech.sql";
-  if (g_pDb->open())
-  {
-    g_pDb->init();
-  }
+    qDebug() << "L10";
+    g_pDb = new CDB(QSqlDatabase::addDatabase("QSQLITE", "sql_skytech"));
+    g_pDb->setDatabaseName(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/db/skytech.sql");
+    qDebug() << QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/db/skytech.sql";
+    if (g_pDb->open())
+    {
+        g_pDb->init();
+    }
 
-  sigProgress(9);
+    sigProgress(9);
 
-  qDebug() << "L11";
-  g_horizonName = set.value("horizon_file", "none").toString();
-  background.loadBackground(g_horizonName);
+    qDebug() << "L11";
+    g_horizonName = set.value("horizon_file", "none").toString();
+    background.loadBackground(g_horizonName);
 
-  sigProgress(10);
-  //cLunarFeatures.load("./data/moon/moon.dat");
-  cLunarFeatures.load("./data/moon/features.csv");
+    sigProgress(10);
+    //cLunarFeatures.load("./data/moon/moon.dat");
+    cLunarFeatures.load("./data/moon/features.csv");
 
-  sigProgress(11);
-  loadTracking();
+    sigProgress(11);
+    loadTracking();
 
-  sigProgress(12);
-  drawingLoad();
+    sigProgress(12);
+    drawingLoad();
 
-  sigProgress(13);
-  loadDSOPlugins();
+    sigProgress(13);
+    loadDSOPlugins();
 
-  sigProgress(14);
-  g_GCVS.load();
+    sigProgress(14);
+    g_GCVS.load();
 
-  sigProgress(15);
-  curSatelliteCatName = set.value("satellite_file", "").toString();
-  sgp4.loadTLEData(curSatelliteCatName);
+    sigProgress(15);
+    curSatelliteCatName = set.value("satellite_file", "").toString();
+    sgp4.loadTLEData(curSatelliteCatName);
 
-  CAstro::initJPLEphems();  
+    CAstro::initJPLEphems();  
 
-  usnoB1.setUsnoDir(set.value("usno_b1_path", "").toString());
-  usno.setUsnoDir(set.value("usno2_path", "").toString());
-  cPPMXL.setDir(set.value("ppmxl_path", "").toString());
-  cUcac4.setUCAC4Dir(set.value("ucac4_path", "").toString());
-  cUcac5.setUCAC5Dir(set.value("ucac5_path", "").toString());
-  urat1.setUratDir(set.value("urat1_path", "").toString());
-  g_nomad.setNomadDir(set.value("nomad_path", "").toString());
+    usnoB1.setUsnoDir(set.value("usno_b1_path", "").toString());
+    usno.setUsnoDir(set.value("usno2_path", "").toString());
+    cPPMXL.setDir(set.value("ppmxl_path", "").toString());
+    cUcac4.setUCAC4Dir(set.value("ucac4_path", "").toString());
+    cUcac5.setUCAC5Dir(set.value("ucac5_path", "").toString());
+    urat1.setUratDir(set.value("urat1_path", "").toString());
+    g_nomad.setNomadDir(set.value("nomad_path", "").toString());
 
-  done(0);
-  qApp->processEvents(QEventLoop::AllEvents);
+    done(0);
+    qApp->processEvents(QEventLoop::AllEvents);
 }

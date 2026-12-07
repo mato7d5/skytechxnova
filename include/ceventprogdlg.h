@@ -36,7 +36,7 @@
 #include <qmovie.h>
 
 namespace Ui {
-    class CEventProgDlg;
+class CEventProgDlg;
 }
 
 class CEventProgDlg : public QDialog

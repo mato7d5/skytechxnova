@@ -40,24 +40,24 @@ class CTimeLapsePref;
 
 class CTimeLapsePref : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CTimeLapsePref(QWidget *parent = 0);
-  ~CTimeLapsePref();
-  int m_multiplicator;
-  int m_updateSpeed;
+    explicit CTimeLapsePref(QWidget *parent = 0);
+    ~CTimeLapsePref();
+    int m_multiplicator;
+    int m_updateSpeed;
 
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
 
 private slots:
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
 private:
-  Ui::CTimeLapsePref *ui;
+    Ui::CTimeLapsePref *ui;
 };
 
 #endif // CTIMELAPSEPREF_H

@@ -32,22 +32,22 @@ License text: COPYING (in the source tree),
 
 CheckComboBox::CheckComboBox(QWidget *parent) : QComboBox(parent)
 {
-  QStandardItemModel *model = new QStandardItemModel(0, 1);
-  setModel(model);
+    QStandardItemModel *model = new QStandardItemModel(0, 1);
+    setModel(model);
 }
 
 void CheckComboBox::addItem(bool checked, const QString &text, const QVariant &userData)
 {
-  QStandardItemModel *_model = static_cast<QStandardItemModel *>(model());
+    QStandardItemModel *_model = static_cast<QStandardItemModel *>(model());
 
-  QStandardItem *item = new QStandardItem();
+    QStandardItem *item = new QStandardItem();
 
-  item->setCheckable(true);
-  item->setEditable(false);
-  item->setText(text);
-  item->setData(userData);
-  item->setCheckState(checked ? Qt::Checked : Qt::Unchecked);
-  item->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
+    item->setCheckable(true);
+    item->setEditable(false);
+    item->setText(text);
+    item->setData(userData);
+    item->setCheckState(checked ? Qt::Checked : Qt::Unchecked);
+    item->setFlags(Qt::ItemIsUserCheckable | Qt::ItemIsEnabled);
 
-  _model->appendRow(item);
+    _model->appendRow(item);
 }

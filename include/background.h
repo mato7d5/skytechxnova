@@ -35,36 +35,36 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  double  azm;
-  QString name;
+    double  azm;
+    QString name;
 } bkNames_t;
 
 class CBackground
 {
 public:
-  explicit CBackground();
-  ~CBackground();
+    explicit CBackground();
+    ~CBackground();
 
-  bool loadBackground(QString name);
-  bool makeHorizon(QList <QPointF> *list, double *alt);
-  void resetBackground(void);
-  void renderHorizonBk(mapView_t *mapView, CSkPainter *pPainter, QImage *pImg);
+    bool loadBackground(QString name);
+    bool makeHorizon(QList <QPointF> *list, double *alt);
+    void resetBackground(void);
+    void renderHorizonBk(mapView_t *mapView, CSkPainter *pPainter, QImage *pImg);
 
 public:
-  QString            textureName;
-  bool               isTexture;
-  bool               isValid;
-  double             altHorizon[360];
-  QMap <int, double> altMap;
-  QList <bkNames_t>  bkNames;
+    QString            textureName;
+    bool               isTexture;
+    bool               isValid;
+    double             altHorizon[360];
+    QMap <int, double> altMap;
+    QList <bkNames_t>  bkNames;
 
-  QImage  *bkTexture;
+    QImage  *bkTexture;
 
 private:
-  int split(radec_t *triangle, double top, double bottom, radec_t *out);
-  int splitY(int countIn, radec_t *in, double y, double side, radec_t *out);
-  void intersect(double y, radec_t &v1, radec_t &v2, radec_t *out);
-  void renderTexture(mapView_t *mapView, CSkPainter *p, QImage *pImg);
+    int split(radec_t *triangle, double top, double bottom, radec_t *out);
+    int splitY(int countIn, radec_t *in, double y, double side, radec_t *out);
+    void intersect(double y, radec_t &v1, radec_t &v2, radec_t *out);
+    void renderTexture(mapView_t *mapView, CSkPainter *p, QImage *pImg);
 };
 
 extern CBackground background;

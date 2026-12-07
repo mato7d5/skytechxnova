@@ -31,21 +31,21 @@ License text: COPYING (in the source tree),
 #include "skutils.h"
 
 VOTPreviewDialog::VOTPreviewDialog(QWidget *parent, const QString &textA ,const QString &textB, QPixmap &pixmap, const QString &name) :
-  QDialog(parent),
-  ui(new Ui::VOTPreviewDialog)
+    QDialog(parent),
+    ui(new Ui::VOTPreviewDialog)
 {
-  ui->setupUi(this);
-  ui->label->setPixmap(pixmap);
-  ui->label->setScaledContents(false);
-  ui->label->setFixedSize(pixmap.size());
-  setWindowTitle(name);
-  ui->label_A->setText(textA);
-  ui->label_B->setText(textB);
-  adjustSize();
-  setFixedSize(size());
+    ui->setupUi(this);
+    ui->label->setPixmap(pixmap);
+    ui->label->setScaledContents(false);
+    ui->label->setFixedSize(pixmap.size());
+    setWindowTitle(name);
+    ui->label_A->setText(textA);
+    ui->label_B->setText(textB);
+    adjustSize();
+    setFixedSize(size());
 }
 
 VOTPreviewDialog::~VOTPreviewDialog()
 {
-  delete ui;
+    delete ui;
 }

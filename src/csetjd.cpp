@@ -32,30 +32,30 @@ License text: COPYING (in the source tree),
 #include "jd.h"
 
 CSetJD::CSetJD(QWidget *parent, double jd) :
-  QDialog(parent),
-  ui(new Ui::CSetJD)
+    QDialog(parent),
+    ui(new Ui::CSetJD)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  ui->doubleSpinBox->setValue(jd);
-  ui->doubleSpinBox->selectAll();
+    ui->doubleSpinBox->setValue(jd);
+    ui->doubleSpinBox->selectAll();
 }
 
 CSetJD::~CSetJD()
 {
-  delete ui;
+    delete ui;
 }
 
 void CSetJD::changeEvent(QEvent *e)
 {
-  QDialog::changeEvent(e);
-  switch (e->type()) {
-  case QEvent::LanguageChange:
-    ui->retranslateUi(this);
-    break;
-  default:
-    break;
-  }
+    QDialog::changeEvent(e);
+    switch (e->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        break;
+    default:
+        break;
+    }
 }
 
 ////////////////////////////////////
@@ -63,8 +63,8 @@ void CSetJD::changeEvent(QEvent *e)
 void CSetJD::on_pushButton_clicked()
 ////////////////////////////////////
 {
-  m_jd = ui->doubleSpinBox->value();
-  done(DL_OK);
+    m_jd = ui->doubleSpinBox->value();
+    done(DL_OK);
 }
 
 //////////////////////////////////////
@@ -72,7 +72,7 @@ void CSetJD::on_pushButton_clicked()
 void CSetJD::on_pushButton_2_clicked()
 //////////////////////////////////////
 {
-  done(DL_CANCEL);
+    done(DL_CANCEL);
 }
 
 //////////////////////////////////////
@@ -80,7 +80,7 @@ void CSetJD::on_pushButton_2_clicked()
 void CSetJD::on_pushButton_3_clicked()
 //////////////////////////////////////
 {
-  ui->doubleSpinBox->setValue(jdGetCurrentJD());
+    ui->doubleSpinBox->setValue(jdGetCurrentJD());
 }
 
 
@@ -89,7 +89,7 @@ void CSetJD::on_pushButton_3_clicked()
 void CSetJD::on_pushButton_4_clicked()
 //////////////////////////////////////
 {
-  ui->doubleSpinBox->setValue(JD2000);
+    ui->doubleSpinBox->setValue(JD2000);
 }
 
 //////////////////////////////////////
@@ -97,5 +97,5 @@ void CSetJD::on_pushButton_4_clicked()
 void CSetJD::on_pushButton_5_clicked()
 //////////////////////////////////////
 {
-  ui->doubleSpinBox->setValue(B1950);
+    ui->doubleSpinBox->setValue(B1950);
 }

@@ -35,76 +35,76 @@ License text: COPYING (in the source tree),
 #include <QDir>
 
 CGetProfile::CGetProfile(QWidget *parent) :
-  QDialog(parent),
-  ui(new Ui::CGetProfile)
+    QDialog(parent),
+    ui(new Ui::CGetProfile)
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  QStandardItemModel *m = new QStandardItemModel;
-  ui->listView->setModel(m);
+    QStandardItemModel *m = new QStandardItemModel;
+    ui->listView->setModel(m);
 
-  QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/profiles/", "*.dat");
-  dir.setFilter(QDir::Files);
-  QFileInfoList list = dir.entryInfoList();
+    QDir dir(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/profiles/", "*.dat");
+    dir.setFilter(QDir::Files);
+    QFileInfoList list = dir.entryInfoList();
 
-  for (int i = -1; i < list.count(); i++)
-  {
-    QStandardItem *item = new QStandardItem;
-
-    if (i == -1)
+    for (int i = -1; i < list.count(); i++)
     {
-      item->setText(tr("Black & white"));
-      item->setData("$BLACKWHITE$");
+        QStandardItem *item = new QStandardItem;
 
-      m->appendRow(item);
+        if (i == -1)
+        {
+            item->setText(tr("Black & white"));
+            item->setData("$BLACKWHITE$");
 
-      continue;
+            m->appendRow(item);
+
+            continue;
+        }
+
+        QFileInfo fi = list.at(i);
+
+        item->setText(fi.baseName());
+        item->setData(fi.baseName());
+
+        m->appendRow(item);
     }
 
-    QFileInfo fi = list.at(i);
-
-    item->setText(fi.baseName());
-    item->setData(fi.baseName());
-
-    m->appendRow(item);
-  }
-
-  QModelIndex idx = m->index(0, 0);
-  ui->listView->selectionModel()->select(idx, QItemSelectionModel::Select);
+    QModelIndex idx = m->index(0, 0);
+    ui->listView->selectionModel()->select(idx, QItemSelectionModel::Select);
 }
 
 CGetProfile::~CGetProfile()
 {
-  delete ui;
+    delete ui;
 }
 
 void CGetProfile::changeEvent(QEvent *e)
 {
-  QDialog::changeEvent(e);
-  switch (e->type()) {
-  case QEvent::LanguageChange:
-    ui->retranslateUi(this);
-    break;
-  default:
-    break;
-  }
+    QDialog::changeEvent(e);
+    switch (e->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        break;
+    default:
+        break;
+    }
 }
 
 void CGetProfile::on_pushButton_clicked()
 {
-  QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
+    QStandardItemModel *model = (QStandardItemModel *)ui->listView->model();
 
-  QModelIndexList il = ui->listView->selectionModel()->selectedIndexes();
-  if (il.count() == 0)
-    return;
+    QModelIndexList il = ui->listView->selectionModel()->selectedIndexes();
+    if (il.count() == 0)
+        return;
 
-  QStandardItem *item = model->itemFromIndex(il.at(0));
-  m_name = item->data().toString();
+    QStandardItem *item = model->itemFromIndex(il.at(0));
+    m_name = item->data().toString();
 
-  done(DL_OK);
+    done(DL_OK);
 }
 
 void CGetProfile::on_pushButton_2_clicked()
 {
-  done(DL_CANCEL);
+    done(DL_CANCEL);
 }

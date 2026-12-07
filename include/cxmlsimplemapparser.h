@@ -37,20 +37,20 @@ License text: COPYING (in the source tree),
 class CXMLSimpleMapParser : public SkXmlHandler
 {
 public:
-  explicit CXMLSimpleMapParser();
+    explicit CXMLSimpleMapParser();
 
-  bool begin(const QString& data);
+    bool begin(const QString& data);
 
-  QString m_char;
-  QMap <QString, QString> m_data;
+    QString m_char;
+    QMap <QString, QString> m_data;
 
-  bool error(const SkXmlParseException &exception);
-  bool characters(const QString &str);
-  bool endElement(const QString &namespaceURI, const QString &localName, const QString &qName);
-  bool startElement(const QString &namespaceURI,
-                        const QString &localName,
-                        const QString &qName,
-                        const SkXmlAttributes &attributes);
+    bool error(const SkXmlParseException &exception);
+    bool characters(const QString &str);
+    bool endElement(const QString &namespaceURI, const QString &localName, const QString &qName);
+    bool startElement(const QString &namespaceURI,
+                      const QString &localName,
+                      const QString &qName,
+                      const SkXmlAttributes &attributes);
 signals:
 
 public slots:

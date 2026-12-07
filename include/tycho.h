@@ -43,19 +43,19 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  uchar   id[4];             // TYC2
-  int     regCount;          // GSC region count
-  int     numStars;          // total number of stars
-  int     numSupplements;
-  int     offSupplements;
-  int     offNames;
-  int     numNames;
+    uchar   id[4];             // TYC2
+    int     regCount;          // GSC region count
+    int     numStars;          // total number of stars
+    int     numSupplements;
+    int     offSupplements;
+    int     offNames;
+    int     numNames;
 } tychoHead_t;
 
 typedef struct
 {
-  int     regNo;             // GSC region number
-  int     numStars;          // number of stars within region
+    int     regNo;             // GSC region number
+    int     numStars;          // number of stars within region
 } tychoRegion_t;
 
 // spectral type
@@ -64,32 +64,32 @@ typedef struct
 
 typedef struct
 {
-  int      hd;       // HD cat. no.
-  uchar    spt;      // spectral type
-  uchar    spn;      // spectral number (char)
-  uchar    fl;       // flamsteed number
-  uchar    dummy;
-  uchar    ba[2];    // bayer leter/number
-  ushort   pnOffs;   // offset to proper name 0xffff = none
+    int      hd;       // HD cat. no.
+    uchar    spt;      // spectral type
+    uchar    spn;      // spectral number (char)
+    uchar    fl;       // flamsteed number
+    uchar    dummy;
+    uchar    ba[2];    // bayer leter/number
+    ushort   pnOffs;   // offset to proper name 0xffff = none
 } tychoSupp_t;
 
 typedef struct
 {
-  short     tyc1, tyc2;
-  short     tyc3;
-  short     pmRa;
-  short     pmDec;
-  qint32    supIndex;        // bayer flam. etc.  .. -1 no supp.
-  short     BTmag, VTmag;
-  radec_t   rd;
+    short     tyc1, tyc2;
+    short     tyc3;
+    short     pmRa;
+    short     pmDec;
+    qint32    supIndex;        // bayer flam. etc.  .. -1 no supp.
+    short     BTmag, VTmag;
+    radec_t   rd;
 } tychoStar_t;
 
 #pragma pack()
 
 typedef struct
 {
-  tychoRegion_t  region;
-  tychoStar_t   *stars;
+    tychoRegion_t  region;
+    tychoStar_t   *stars;
 } tychoRegion2_t;
 
 #define TS_FLAMSTEED   0
@@ -99,23 +99,23 @@ typedef struct
 
 class CTycho : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  public:
+public:
     CTycho();
     bool load();    
 
     inline void getStarPos(radec_t &rd, tychoStar_t *s, double yr)
     {
-      calculateProperMotion(s->rd, rd, s->pmRa, s->pmDec, yr);
+        calculateProperMotion(s->rd, rd, s->pmRa, s->pmDec, yr);
     }
 
     inline float getVisMag(tychoStar_t *s)
     {
-      float bt = TYC_SHORT_TO_MAG(s->BTmag);
-      float vt = TYC_SHORT_TO_MAG(s->VTmag);
+        float bt = TYC_SHORT_TO_MAG(s->BTmag);
+        float vt = TYC_SHORT_TO_MAG(s->VTmag);
 
-      return(vt - 0.09f * (bt - vt));
+        return(vt - 0.09f * (bt - vt));
     };
 
     tychoRegion2_t *getRegion(int reg);

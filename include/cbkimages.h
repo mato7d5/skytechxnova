@@ -42,38 +42,38 @@
 
 typedef struct
 {
-  double matrix[3][3];
-  bool   useMatrix;
-  float  brightness;
-  float  contrast;
-  float  gamma;
-  bool   autoAdjust;
-  bool   invert;
-  int    dlgSize;
-  int    saturation; // 0 .. 200  100 = default
+    double matrix[3][3];
+    bool   useMatrix;
+    float  brightness;
+    float  contrast;
+    float  gamma;
+    bool   autoAdjust;
+    bool   invert;
+    int    dlgSize;
+    int    saturation; // 0 .. 200  100 = default
 } imageParam_t;
 
 typedef struct
 {
-  bool          bShow;
-  void         *ptr;
-  int           type;      //  BKT_xxx
-  int           byteSize;
-  double        size;
-  QString       filePath;
-  QString       fileName;
-  radec_t       rd;
-  imageParam_t  param;
+    bool          bShow;
+    void         *ptr;
+    int           type;      //  BKT_xxx
+    int           byteSize;
+    double        size;
+    QString       filePath;
+    QString       fileName;
+    radec_t       rd;
+    imageParam_t  param;
 } bkImgItem_t;
 
 
 class CBkImages : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  public:
+public:
     CBkImages();
-   ~CBkImages();
+    ~CBkImages();
     bool load(const QString name, int resizeTo = 0, const radec_t &rdCenter = radec_t(0, 0), double fov = 1);
     void loadOnScreen(QWidget *parent, double ra, double dec, double fov);
     void renderDSSFits(QImage *pDst, CSkPainter *p, CFits *fit);
@@ -90,7 +90,7 @@ class CBkImages : public QObject
     qint64              m_totalSize;
 
 
-  protected:
+protected:
     CFits *m_editFit;
 };
 

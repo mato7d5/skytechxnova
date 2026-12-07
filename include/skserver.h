@@ -48,48 +48,48 @@ class MainWindow;
 
 class SkServer : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit SkServer(QObject *parent = 0);
-  void setMainWindow(MainWindow *main);
-  void setPort(int port);
-  int getPort();
-  void restart();
-  void start();
-  void stop();
-  bool isRunning();
-  bool isConnected(QString &addr);
+    explicit SkServer(QObject *parent = 0);
+    void setMainWindow(MainWindow *main);
+    void setPort(int port);
+    int getPort();
+    void restart();
+    void start();
+    void stop();
+    bool isRunning();
+    bool isConnected(QString &addr);
 
 signals:
-  void stateChange();
+    void stateChange();
 
 public slots:
 
 private slots:
-  void slotConnected();
-  void dataReady();
-  void slotDisconnect();
+    void slotConnected();
+    void dataReady();
+    void slotDisconnect();
 
 private:
-  void sendData(const QByteArray &data);
+    void sendData(const QByteArray &data);
 
-  void setRA_Dec(const QString &data);
-  void setExtFrame(const QString &data);
-  void getExtFrame();
-  void getPos();
-  void getJD();
-  void setJD(const QString &data);
-  void zoom(int dir);
-  void setMode(const QString &data);
-  void setRTC(const QString &data);
-  void getRTC();
-  void getScr();
+    void setRA_Dec(const QString &data);
+    void setExtFrame(const QString &data);
+    void getExtFrame();
+    void getPos();
+    void getJD();
+    void setJD(const QString &data);
+    void zoom(int dir);
+    void setMode(const QString &data);
+    void setRTC(const QString &data);
+    void getRTC();
+    void getScr();
 
-  int m_port;
+    int m_port;
 
-  QTcpServer *m_server;
-  QTcpSocket *m_client;
-  MainWindow *m_mainWin;
+    QTcpServer *m_server;
+    QTcpSocket *m_client;
+    MainWindow *m_mainWin;
 };
 
 extern SkServer g_skServer;

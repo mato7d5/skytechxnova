@@ -31,10 +31,10 @@ License text: COPYING (in the source tree),
 
 void
 moon_colong (
-double jd,	/* jd */
-double *cp,	/* selenographic colongitude (-lng of rising sun), rads */
-double *ssLon,
-double *ssLat
+    double jd,	/* jd */
+    double *cp,	/* selenographic colongitude (-lng of rising sun), rads */
+    double *ssLon,
+    double *ssLat
 );
 
 #endif // COLONGITUDE_H

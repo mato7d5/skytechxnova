@@ -58,36 +58,36 @@ class CSkPainter;
 class SmartLabel
 {
 public:
-  QPoint  m_point;
-  int     m_distance;
-  int     m_defaultAlign;
-  int     m_allowedAlign;
-  QString m_text;
-  int     m_fontId;
+    QPoint  m_point;
+    int     m_distance;
+    int     m_defaultAlign;
+    int     m_allowedAlign;
+    QString m_text;
+    int     m_fontId;
 
-  QRect   m_rect;
-  bool    m_done;
-  double  m_opacity;
+    QRect   m_rect;
+    bool    m_done;
+    double  m_opacity;
 };
 
 class SmartLabeling
 {
 public:
-  SmartLabeling();
-  void clear();
-  void addLabel(const QPoint &point, int distance, const QString &text, int fontId, int defaultAlign, int allowedAlign, double opacity = 1.0);
-  QRect renderLabel(CSkPainter *painter, const QPoint &point, float offset, const QString &text, int fontId, int align, bool render = true, double opacity = 1.0);
-  void render(CSkPainter *painter);
+    SmartLabeling();
+    void clear();
+    void addLabel(const QPoint &point, int distance, const QString &text, int fontId, int defaultAlign, int allowedAlign, double opacity = 1.0);
+    QRect renderLabel(CSkPainter *painter, const QPoint &point, float offset, const QString &text, int fontId, int align, bool render = true, double opacity = 1.0);
+    void render(CSkPainter *painter);
 
 private:
-  QList <SmartLabel> m_list;
-  QList <QRect>      doneList;
+    QList <SmartLabel> m_list;
+    QList <QRect>      doneList;
 
-  static bool sortFnc(const SmartLabel &a, const SmartLabel &b)
-  {
-    return a.m_allowedAlign < b.m_allowedAlign;
-  }
-  int getAlign(int align);
+    static bool sortFnc(const SmartLabel &a, const SmartLabel &b)
+    {
+        return a.m_allowedAlign < b.m_allowedAlign;
+    }
+    int getAlign(int align);
 };
 
 extern SmartLabeling g_labeling;

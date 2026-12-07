@@ -45,41 +45,41 @@ class CDownloadMPC;
 
 class CDownloadMPC : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CDownloadMPC(QWidget *parent, QList <asteroid_t> *tList);
-  explicit CDownloadMPC(QWidget *parent, QList <comet_t> *tList);
-  ~CDownloadMPC();
+    explicit CDownloadMPC(QWidget *parent, QList <asteroid_t> *tList);
+    explicit CDownloadMPC(QWidget *parent, QList <comet_t> *tList);
+    ~CDownloadMPC();
 
 protected:
-  void changeEvent(QEvent *e);
-  void readData();
-  void readMPCLine(QString str);
-  void readMPCLineComet(QString str);
+    void changeEvent(QEvent *e);
+    void readData();
+    void readMPCLine(QString str);
+    void readMPCLineComet(QString str);
 
-  bool                  bIsComet;
-  QList <urlItem_t>     tUrl;
-  QList <asteroid_t>   *m_tList;
-  QList <comet_t>      *m_tListCom;
-  QNetworkAccessManager m_manager;
-  QNetworkReply        *m_reply;
-  QByteArray            m_data;
-  int                   m_count;
-  bool                  m_bFirstData;
-  QString               m_filter;
-  bool                  m_firstMatch;
+    bool                  bIsComet;
+    QList <urlItem_t>     tUrl;
+    QList <asteroid_t>   *m_tList;
+    QList <comet_t>      *m_tListCom;
+    QNetworkAccessManager m_manager;
+    QNetworkReply        *m_reply;
+    QByteArray            m_data;
+    int                   m_count;
+    bool                  m_bFirstData;
+    QString               m_filter;
+    bool                  m_firstMatch;
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void slotReadyRead(void);
-  void slotDownloadFinished(QNetworkReply*reply);
+    void slotReadyRead(void);
+    void slotDownloadFinished(QNetworkReply*reply);
 
 private:
-  Ui::CDownloadMPC *ui;
+    Ui::CDownloadMPC *ui;
 };
 
 #endif // CDOWNLOADMPC_H

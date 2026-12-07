@@ -51,24 +51,24 @@ class CLoadingDlg;
 
 class CLoadingDlg : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CLoadingDlg(QWidget *parent = 0);
-  ~CLoadingDlg();
+    explicit CLoadingDlg(QWidget *parent = 0);
+    ~CLoadingDlg();
 
 protected:
-  void changeEvent(QEvent *e);
-  void paintEvent(QPaintEvent *);
-  void reject() {}
+    void changeEvent(QEvent *e);
+    void paintEvent(QPaintEvent *);
+    void reject() {}
 
 private:
-  void sigProgress(int val);
-  Ui::CLoadingDlg *ui;
-  QPixmap *m_logo;
+    void sigProgress(int val);
+    Ui::CLoadingDlg *ui;
+    QPixmap *m_logo;
 
 public slots:
-  void slotLoad();
+    void slotLoad();
 };
 
 #if 0
@@ -77,12 +77,12 @@ class CWaitLogo;
 
 class CLoading : public QThread
 {
-  Q_OBJECT
+    Q_OBJECT
 
-  public:
+public:
     void run(void);
 
-  signals:
+signals:
     void sigEnd(void);
     void sigProgress(int val);
 };
@@ -94,29 +94,29 @@ class CLoadingDlg;
 
 class CLoadingDlg : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CLoadingDlg(QWidget *parent = 0);
-  ~CLoadingDlg();
+    explicit CLoadingDlg(QWidget *parent = 0);
+    ~CLoadingDlg();
 
 protected:
-  void changeEvent(QEvent *e);
-  void paintEvent(QPaintEvent *);
-  void reject() {};
+    void changeEvent(QEvent *e);
+    void paintEvent(QPaintEvent *);
+    void reject() {};
 
-  QPixmap  *img;
-  CLoading *thread;
-  QMovie   *loadMovie;
-  QTime     tm;
-  CWaitLogo *m_waitLogo;
+    QPixmap  *img;
+    CLoading *thread;
+    QMovie   *loadMovie;
+    QTime     tm;
+    CWaitLogo *m_waitLogo;
 
 private:
-  Ui::CLoadingDlg *ui;
+    Ui::CLoadingDlg *ui;
 
 public slots:
-  void slotEnd(void);
-  void slotProgress(int val);
+    void slotEnd(void);
+    void slotProgress(int val);
 };
 
 #endif

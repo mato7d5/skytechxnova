@@ -33,27 +33,27 @@ License text: COPYING (in the source tree),
 #include <QDialog>
 
 namespace Ui {
-  class CInsertCircle;
+class CInsertCircle;
 }
 
 class CInsertCircle : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
   
 public:
-  explicit CInsertCircle(QWidget *parent = 0);
-  ~CInsertCircle();
+    explicit CInsertCircle(QWidget *parent = 0);
+    ~CInsertCircle();
 
-  QString m_text;
-  double  m_diam;
+    QString m_text;
+    double  m_diam;
   
 private slots:
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
 private:
-  Ui::CInsertCircle *ui;
+    Ui::CInsertCircle *ui;
 };
 
 #endif // CINSERTCIRCLE_H

@@ -36,27 +36,27 @@ License text: COPYING (in the source tree),
 
 class CTriStateButton : public QToolButton
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CTriStateButton(QWidget *parent = 0);
-  void setText(const QString s1, const QPixmap p1,
-               const QString s2, const QPixmap p2,
-               const QString s3, const QPixmap p3);
-  void setState(int state);
-  int  getState(void);
+    explicit CTriStateButton(QWidget *parent = 0);
+    void setText(const QString s1, const QPixmap p1,
+                 const QString s2, const QPixmap p2,
+                 const QString s3, const QPixmap p3);
+    void setState(int state);
+    int  getState(void);
   
 signals:
-  void sigClicked(void);
+    void sigClicked(void);
   
 public slots:
 
-  void slotClicked(void);  
+    void slotClicked(void);  
 
 
 protected:
-  QString str[3];
-  QPixmap pix[3];
-  int     m_state;
+    QString str[3];
+    QPixmap pix[3];
+    int     m_state;
   
 };
 

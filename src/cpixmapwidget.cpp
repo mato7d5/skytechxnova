@@ -33,21 +33,21 @@ License text: COPYING (in the source tree),
 #include <QPixmap>
 
 CPixmapWidget::CPixmapWidget(QWidget *parent) :
-  QWidget(parent)
+    QWidget(parent)
 {
 }
 
 void CPixmapWidget::setPixmap(const QPixmap &pixmap)
 {
-  m_pixmap = pixmap;
-  update();
+    m_pixmap = pixmap;
+    update();
 }
 
 void CPixmapWidget::paintEvent(QPaintEvent *)
 {
-  QPainter p(this);
+    QPainter p(this);
 
-  p.fillRect(rect(), Qt::black);
+    p.fillRect(rect(), Qt::black);
 
-  p.drawPixmap(width() * 0.5 - m_pixmap.width() * 0.5, height() * 0.5 - m_pixmap.height() * 0.5, m_pixmap);
+    p.drawPixmap(width() * 0.5 - m_pixmap.width() * 0.5, height() * 0.5 - m_pixmap.height() * 0.5, m_pixmap);
 }

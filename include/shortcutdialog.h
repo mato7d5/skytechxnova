@@ -48,34 +48,34 @@ void saveShortcutMap(QMenuBar *menuBar);
 
 class ShortcutDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit ShortcutDialog(QWidget *parent, QMenuBar *menuBar);
-  ~ShortcutDialog();
+    explicit ShortcutDialog(QWidget *parent, QMenuBar *menuBar);
+    ~ShortcutDialog();
 
 private slots:
-  void selectionChanged(const QItemSelection &, const QItemSelection &);
+    void selectionChanged(const QItemSelection &, const QItemSelection &);
 
-  void on_toolButton_clicked();
+    void on_toolButton_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
 private:
-  Ui::ShortcutDialog *ui;
-  void enumerateMenu(QMenu *menu, int level);
-  QStandardItem *m_currentItem;
-  QMap <QAction *, QKeySequence> m_map;
-  void setUserShortcuts();
-  bool checkDuplicates(QKeySequence &key, QAction **action);
+    Ui::ShortcutDialog *ui;
+    void enumerateMenu(QMenu *menu, int level);
+    QStandardItem *m_currentItem;
+    QMap <QAction *, QKeySequence> m_map;
+    void setUserShortcuts();
+    bool checkDuplicates(QKeySequence &key, QAction **action);
 };
 
 #endif // SHORTCUTDIALOG_H

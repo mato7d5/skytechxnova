@@ -41,49 +41,49 @@ License text: COPYING (in the source tree),
 
 class C3DSolarWidget : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit C3DSolarWidget(QWidget *parent = 0);
-  void setView(mapView_t *view, bool genOrbit = false);
-  void generateComet(int index, double time, double period, bool isComet);
-  void setShowHeight(bool show);
-  void setShowEclipticPlane(bool show);
-  void setShowRadius(bool show);
-  void setLockAt(int index);
-  void setViewParam(double yaw = CM_UNDEF, double pitch = CM_UNDEF, double x = CM_UNDEF, double y = CM_UNDEF, double z = CM_UNDEF, bool updateView = true);
-  void removeOrbit();
-  QPixmap *getPixmap();
-  void setBkColor(const QColor &color);
+    explicit C3DSolarWidget(QWidget *parent = 0);
+    void setView(mapView_t *view, bool genOrbit = false);
+    void generateComet(int index, double time, double period, bool isComet);
+    void setShowHeight(bool show);
+    void setShowEclipticPlane(bool show);
+    void setShowRadius(bool show);
+    void setLockAt(int index);
+    void setViewParam(double yaw = CM_UNDEF, double pitch = CM_UNDEF, double x = CM_UNDEF, double y = CM_UNDEF, double z = CM_UNDEF, bool updateView = true);
+    void removeOrbit();
+    QPixmap *getPixmap();
+    void setBkColor(const QColor &color);
 
 protected:
-  void paintEvent(QPaintEvent *);
-  void wheelEvent(QWheelEvent *);
-  void mousePressEvent(QMouseEvent *e);
-  void mouseMoveEvent(QMouseEvent *e);
-  void mouseReleaseEvent(QMouseEvent *e);
-  void setup();
+    void paintEvent(QPaintEvent *);
+    void wheelEvent(QWheelEvent *);
+    void mousePressEvent(QMouseEvent *e);
+    void mouseMoveEvent(QMouseEvent *e);
+    void mouseReleaseEvent(QMouseEvent *e);
+    void setup();
 
-  //SKMATRIX m_projMatrix;
-  //double m_width, m_height;
+    //SKMATRIX m_projMatrix;
+    //double m_width, m_height;
 
-  void generateOrbits();
+    void generateOrbits();
 
-  QColor    m_bkColor;
-  bool      m_isComet;
-  int       m_lockAt;
-  bool      m_showEclipticPlane;
-  bool      m_showHeight;
-  bool      m_showRadius;
-  mapView_t m_view;
-  double    m_scale;
-  QVector3D m_translate;
-  bool      m_drag;
-  bool      m_rotate;
-  QPoint    m_lastPoint;
-  double    m_yaw;
-  double    m_pitch;
-  int       m_index;
-  QPixmap  *m_pixmap;
+    QColor    m_bkColor;
+    bool      m_isComet;
+    int       m_lockAt;
+    bool      m_showEclipticPlane;
+    bool      m_showHeight;
+    bool      m_showRadius;
+    mapView_t m_view;
+    double    m_scale;
+    QVector3D m_translate;
+    bool      m_drag;
+    bool      m_rotate;
+    QPoint    m_lastPoint;
+    double    m_yaw;
+    double    m_pitch;
+    int       m_index;
+    QPixmap  *m_pixmap;
 
 public slots:
 

@@ -37,12 +37,12 @@ License text: COPYING (in the source tree),
 class CMilkyWay
 {
 public:
-  CMilkyWay();
-  void load(void);
-  void render(mapView_t *view, CSkPainter *pPainter, QImage *pImg);
+    CMilkyWay();
+    void load(void);
+    void render(mapView_t *view, CSkPainter *pPainter, QImage *pImg);
 
 protected:
-  CShape shape;
+    CShape shape;
 };
 
 extern CMilkyWay cMilkyWay;

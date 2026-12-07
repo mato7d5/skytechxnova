@@ -34,7 +34,7 @@ License text: COPYING (in the source tree),
 
 class CImageManip
 {
-  public:
+public:
     CImageManip();
     static void process(const QImage *src, QImage *dst, imageParam_t *par);
     static void getMinMax(const QImage *src, int &minv, int &maxv, int comp = -1);

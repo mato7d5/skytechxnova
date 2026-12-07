@@ -64,71 +64,71 @@
 
 typedef struct
 {
-  int     type;      // EVT_cxx
-  int     vis;       // EVV_cxx
-  double  jd;        // jd at center of event
-  int     id;        // object id
-  quint64 geoHash;
-  QString locationName;
-  bool    geocentric;
+    int     type;      // EVT_cxx
+    int     vis;       // EVV_cxx
+    double  jd;        // jd at center of event
+    int     id;        // object id
+    quint64 geoHash;
+    QString locationName;
+    bool    geocentric;
 
-  union
-  {
-    struct
+    union
     {
-      double elong;
-    } elongation_u;
+        struct
+        {
+            double elong;
+        } elongation_u;
 
-    struct
-    {
-      double size;
-      double R;
-    } opposition_u;
+        struct
+        {
+            double size;
+            double R;
+        } opposition_u;
 
-    struct
-    {
-      double dist;
-      int    idList[PT_PLANET_COUNT];
-      int    idCount;
-    } conjuction_u;
+        struct
+        {
+            double dist;
+            int    idList[PT_PLANET_COUNT];
+            int    idCount;
+        } conjuction_u;
 
-    struct
-    {
-      double c1, c2; // first & last outer contact
-      double i1, i2; // first & last inner contact (or -1)
-      int    id;
-    } sunTransit_u;
+        struct
+        {
+            double c1, c2; // first & last outer contact
+            double i1, i2; // first & last inner contact (or -1)
+            int    id;
+        } sunTransit_u;
 
-    struct
-    {
-      double c1, c2; // first & last outer contact
-      double i1, i2; // first & last inner contact (or -1)
-      int    id;
-    } moonOcc_u;
+        struct
+        {
+            double c1, c2; // first & last outer contact
+            double i1, i2; // first & last inner contact (or -1)
+            int    id;
+        } moonOcc_u;
 
-    struct
-    {
-      double p1, p2;
-      double p3, p4;
-      double u1, u2;
-      double u3, u4;
-      int    type;   // EVLE_xxx
-      double mag;    // eclipse magnitude
-    } lunarEcl_u;
+        struct
+        {
+            double p1, p2;
+            double p3, p4;
+            double u1, u2;
+            double u3, u4;
+            int    type;   // EVLE_xxx
+            double mag;    // eclipse magnitude
+        } lunarEcl_u;
 
-    struct
-    {
-      double c1, c2; // first & last outer contact
-      double i1, i2; // first & last inner contact (or -1)
-      int    type;   // EVE_xxx
-      double mag;    // eclipse magnitude
-    } solarEcl_u;
+        struct
+        {
+            double c1, c2; // first & last outer contact
+            double i1, i2; // first & last inner contact (or -1)
+            int    type;   // EVE_xxx
+            double mag;    // eclipse magnitude
+        } solarEcl_u;
 
-    struct
-    {
-      double R;
-    } bigMoon_u;
-  } event_u;
+        struct
+        {
+            double R;
+        } bigMoon_u;
+    } event_u;
 
 } event_t;
 
@@ -137,109 +137,109 @@ extern int               nLastEventCount;
 
 namespace searchEvent
 {
-  class CEventThread : public QThread
-  {
+class CEventThread : public QThread
+{
     Q_OBJECT
 
-    public:
-      bool m_end;
-  };
+public:
+    bool m_end;
+};
 
-  class CMaxElongation : public CEventThread
-  {
+class CMaxElongation : public CEventThread
+{
     Q_OBJECT
 
-  public:
-       void run(void);
-     double m_jdFrom;
-     double m_jdTo;
-        int m_id;
-       bool m_highPrec;
-  mapView_t m_view;
+public:
+    void run(void);
+    double m_jdFrom;
+    double m_jdTo;
+    int m_id;
+    bool m_highPrec;
+    mapView_t m_view;
 
-  signals:
+signals:
     void sigDone(void);
     void sigProgress(int per, int id, int founded);
-  };
+};
 
 
-  class COpposition : public CEventThread
-  {
+class COpposition : public CEventThread
+{
     Q_OBJECT
 
-  public:
-       void run(void);
-     double m_jdFrom;
-     double m_jdTo;
-        int m_id;
-       bool m_highPrec;
-  mapView_t m_view;
+public:
+    void run(void);
+    double m_jdFrom;
+    double m_jdTo;
+    int m_id;
+    bool m_highPrec;
+    mapView_t m_view;
 
-  signals:
+signals:
     void sigDone(void);
     void sigProgress(int per, int id, int founded);
-  };
+};
 
-  class CBigMoon : public CEventThread
-  {
+class CBigMoon : public CEventThread
+{
     Q_OBJECT
 
-  public:
-       void run(void);
-     double m_jdFrom;
-     double m_jdTo;
-       bool m_highPrec;
-  mapView_t m_view;
+public:
+    void run(void);
+    double m_jdFrom;
+    double m_jdTo;
+    bool m_highPrec;
+    mapView_t m_view;
 
-  signals:
+signals:
     void sigDone(void);
     void sigProgress(int per, int id, int founded);
-  };
+};
 
-  class CConjuction : public CEventThread
-  {
+class CConjuction : public CEventThread
+{
     Q_OBJECT
 
-  public:
-       void run(void);
-     double m_jdFrom;
-     double m_jdTo;
-      QList <int>m_idList;
-       bool m_highPrec;
-     double m_maxDist;
-  mapView_t m_view;
+public:
+    void run(void);
+    double m_jdFrom;
+    double m_jdTo;
+    QList <int>m_idList;
+    bool m_highPrec;
+    double m_maxDist;
+    mapView_t m_view;
 
-  signals:
+signals:
     void sigDone(void);
     void sigProgress(int per, int id, int founded);
-  };
+};
 
-  class CCommonEvent : public CEventThread
-  { // eclipse, occultation, transit
+class CCommonEvent : public CEventThread
+{ // eclipse, occultation, transit
     Q_OBJECT
 
-  public:
-       void run(void);
-       void findFirstLastContact(double from, double *jdF, double *jdL, double *jdI1, double *jdI2, bool inner = true);
-     double m_jdFrom;
-     double m_jdTo;
-        int m_id0;
-        int m_id1;
-        int m_type; // EVT_xxx
-       bool m_highPrec;
-     double m_maxDist;
-  mapView_t m_view;
+public:
+    void run(void);
+    void findFirstLastContact(double from, double *jdF, double *jdL, double *jdI1, double *jdI2, bool inner = true);
+    double m_jdFrom;
+    double m_jdTo;
+    int m_id0;
+    int m_id1;
+    int m_type; // EVT_xxx
+    bool m_highPrec;
+    double m_maxDist;
+    mapView_t m_view;
     event_t m_event;
 
-  signals:
+signals:
     void sigDone(void);
     void sigProgress(int per, int id, int founded);
-  };
+};
 
 }
 
 namespace Ui {
-    class CEventSearch;
+class CEventSearch;
 }
 
 class CEventSearch : public QDialog
@@ -251,7 +251,7 @@ public:
     ~CEventSearch();
 
 signals:
-   void sigCancel(void);
+    void sigCancel(void);
 
 protected:
     void changeEvent(QEvent *e);

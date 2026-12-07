@@ -37,41 +37,41 @@ CXMLSimpleMapParser::CXMLSimpleMapParser()
 
 bool CXMLSimpleMapParser::begin(const QString &data)
 {
-  if (data.isEmpty())
-  {
-    return false;
-  }
+    if (data.isEmpty())
+    {
+        return false;
+    }
 
-  parseXml(data);
+    parseXml(data);
 
-  return true;
+    return true;
 }
 
 bool CXMLSimpleMapParser::error(const SkXmlParseException &exception)
 {
-  qDebug() << "ERROR" << exception.message();
+    qDebug() << "ERROR" << exception.message();
 
-  return true;
+    return true;
 }
 
 bool CXMLSimpleMapParser::characters(const QString &str)
 {
-  m_char += str;
-  return true;
+    m_char += str;
+    return true;
 }
 
 bool CXMLSimpleMapParser::endElement(const QString & /*namespaceURI*/, const QString & /*localName*/, const QString & qName)
 {
-  if (!m_char.simplified().isEmpty())
-  {
-    m_data[qName] = m_char.simplified();
-  }
-  m_char = "";
+    if (!m_char.simplified().isEmpty())
+    {
+        m_data[qName] = m_char.simplified();
+    }
+    m_char = "";
 
-  return true;
+    return true;
 }
 
 bool CXMLSimpleMapParser::startElement(const QString &/*namespaceURI*/, const QString &/*localName*/, const QString &/*qName*/, const SkXmlAttributes &/*attributes*/)
 {
-  return true;
+    return true;
 }

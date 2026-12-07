@@ -39,14 +39,14 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  int   scan[2];
-  float uv[2][2];
+    int   scan[2];
+    float uv[2][2];
 } bkScan_t;
 
 
 class CScanRender
 {
-  public:
+public:
     explicit CScanRender(void);
     void enableBillinearInt(bool enable);
     bool isBillinearInt(void);

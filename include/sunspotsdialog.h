@@ -42,45 +42,45 @@ class SunspotsDialog;
 
 class SunSpotChartView : public QChartView
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  SunSpotChartView(QChart *chart);
+    SunSpotChartView(QChart *chart);
 
 protected:
 //  bool viewportEvent(QEvent *event);
-  void mousePressEvent(QMouseEvent *event);
-  void mouseMoveEvent(QMouseEvent *event);
-  void mouseReleaseEvent(QMouseEvent *event);
-  void wheelEvent(QWheelEvent *event);
-  //void keyPressEvent(QKeyEvent *event);
+    void mousePressEvent(QMouseEvent *event);
+    void mouseMoveEvent(QMouseEvent *event);
+    void mouseReleaseEvent(QMouseEvent *event);
+    void wheelEvent(QWheelEvent *event);
+    //void keyPressEvent(QKeyEvent *event);
 
 private:
-  bool   m_isTouching;
-  QPoint m_lastPoint;
+    bool   m_isTouching;
+    QPoint m_lastPoint;
 };
 
 class SunspotsDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit SunspotsDialog(QWidget *parent = 0);
-  ~SunspotsDialog();
+    explicit SunspotsDialog(QWidget *parent = 0);
+    ~SunspotsDialog();
 
 private slots:
-  void on_pushButton_clicked();
-  void slotDone(QNetworkReply::NetworkError error, const QString &errorString);
+    void on_pushButton_clicked();
+    void slotDone(QNetworkReply::NetworkError error, const QString &errorString);
 
-  void on_comboBox_currentIndexChanged(int index);
+    void on_comboBox_currentIndexChanged(int index);
 
-  void on_pushButton_2_clicked();
-  void updateUI();
+    void on_pushButton_2_clicked();
+    void updateUI();
 
 private:
-  Ui::SunspotsDialog *ui;
-  void parseData(SkFile *f, int type);
+    Ui::SunspotsDialog *ui;
+    void parseData(SkFile *f, int type);
 
-  QChartView *m_chartView;
+    QChartView *m_chartView;
 };
 
 #endif // SUNSPOTSDIALOG_H

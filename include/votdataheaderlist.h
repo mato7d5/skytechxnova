@@ -42,30 +42,30 @@ class VOTDataHeaderList;
 
 class VOTDataHeaderList : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VOTDataHeaderList(QWidget *parent = 0);
-  ~VOTDataHeaderList();
-  bool setData(const QByteArray &data);
-  bool m_back;
+    explicit VOTDataHeaderList(QWidget *parent = 0);
+    ~VOTDataHeaderList();
+    bool setData(const QByteArray &data);
+    bool m_back;
 
 private slots:
-  void on_pushButton_2_clicked();
-  void on_pushButton_clicked();
+    void on_pushButton_2_clicked();
+    void on_pushButton_clicked();
 
-  void slotDone(QNetworkReply::NetworkError error, const QString &errorString);
+    void slotDone(QNetworkReply::NetworkError error, const QString &errorString);
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
 private:
-  Ui::VOTDataHeaderList *ui;
+    Ui::VOTDataHeaderList *ui;
 
-  QList <VOCatalogHeader> m_cats;
-  QList <VOCooSys> m_coords;
+    QList <VOCatalogHeader> m_cats;
+    QList <VOCooSys> m_coords;
 
-  QTabWidget *m_tabs;
-  QByteArray  m_data;
+    QTabWidget *m_tabs;
+    QByteArray  m_data;
 };
 
 #endif // VOTDATAHEADERLIST_H

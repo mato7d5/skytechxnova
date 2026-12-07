@@ -38,21 +38,21 @@ class CHIPSAdjustment;
 
 class CHIPSAdjustment : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CHIPSAdjustment(QWidget *parent = 0);
-  ~CHIPSAdjustment();
+    explicit CHIPSAdjustment(QWidget *parent = 0);
+    ~CHIPSAdjustment();
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
 private:
-  Ui::CHIPSAdjustment *ui;
+    Ui::CHIPSAdjustment *ui;
 
-  void setParams();
+    void setParams();
 };
 
 #endif // CHIPSADJUSTMENT_H

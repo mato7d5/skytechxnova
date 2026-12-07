@@ -38,14 +38,14 @@ class CHorEditorWidget;
 
 class CHorEditorWidget : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CHorEditorWidget(QWidget *parent = 0);
-  ~CHorEditorWidget();
+    explicit CHorEditorWidget(QWidget *parent = 0);
+    ~CHorEditorWidget();
 
 private:
-  Ui::CHorEditorWidget *ui;
+    Ui::CHorEditorWidget *ui;
 };
 
 #endif // CHOREDITORWIDGET_H

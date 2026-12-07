@@ -44,7 +44,7 @@ License text: COPYING (in the source tree),
 
 class CSkPainter : public QPainter
 {
-  public:
+public:
     CSkPainter(QPaintDevice *parent);
     CSkPainter();
 

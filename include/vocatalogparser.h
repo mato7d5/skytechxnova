@@ -37,52 +37,52 @@ License text: COPYING (in the source tree),
 class VOCatalogList
 {
 public:
-  QString m_name;
-  QString m_description;
-  QString m_WL;
-  QString m_pop;
-  QString m_type;
-  QString m_action;
+    QString m_name;
+    QString m_description;
+    QString m_WL;
+    QString m_pop;
+    QString m_type;
+    QString m_action;
 
-  void clear()
-  {
-    m_name.clear();
-    m_description.clear();
-    m_type.clear();
-    m_action.clear();
-  }
+    void clear()
+    {
+        m_name.clear();
+        m_description.clear();
+        m_type.clear();
+        m_action.clear();
+    }
 };
 
 
 class VOCatalogParser : public SkXmlHandler
 {
 public:
-  VOCatalogParser();
+    VOCatalogParser();
 
-  bool parse(const QByteArray &data, QList <VOCatalogList> &list);
-  void debug();
+    bool parse(const QByteArray &data, QList <VOCatalogList> &list);
+    void debug();
 
 protected:
 
-  bool error(const SkXmlParseException &exception);
-  bool characters(const QString &str);
-  bool endElement(const QString &namespaceURI, const QString &localName, const QString &qName);
-  bool startElement(const QString &namespaceURI,
-                        const QString &localName,
-                        const QString &qName,
-                        const SkXmlAttributes &attributes);
+    bool error(const SkXmlParseException &exception);
+    bool characters(const QString &str);
+    bool endElement(const QString &namespaceURI, const QString &localName, const QString &qName);
+    bool startElement(const QString &namespaceURI,
+                      const QString &localName,
+                      const QString &qName,
+                      const SkXmlAttributes &attributes);
 
 private:
-  bool m_inVOTable;
-  int  m_resource;
-  bool m_inDescription;
+    bool m_inVOTable;
+    int  m_resource;
+    bool m_inDescription;
 
-  QString m_chars;
+    QString m_chars;
 
-  VOCatalogList m_current;
-  QList <VOCatalogList> m_list;
+    VOCatalogList m_current;
+    QList <VOCatalogList> m_list;
 
-  void getInfo(const SkXmlAttributes &attributes, const QString &what, QString &out);
+    void getInfo(const SkXmlAttributes &attributes, const QString &what, QString &out);
 };
 
 #endif // VOCATALOGPARSER_H

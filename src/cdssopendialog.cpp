@@ -34,55 +34,55 @@ License text: COPYING (in the source tree),
 
 // TODO: dat do samostatneho souboru
 CDSSOpenDialog::CDSSOpenDialog(QWidget *parent,
-               const QString &caption,
-               const QString &directory,
-               const QString &filter) :
-  QFileDialog(parent, caption, directory, filter),
-  m_sizeComboBox(0)
+                               const QString &caption,
+                               const QString &directory,
+                               const QString &filter) :
+    QFileDialog(parent, caption, directory, filter),
+    m_sizeComboBox(0)
 {
-  setOption(QFileDialog::DontUseNativeDialog, true);
-  QGridLayout *layout = dynamic_cast<QGridLayout*>(this->layout());
+    setOption(QFileDialog::DontUseNativeDialog, true);
+    QGridLayout *layout = dynamic_cast<QGridLayout*>(this->layout());
 
-  if (layout == 0)
-  {
-    return;
-  }
+    if (layout == 0)
+    {
+        return;
+    }
 
-  QHBoxLayout *hbl = new QHBoxLayout;
+    QHBoxLayout *hbl = new QHBoxLayout;
 
-  QLabel *label = new QLabel(tr("Rescale to"));
-  m_sizeComboBox = new QComboBox();
+    QLabel *label = new QLabel(tr("Rescale to"));
+    m_sizeComboBox = new QComboBox();
 
-  label->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-  hbl->addWidget(label);
-  hbl->addWidget(m_sizeComboBox);
+    label->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
+    hbl->addWidget(label);
+    hbl->addWidget(m_sizeComboBox);
 
-  m_sizeComboBox->addItem(tr("Original size"));
-  m_sizeComboBox->addItem(tr("128 x 128"));
-  m_sizeComboBox->addItem(tr("256 x 256"));
-  m_sizeComboBox->addItem(tr("512 x 512"));
-  m_sizeComboBox->addItem(tr("1024 x 1024"));
+    m_sizeComboBox->addItem(tr("Original size"));
+    m_sizeComboBox->addItem(tr("128 x 128"));
+    m_sizeComboBox->addItem(tr("256 x 256"));
+    m_sizeComboBox->addItem(tr("512 x 512"));
+    m_sizeComboBox->addItem(tr("1024 x 1024"));
 
-  layout->addLayout(hbl, layout->rowCount(), 0, 1, -1);
+    layout->addLayout(hbl, layout->rowCount(), 0, 1, -1);
 }
 
 int CDSSOpenDialog::getSize()
 {
-  if (!m_sizeComboBox)
-  {
-    return 0;
-  }
-  switch (m_sizeComboBox->currentIndex())
-  {
+    if (!m_sizeComboBox)
+    {
+        return 0;
+    }
+    switch (m_sizeComboBox->currentIndex())
+    {
     case 0: return 0;
     case 1: return 128;
     case 2: return 256;
     case 3: return 512;
     case 4: return 1024;
     default: Q_ASSERT(false);
-  }
+    }
 
-  return (0);
+    return (0);
 }
 
 

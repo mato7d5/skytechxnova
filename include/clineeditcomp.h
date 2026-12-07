@@ -35,19 +35,19 @@ License text: COPYING (in the source tree),
 
 class CLineEditComp : public QLineEdit
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CLineEditComp(QWidget *parent = 0);
-  void setMaxCompleterWords(int nMax = 100);
-  void addWord(QString word);
-  void addWords(QStringList words);
-  void addWordsAlways(QStringList words);
-  void removeWords();
+    explicit CLineEditComp(QWidget *parent = 0);
+    void setMaxCompleterWords(int nMax = 100);
+    void addWord(QString word);
+    void addWords(QStringList words);
+    void addWordsAlways(QStringList words);
+    void removeWords();
 
 protected:
-  QCompleter       *m_completer;
-  QStringListModel *m_model;
-  int               m_max;
+    QCompleter       *m_completer;
+    QStringListModel *m_model;
+    int               m_max;
 };
 
 #endif // CLINEEDITCOMP_H

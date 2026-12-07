@@ -44,20 +44,20 @@
 
 typedef struct
 {
-  void     *ephem;
-  char      nams[600][6]; // > ephem.ncon
-  double    vals[600];
-  int       version;
-  double    startJD;
-  double    endJD;
+    void     *ephem;
+    char      nams[600][6]; // > ephem.ncon
+    double    vals[600];
+    int       version;
+    double    startJD;
+    double    endJD;
 } jplData_t;
 
 typedef struct
 {
-  double dRA;
-  double dDec;
-  double PA;
-  double size;
+    double dRA;
+    double dDec;
+    double PA;
+    double size;
 } motionRates_t;
 
 // delta-T alg.
@@ -97,53 +97,53 @@ typedef struct
 
 typedef struct
 {
-  QString name;
-  QString englishName;
-  int     type;          // PT_xxx
-  int     ephemType;
+    QString name;
+    QString englishName;
+    int     type;          // PT_xxx
+    int     ephemType;
 
-  double  hLon;
-  double  hLat;
-  double  hRect[3];       // at date
-  double  hRect2000[3];
-  double  eRect[3];       // earth helio rect
-  double  sRectJ2000[3];
-  double  r, R;
+    double  hLon;
+    double  hLat;
+    double  hRect[3];       // at date
+    double  hRect2000[3];
+    double  eRect[3];       // earth helio rect
+    double  sRectJ2000[3];
+    double  r, R;
 
-  double  light;          // in days
+    double  light;          // in days
 
-  radec_t gRD;
-  radec_t lRD;
+    radec_t gRD;
+    radec_t lRD;
 
-  double  lAzm;
-  double  lAlt;
+    double  lAzm;
+    double  lAlt;
 
-  double  mag;
-  double  dx, dy;         // diameter in km
-  double  flattening;
-  double  sx, sy;         // size in arc. sec.
+    double  mag;
+    double  dx, dy;         // diameter in km
+    double  flattening;
+    double  sx, sy;         // size in arc. sec.
 
-  double  poleRa;
-  double  poleDec;
+    double  poleRa;
+    double  poleDec;
 
-  double  cLat, cMer;
-  double  sysII;
-  double  sysIII;
-  double  PA;             // angle to north
-  double  elongation;
-  double  FV;
-  double  phase;
-  double  parallax;
+    double  cLat, cMer;
+    double  sysII;
+    double  sysIII;
+    double  PA;             // angle to north
+    double  elongation;
+    double  FV;
+    double  phase;
+    double  parallax;
 
-  double  params[8];     // user params
-  bool    isLightCorrected;
+    double  params[8];     // user params
+    bool    isLightCorrected;
 } orbit_t;
 
 
 class CAstro : public QObject
 {
-  Q_OBJECT
-  public:
+    Q_OBJECT
+public:
     CAstro();
 
     void setParam(const mapView_t *view);

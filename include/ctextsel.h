@@ -39,23 +39,23 @@ class CTextSel;
 
 class CTextSel : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
   
 public:
-  explicit CTextSel(QWidget *parent, QString title, int maxChars = 64, QString defText = "");
-  ~CTextSel();
-  QString m_text;
+    explicit CTextSel(QWidget *parent, QString title, int maxChars = 64, QString defText = "");
+    ~CTextSel();
+    QString m_text;
   
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
   
 private slots:
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
 private:
-  Ui::CTextSel *ui;
+    Ui::CTextSel *ui;
 };
 
 #endif // CTEXTSEL_H

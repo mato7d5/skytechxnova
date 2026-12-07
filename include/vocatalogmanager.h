@@ -38,21 +38,21 @@ License text: COPYING (in the source tree),
 class VOCatalogManager : public QObject
 {
 public:
-  VOCatalogManager();
-  ~VOCatalogManager();
-  void loadAll();
-  void load(const QString &path);
+    VOCatalogManager();
+    ~VOCatalogManager();
+    void loadAll();
+    void load(const QString &path);
 
-  bool findObject(const QString &name, VOItem_t **objectPtr, VOCatalogRenderer **renderer);
-  void scanDir(QDir dir);
-  void renderAll(mapView_t *mapView, CSkPainter *pPainter);
-  void removeAll();
-  void remove(const QString &path);
-  void setShow(bool show, const QString &path);
-  VOCatalogRenderer *get(const QString &path);
+    bool findObject(const QString &name, VOItem_t **objectPtr, VOCatalogRenderer **renderer);
+    void scanDir(QDir dir);
+    void renderAll(mapView_t *mapView, CSkPainter *pPainter);
+    void removeAll();
+    void remove(const QString &path);
+    void setShow(bool show, const QString &path);
+    VOCatalogRenderer *get(const QString &path);
 
-  QList <VOCatalogRenderer*> m_list;
-  QStringList                m_paths;
+    QList <VOCatalogRenderer*> m_list;
+    QStringList                m_paths;
 
 private:
 };

@@ -40,35 +40,35 @@ class CDeltaT;
 
 class CDeltaT : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CDeltaT(QWidget *parent, mapView_t *view);
-  ~CDeltaT();
+    explicit CDeltaT(QWidget *parent, mapView_t *view);
+    ~CDeltaT();
 
-  mapView_t m_view;
-  double    m_delta;
-  int       m_delta_alg;
+    mapView_t m_view;
+    double    m_delta;
+    int       m_delta_alg;
 
 protected:
-  void changeEvent(QEvent *e);
-  void setValues();
+    void changeEvent(QEvent *e);
+    void setValues();
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_checkBox_clicked();
+    void on_checkBox_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_comboBox_currentIndexChanged(int index);
+    void on_comboBox_currentIndexChanged(int index);
 
-  void on_checkBox_toggled(bool checked);
+    void on_checkBox_toggled(bool checked);
 
-  void on_doubleSpinBox_valueChanged(double arg1);
+    void on_doubleSpinBox_valueChanged(double arg1);
 
 private:
-  Ui::CDeltaT *ui;
+    Ui::CDeltaT *ui;
 };
 
 #endif // CDELTAT_H

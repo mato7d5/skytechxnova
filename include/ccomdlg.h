@@ -44,18 +44,18 @@
 
 typedef struct
 {
-  QString name;
-  float   H;
-  float   G;
-  double  perihelionDate;
-  double  q; // perihel dist.
-  double  e;
-  double  W; // arg. per.
-  double  w; // long. asc. node
-  double  i;
-  bool    selected;
-  double  lastJD;
-  orbit_t orbit;
+    QString name;
+    float   H;
+    float   G;
+    double  perihelionDate;
+    double  q; // perihel dist.
+    double  e;
+    double  W; // arg. per.
+    double  w; // long. asc. node
+    double  i;
+    bool    selected;
+    double  lastJD;
+    orbit_t orbit;
 } comet_t;
 
 extern QList   <comet_t> tComets;
@@ -75,46 +75,46 @@ class CComDlg;
 
 class CComDlg : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CComDlg(QWidget *parent = 0);
-  ~CComDlg();
+    explicit CComDlg(QWidget *parent = 0);
+    ~CComDlg();
 
 protected:
-  void changeEvent(QEvent *e);
-  void updateDlg(void);
-  void reject() {}
-  void fillList(void);
+    void changeEvent(QEvent *e);
+    void updateDlg(void);
+    void reject() {}
+    void fillList(void);
 
-  QString cSaveQuest;
+    QString cSaveQuest;
 
 private slots:
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_8_clicked();
+    void on_pushButton_8_clicked();
 
-  void slotDelete(void);
+    void slotDelete(void);
 
-  void on_pushButton_7_clicked();
+    void on_pushButton_7_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_6_clicked();
+    void on_pushButton_6_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void on_listView_doubleClicked(const QModelIndex &index);
+    void on_listView_doubleClicked(const QModelIndex &index);
 
-  void slotSelChange(QModelIndex &index);
+    void slotSelChange(QModelIndex &index);
 
 private:
-  Ui::CComDlg *ui;
-  void updateComets(const QList<comet_t> &list, QList<comet_t> &old, int type);
+    Ui::CComDlg *ui;
+    void updateComets(const QList<comet_t> &list, QList<comet_t> &old, int type);
 };
 
 #endif // CCOMDLG_H

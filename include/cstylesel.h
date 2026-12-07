@@ -35,28 +35,28 @@ License text: COPYING (in the source tree),
 #include <QtWidgets>
 
 namespace Ui {
-  class CStyleSel;
+class CStyleSel;
 }
 
 class CStyleSel : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CStyleSel(QWidget *parent = 0);
-  ~CStyleSel();
+    explicit CStyleSel(QWidget *parent = 0);
+    ~CStyleSel();
 
 private slots:
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_listWidget_doubleClicked(const QModelIndex &index);
+    void on_listWidget_doubleClicked(const QModelIndex &index);
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
 private:
-  Ui::CStyleSel *ui;
+    Ui::CStyleSel *ui;
 };
 
 void loadQSSStyle(const QString &fileName = "");

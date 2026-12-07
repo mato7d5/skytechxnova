@@ -39,14 +39,14 @@ License text: COPYING (in the source tree),
 
 enum VOType
 {
-  eVO_ID = 0,
-  eVO_RA,
-  eVO_DEC,
-  eVO_PA,
-  eVO_MAJ_AXIS,
-  eVO_MIN_AXIS,
-  eVO_PRIM_MAG,
-  eVO_SEC_MAG,
+    eVO_ID = 0,
+    eVO_RA,
+    eVO_DEC,
+    eVO_PA,
+    eVO_MAJ_AXIS,
+    eVO_MIN_AXIS,
+    eVO_PRIM_MAG,
+    eVO_SEC_MAG,
 };
 
 class QNetworkReply;
@@ -58,55 +58,55 @@ class VOTDataEditor;
 
 class VOTDataEditor : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VOTDataEditor(QWidget *parent = 0);
-  ~VOTDataEditor();
-  bool setData(const QByteArray &data);
-  void setEdit(const QString &path, VOCatalogRenderer *renderer);
-  bool prepareData(const QByteArray &data, const QString &path);
-  bool m_back;
+    explicit VOTDataEditor(QWidget *parent = 0);
+    ~VOTDataEditor();
+    bool setData(const QByteArray &data);
+    void setEdit(const QString &path, VOCatalogRenderer *renderer);
+    bool prepareData(const QByteArray &data, const QString &path);
+    bool m_back;
 
-  static void openPreviewDialog(const QString &path, QWidget *parent, int count);
+    static void openPreviewDialog(const QString &path, QWidget *parent, int count);
 private slots:
-  void on_pushButton_2_clicked();
-  void slotDone(QNetworkReply::NetworkError error, const QString &errorString);
-  void slotProgress(qint64 fileSize, int percent, QNetworkReply *reply);
+    void on_pushButton_2_clicked();
+    void slotDone(QNetworkReply::NetworkError error, const QString &errorString);
+    void slotProgress(qint64 fileSize, int percent, QNetworkReply *reply);
 
-  void on_cb_type_currentIndexChanged(int index);
+    void on_cb_type_currentIndexChanged(int index);
 
-  void on_cb_all_stateChanged(int arg1);
+    void on_cb_all_stateChanged(int arg1);
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void on_pushButton_6_clicked();
+    void on_pushButton_6_clicked();
 
-  void on_pushButton_7_clicked();
+    void on_pushButton_7_clicked();
 
 private:
-  Ui::VOTDataEditor *ui;  
-  QList <VOCatalogHeader> m_cats;
-  QList <VOCooSys> m_coords;
+    Ui::VOTDataEditor *ui;  
+    QList <VOCatalogHeader> m_cats;
+    QList <VOCooSys> m_coords;
 
-  QList <VOCatalogHeader> m_catsTmp;
-  QList <VOCooSys> m_coordsTmp;
+    QList <VOCatalogHeader> m_catsTmp;
+    QList <VOCooSys> m_coordsTmp;
 
-  QProgressDialog *m_progressDlg;
-  VOParams_t m_param;
-  bool m_edit;
-  QString m_path;
-  qint64  m_records;
+    QProgressDialog *m_progressDlg;
+    VOParams_t m_param;
+    bool m_edit;
+    QString m_path;
+    qint64  m_records;
 
-  bool m_preview;
+    bool m_preview;
 
-  void saveDialog(const QString &path);
+    void saveDialog(const QString &path);
 };
 
 #endif // VOTDATAEDITOR_H

@@ -38,13 +38,13 @@
 
 class CEarthMapView : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CEarthMapView(QWidget *parent = 0);
-  void setPixmap(QPixmap *pixmap);
-  void setOldLonLat(double lon, double lat);
-  void setList(QList <QPointF> &list) { m_list = list; }
-  void resetView();
+    explicit CEarthMapView(QWidget *parent = 0);
+    void setPixmap(QPixmap *pixmap);
+    void setOldLonLat(double lon, double lat);
+    void setList(QList <QPointF> &list) { m_list = list; }
+    void resetView();
 
 protected:
     QPixmap *m_pixmap;

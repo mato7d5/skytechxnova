@@ -39,25 +39,25 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {  
-  SKVECTOR p[4];
+    SKVECTOR p[4];
 
-  double RaMin, DecMin;
-  double RaMax, DecMax;
+    double RaMin, DecMin;
+    double RaMax, DecMax;
 } gscRegion_t;
 
 #pragma pack()
 
 typedef struct regNode_s
 {
-  struct regNode_s *child[8];
-  BBox              bbox;
-  QList <int>       tRegList;
+    struct regNode_s *child[8];
+    BBox              bbox;
+    QList <int>       tRegList;
 } regNode_t;
 
 
 class CGSCReg
 {
-  public:
+public:
     CGSCReg();
     void loadRegions(void);
     void getVisibleRegions(QList <int> *list, SKPLANE *frustum);
@@ -73,7 +73,7 @@ class CGSCReg
     gscRegion_t gscRegionSector[NUM_GSC_REGS];
     uchar       rendered[NUM_GSC_REGS];
 
-  protected:    
+protected:    
     void createOcTreeRec(regNode_t *node, int depth);
     regNode_t *createNode(const SKVECTOR *pos, const SKVECTOR &size);
     void getVisibleRec(regNode_t *node);

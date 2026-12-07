@@ -83,25 +83,25 @@ static void messageHandler(QtMsgType type, const QMessageLogContext & /*context*
     QString txt;
     switch (type)
     {
-        case QtDebugMsg:
-            txt = QString("Debug: %1").arg(msg);
-            break;
+    case QtDebugMsg:
+        txt = QString("Debug: %1").arg(msg);
+        break;
 
-        case QtInfoMsg:
-            txt = QString("Info: %1").arg(msg);
-            break;
+    case QtInfoMsg:
+        txt = QString("Info: %1").arg(msg);
+        break;
 
-        case QtWarningMsg:
-            txt = QString("Warning: %1").arg(msg);
-            break;
+    case QtWarningMsg:
+        txt = QString("Warning: %1").arg(msg);
+        break;
 
-        case QtCriticalMsg:
-            txt = QString("Critical: %1").arg(msg);
-            break;
+    case QtCriticalMsg:
+        txt = QString("Critical: %1").arg(msg);
+        break;
 
-        case QtFatalMsg:
-            txt = QString("Fatal: %1").arg(msg);
-            abort();
+    case QtFatalMsg:
+        txt = QString("Fatal: %1").arg(msg);
+        abort();
     }
 
     QFile outFile(LOG_FILE);
@@ -332,15 +332,15 @@ int main(int argc, char *argv[])
         QSettings set;
         switch (loc.language())
         {
-            case QLocale::Czech:
-                languagePath = "../languages/cesky.qm";
-                set.setValue("language", languagePath);
-                break;
+        case QLocale::Czech:
+            languagePath = "../languages/cesky.qm";
+            set.setValue("language", languagePath);
+            break;
 
-            case QLocale::Slovak:
-                languagePath = "../languages/slovensky.qm";
-                set.setValue("language", languagePath);
-                break;
+        case QLocale::Slovak:
+            languagePath = "../languages/slovensky.qm";
+            set.setValue("language", languagePath);
+            break;
         }
 
         if (!languagePath.isEmpty())

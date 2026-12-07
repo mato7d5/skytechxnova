@@ -37,23 +37,23 @@ License text: COPYING (in the source tree),
 class VarSortFilterProxyModel : public QSortFilterProxyModel
 {
 protected:
-  bool lessThan(const QModelIndex& left, const QModelIndex& right) const
-  { // sorting
-    if (sortColumn() == 3 ||
-        sortColumn() == 4 ||
-        sortColumn() == 5 ||
-        sortColumn() == 6 ||
-        sortColumn() == 7 ||
-        sortColumn() == 8)
-    {
-      return (left.data(Qt::UserRole + 1).toDouble() < right.data(Qt::UserRole + 1).toDouble());
+    bool lessThan(const QModelIndex& left, const QModelIndex& right) const
+    { // sorting
+        if (sortColumn() == 3 ||
+                sortColumn() == 4 ||
+                sortColumn() == 5 ||
+                sortColumn() == 6 ||
+                sortColumn() == 7 ||
+                sortColumn() == 8)
+        {
+            return (left.data(Qt::UserRole + 1).toDouble() < right.data(Qt::UserRole + 1).toDouble());
+        }
+
+        QVariant leftData = sourceModel()->data(left);
+        QVariant rightData = sourceModel()->data(right);
+
+        return QString::localeAwareCompare(leftData.toString(), rightData.toString()) < 0;
     }
-
-    QVariant leftData = sourceModel()->data(left);
-    QVariant rightData = sourceModel()->data(right);
-
-    return QString::localeAwareCompare(leftData.toString(), rightData.toString()) < 0;
-  }
 };
 
 
@@ -63,41 +63,41 @@ class VariableStarsDialog;
 
 class VariableStarsDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit VariableStarsDialog(QWidget *parent, mapView_t *mapView);
-  ~VariableStarsDialog();
+    explicit VariableStarsDialog(QWidget *parent, mapView_t *mapView);
+    ~VariableStarsDialog();
 
-  double   m_fov;
-  mapObj_t m_obj;
-  double   m_ra;
-  double   m_dec;
-  bool     m_setTime;
-  double   m_jd;
+    double   m_fov;
+    mapObj_t m_obj;
+    double   m_ra;
+    double   m_dec;
+    bool     m_setTime;
+    double   m_jd;
 
 private slots:
-  void on_treeView_doubleClicked(const QModelIndex &index);
+    void on_treeView_doubleClicked(const QModelIndex &index);
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_5_clicked();
+    void on_pushButton_5_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
 private:
-  Ui::VariableStarsDialog *ui;
+    Ui::VariableStarsDialog *ui;
 
-  QStandardItemModel      *m_model;
-  VarSortFilterProxyModel *m_proxy;
-  void fillList();
+    QStandardItemModel      *m_model;
+    VarSortFilterProxyModel *m_proxy;
+    void fillList();
 
-  mapView_t m_mapView;  
-  double    m_mapJd;
+    mapView_t m_mapView;  
+    double    m_mapJd;
 };
 
 #endif // VARIABLESTARSDIALOG_H

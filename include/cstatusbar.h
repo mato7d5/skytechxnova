@@ -52,35 +52,35 @@ License text: COPYING (in the source tree),
 
 class CSBLabel : public QLabel
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  CSBLabel(int id);
+    CSBLabel(int id);
 
 protected:
-  void mouseDoubleClickEvent(QMouseEvent *);
+    void mouseDoubleClickEvent(QMouseEvent *);
 
 signals:
-  void sigDoubleClicked(int id);
+    void sigDoubleClicked(int id);
 
 private:
-  int m_id;
+    int m_id;
 };
 
 typedef struct
 {
-  CSBLabel  *pLabel;
-  int        id;
+    CSBLabel  *pLabel;
+    int        id;
 } sbItem_t;
 
 typedef struct
 {
-  int id;
-  int width;
+    int id;
+    int width;
 } statusBarItem_t;
 
 class CStatusBar : public QObject
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
     CStatusBar(QStatusBar *pBar);
     void setItem(int id, QString str);
@@ -94,19 +94,19 @@ public:
 
     bool isUsed(int id);
 signals:
-  void sigDoubleClicked(int id);
+    void sigDoubleClicked(int id);
 
 public slots:
-  void slotDoubleClicked(int id);
+    void slotDoubleClicked(int id);
 
 protected:
-   void addItem(int id);
-   void deleteStatusBar(void);
-   QWidget *createItem(int id, const QString &tooltip, int width = 0, Qt::Alignment align = Qt::AlignHCenter);
+    void addItem(int id);
+    void deleteStatusBar(void);
+    QWidget *createItem(int id, const QString &tooltip, int width = 0, Qt::Alignment align = Qt::AlignHCenter);
 
-   QStatusBar *pStatusBar;
-   QList <sbItem_t> tItems;
-   QMovie *m_movie;
+    QStatusBar *pStatusBar;
+    QList <sbItem_t> tItems;
+    QMovie *m_movie;
 
 };
 

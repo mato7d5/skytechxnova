@@ -33,103 +33,103 @@ License text: COPYING (in the source tree),
 #include <QFileDialog>
 
 CHorizonEditor::CHorizonEditor(QWidget *parent) :
-  QDialog(parent),
-  ui(new Ui::CHorizonEditor)
+    QDialog(parent),
+    ui(new Ui::CHorizonEditor)
 {
-  ui->setupUi(this);
-  ui->frame->setEditor(ui->plainTextEdit);
-  ui->frame->setCurrentText(ui->lineEdit->text());
+    ui->setupUi(this);
+    ui->frame->setEditor(ui->plainTextEdit);
+    ui->frame->setCurrentText(ui->lineEdit->text());
 }
 
 CHorizonEditor::~CHorizonEditor()
 {
-  delete ui;
+    delete ui;
 }
 
 void CHorizonEditor::on_lineEdit_textChanged(const QString &arg1)
 {
-  ui->frame->setCurrentText(arg1);
+    ui->frame->setCurrentText(arg1);
 }
 
 void CHorizonEditor::on_pushButton_clicked()
 {
-  QString name = QFileDialog::getOpenFileName(this, tr("Open a File"),
-                              QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons", "Horizon file (*.hrz)");
+    QString name = QFileDialog::getOpenFileName(this, tr("Open a File"),
+        QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons", "Horizon file (*.hrz)");
 
-  if (!name.isEmpty())
-  {
-    ui->frame->load(name);
-  }
+    if (!name.isEmpty())
+    {
+        ui->frame->load(name);
+    }
 }
 
 void CHorizonEditor::on_tabWidget_currentChanged(int index)
 {
-  if (index == 0)
-  {
-    QTemporaryFile name(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons" + "/XXXXXX");
-
-    if (name.open())
+    if (index == 0)
     {
-      QFile f(name.fileName());
-      QTextStream ts(&f);
+        QTemporaryFile name(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons" + "/XXXXXX");
 
-      qDebug() << name.fileName();
+        if (name.open())
+        {
+            QFile f(name.fileName());
+            QTextStream ts(&f);
 
-      if (f.open(QFile::WriteOnly | QFile::Text))
-      {
-        ts << ui->plainTextEdit->toPlainText();
-        f.close();
-      }
-      if (!ui->frame->load(name.fileName()))
-      {
-        ui->tabWidget->setCurrentIndex(1);
-        msgBoxError(this, tr("Error in parsing file!"));
-      }
-      f.remove();
+            qDebug() << name.fileName();
+
+            if (f.open(QFile::WriteOnly | QFile::Text))
+            {
+                ts << ui->plainTextEdit->toPlainText();
+                f.close();
+            }
+            if (!ui->frame->load(name.fileName()))
+            {
+                ui->tabWidget->setCurrentIndex(1);
+                msgBoxError(this, tr("Error in parsing file!"));
+            }
+            f.remove();
+        }
     }
-  }
 }
 
 void CHorizonEditor::on_pushButton_5_clicked()
 {
-  ui->frame->removeTexture();
+    ui->frame->removeTexture();
 }
 
 void CHorizonEditor::on_pushButton_4_clicked()
 {
-  QString name = QFileDialog::getOpenFileName(this, tr("Open a File"),
-                              QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons", "PNG File (*.png)");
+    QString name = QFileDialog::getOpenFileName(this, tr("Open a File"),
+        QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons", "PNG File (*.png)");
 
-  if (!name.isEmpty())
-  {
-    ui->frame->setTexture(name);
-  }
+    if (!name.isEmpty())
+    {
+        ui->frame->setTexture(name);
+    }
 }
 
 void CHorizonEditor::on_pushButton_2_clicked()
 {
-  QString name = QFileDialog::getSaveFileName(this, tr("Save a File"),
-                              QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons", "Horizon file (*.hrz)");
+    QString name = QFileDialog::getSaveFileName(this, tr("Save a File"),
+        QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/horizons", "Horizon file (*.hrz)");
 
-  if (!name.isEmpty())
-  {
-    QFile f(name);
-    QTextStream ts(&f);
-
-    if (f.open(QFile::WriteOnly | QFile::Text))
+    if (!name.isEmpty())
     {
-      ts << ui->plainTextEdit->toPlainText();
-      f.close();
+        QFile f(name);
+        QTextStream ts(&f);
+
+        if (f.open(QFile::WriteOnly | QFile::Text))
+        {
+            ts << ui->plainTextEdit->toPlainText();
+            f.close();
+        }
     }
-  }
 }
 
 void CHorizonEditor::on_pushButton_3_clicked()
 {
-  if (msgBoxQuest(this, tr("Do you wish save to file?")))
-  {
-    on_pushButton_2_clicked();
-  }
+    if (msgBoxQuest(this, tr("Do you wish save to file?")))
+    {
+        on_pushButton_2_clicked();
+    }
 
-  done(DL_OK);
+    done(DL_OK);
 }

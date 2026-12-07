@@ -37,34 +37,34 @@ QImage *g_pSunTexture = NULL;
 
 /////////////////////////////////////
 CSohoImg::CSohoImg(QWidget *parent) :
-  QDialog(parent),
-  ui(new Ui::CSohoImg)
+    QDialog(parent),
+    ui(new Ui::CSohoImg)
 /////////////////////////////////////
 {
-  ui->setupUi(this);
+    ui->setupUi(this);
 
-  setWindowFlags(((windowFlags() | Qt::CustomizeWindowHint)
-                                & ~Qt::WindowCloseButtonHint) );
+    setWindowFlags(((windowFlags() | Qt::CustomizeWindowHint)
+                    & ~Qt::WindowCloseButtonHint) );
 
-  CUrlFile::readFile(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/urls/sun.url", &tListUrl);
+    CUrlFile::readFile(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/urls/sun.url", &tListUrl);
 
-  for (int i = 0; i < tListUrl.count(); i++)
-    ui->comboBox->addItem(tListUrl[i].name);
+    for (int i = 0; i < tListUrl.count(); i++)
+        ui->comboBox->addItem(tListUrl[i].name);
 
-  if (lastSel >= ui->comboBox->count())
-  {
-    lastSel = 0;
-  }
+    if (lastSel >= ui->comboBox->count())
+    {
+        lastSel = 0;
+    }
 
-  if (ui->comboBox->count() != 0)
-  {
-    ui->comboBox->setCurrentIndex(lastSel);
-  }
-  else
-  {
-    ui->widget->setSourceNoImage();
-    ui->pushButton_2->setEnabled(false);
-  }
+    if (ui->comboBox->count() != 0)
+    {
+        ui->comboBox->setCurrentIndex(lastSel);
+    }
+    else
+    {
+        ui->widget->setSourceNoImage();
+        ui->pushButton_2->setEnabled(false);
+    }
 }
 
 
@@ -72,59 +72,59 @@ CSohoImg::CSohoImg(QWidget *parent) :
 CSohoImg::~CSohoImg()
 /////////////////////
 {
-  lastSel = ui->comboBox->currentIndex();
-  delete ui;
+    lastSel = ui->comboBox->currentIndex();
+    delete ui;
 }
 
 
 void CSohoImg::changeEvent(QEvent *e)
 {
-  QDialog::changeEvent(e);
-  switch (e->type()) {
-  case QEvent::LanguageChange:
-    ui->retranslateUi(this);
-    break;
-  default:
-    break;
-  }
+    QDialog::changeEvent(e);
+    switch (e->type()) {
+    case QEvent::LanguageChange:
+        ui->retranslateUi(this);
+        break;
+    default:
+        break;
+    }
 }
 
 void CSohoImg::resizeEvent(QResizeEvent * /*e*/)
 {
-  ui->widget->slotReset();
+    ui->widget->slotReset();
 }
 
 ////////////////////////////////////////
 void CSohoImg::on_pushButton_2_clicked()
 ////////////////////////////////////////
 {
-  int v = ui->comboBox->currentIndex();
+    int v = ui->comboBox->currentIndex();
 
-  if (v >= tListUrl.count() || v < 0)
-  {
-    //pcDebug->writeError("CSohoImg::on_pushButton_2_clicked()");
-    return;
-  }
+    if (v >= tListUrl.count() || v < 0)
+    {
+        //pcDebug->writeError("CSohoImg::on_pushButton_2_clicked()");
+        return;
+    }
 
-  QUrl url(tListUrl[v].url);
+    QUrl url(tListUrl[v].url);
 
-  m_hash = qHash(tListUrl[v].name);
+    m_hash = qHash(tListUrl[v].name);
 
-  ui->pushButton->setEnabled(false);
+    ui->pushButton->setEnabled(false);
 
-  QNetworkRequest request(url);
-  manager = new QNetworkAccessManager(this);
-  manager->get(request);
+    QNetworkRequest request(url);
+    manager = new QNetworkAccessManager(this);
+    manager->get(request);
 
-  connect(manager, SIGNAL(finished(QNetworkReply*)), SLOT(slotDownFinished(QNetworkReply*)));
+    connect(manager, SIGNAL(finished(QNetworkReply*)), SLOT(slotDownFinished(QNetworkReply*)));
 
-  ui->pushButton_2->setDisabled(true);
-  ui->pushButton->setDisabled(true);
-  ui->comboBox->setDisabled(true);
+    ui->pushButton_2->setDisabled(true);
+    ui->pushButton->setDisabled(true);
+    ui->comboBox->setDisabled(true);
 
-  ui->widget->setSourceWaiting();
+    ui->widget->setSourceWaiting();
 
-  setCursor(Qt::WaitCursor);
+    setCursor(Qt::WaitCursor);
 }
 
 
@@ -132,38 +132,38 @@ void CSohoImg::on_pushButton_2_clicked()
 void CSohoImg::slotDownFinished(QNetworkReply *reply)
 /////////////////////////////////////////////////////
 {
-  if (reply->error())
-  {
-    msgBoxError(this, QString("Download failed (%1)").arg(reply->errorString()));
-    ui->widget->setSourceNoImage();
-  }
-  else
-  {
-    QImage img;
-    QPixmap pix;
-
-    img = QImage::fromData(reply->readAll());
-    img.save(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/sun/sun_" + QString("%1").arg(m_hash, 0, 16) + ".jpg");
-
-    if (img.isNull())
+    if (reply->error())
     {
-      ui->widget->setSourceNoImage();
+        msgBoxError(this, QString("Download failed (%1)").arg(reply->errorString()));
+        ui->widget->setSourceNoImage();
     }
     else
     {
-      pix.convertFromImage(img);
-      ui->widget->setSource(&pix);
+        QImage img;
+        QPixmap pix;
+
+        img = QImage::fromData(reply->readAll());
+        img.save(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/sun/sun_" + QString("%1").arg(m_hash, 0, 16) + ".jpg");
+
+        if (img.isNull())
+        {
+            ui->widget->setSourceNoImage();
+        }
+        else
+        {
+            pix.convertFromImage(img);
+            ui->widget->setSource(&pix);
+        }
     }
-  }
 
-  ui->pushButton_2->setEnabled(true);
-  ui->pushButton->setEnabled(true);
-  ui->comboBox->setEnabled(true);
+    ui->pushButton_2->setEnabled(true);
+    ui->pushButton->setEnabled(true);
+    ui->comboBox->setEnabled(true);
 
-  setCursor(Qt::ArrowCursor);
+    setCursor(Qt::ArrowCursor);
 
-  reply->deleteLater();
-  manager->deleteLater();
+    reply->deleteLater();
+    manager->deleteLater();
 }
 
 
@@ -171,8 +171,8 @@ void CSohoImg::slotDownFinished(QNetworkReply *reply)
 void CSohoImg::keyPressEvent(QKeyEvent *e)
 //////////////////////////////////////////
 {
-  if(e->key() != Qt::Key_Escape)
-    QDialog::keyPressEvent(e);
+    if(e->key() != Qt::Key_Escape)
+        QDialog::keyPressEvent(e);
 }
 
 
@@ -180,17 +180,17 @@ void CSohoImg::keyPressEvent(QKeyEvent *e)
 void CSohoImg::on_comboBox_currentIndexChanged(int index)
 /////////////////////////////////////////////////////////
 {
-  m_hash = qHash(tListUrl[index].name);
+    m_hash = qHash(tListUrl[index].name);
 
-  QPixmap pix(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/sun/sun_" + QString("%1").arg(m_hash, 0, 16) + ".jpg");
+    QPixmap pix(QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation) + "/data/sun/sun_" + QString("%1").arg(m_hash, 0, 16) + ".jpg");
 
-  if (pix.isNull())
-  {
-    ui->widget->setSourceNoImage();
-    return;
-  }
+    if (pix.isNull())
+    {
+        ui->widget->setSourceNoImage();
+        return;
+    }
 
-  ui->widget->setSource(&pix);
+    ui->widget->setSource(&pix);
 }
 
 
@@ -198,6 +198,6 @@ void CSohoImg::on_comboBox_currentIndexChanged(int index)
 void CSohoImg::on_pushButton_clicked()
 //////////////////////////////////////
 {
-  done(DL_OK);
+    done(DL_OK);
 }
 

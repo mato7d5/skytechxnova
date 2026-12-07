@@ -34,16 +34,16 @@ License text: COPYING (in the source tree),
 
 class CDSSOpenDialog : public QFileDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  CDSSOpenDialog(QWidget *parent = 0,
-                 const QString &caption = QString(),
-                 const QString &directory = QString(),
-                 const QString &filter = QString());
-  int getSize();
+    CDSSOpenDialog(QWidget *parent = 0,
+                   const QString &caption = QString(),
+                   const QString &directory = QString(),
+                   const QString &filter = QString());
+    int getSize();
 protected:
-  QComboBox *m_sizeComboBox;
+    QComboBox *m_sizeComboBox;
 };
 
 

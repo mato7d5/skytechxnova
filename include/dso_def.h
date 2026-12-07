@@ -71,11 +71,11 @@ License text: COPYING (in the source tree),
 
 typedef struct
 {
-  char     id[4];          // DSO2
-  qint32   numDso;         // dso count
-  qint32   textSegSize;    // byte size
-  qint32   galClassSize;   // byte size
-  qint32   catNamesSize;   // byte size
+    char     id[4];          // DSO2
+    qint32   numDso;         // dso count
+    qint32   textSegSize;    // byte size
+    qint32   galClassSize;   // byte size
+    qint32   catNamesSize;   // byte size
 } dsoHeader_t;
 
 // text segment (char array)
@@ -89,25 +89,25 @@ typedef struct
 
 typedef struct
 {
-  qint32          nameOffs;
-  radec_t         rd;         // in rads in FK5 (J2000.0)
+    qint32          nameOffs;
+    radec_t         rd;         // in rads in FK5 (J2000.0)
 
-  signed   short  mag;       // mag * 100
-  unsigned short  pa;        // in degs (0..180)
+    signed   short  mag;       // mag * 100
+    unsigned short  pa;        // in degs (0..180)
 
-  quint32         sx;        // in arc sec
-  quint32         sy;        // in arc sec
+    quint32         sx;        // in arc sec
+    quint32         sy;        // in arc sec
 
-  unsigned char   type;      // DSOT_xxx
-  unsigned char   cataloque; // index to catalogue name
+    unsigned char   type;      // DSOT_xxx
+    unsigned char   cataloque; // index to catalogue name
 
-  unsigned short  shape;     // shape index
+    unsigned short  shape;     // shape index
 
-  unsigned short  galType;   // index to galaxy class
+    unsigned short  galType;   // index to galaxy class
 
-  // not in data file
-  bool            show;
-  float           opacity;
+    // not in data file
+    bool            show;
+    float           opacity;
 } dso_t;
 
 

@@ -39,29 +39,29 @@ class TwilightDialog;
 
 class TwilightDialog : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit TwilightDialog(QWidget *parent, mapView_t *view);
-  ~TwilightDialog();
+    explicit TwilightDialog(QWidget *parent, mapView_t *view);
+    ~TwilightDialog();
 
 private slots:
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_pushButton_4_clicked();
+    void on_pushButton_4_clicked();
 
-  void on_pushButton_3_clicked();
+    void on_pushButton_3_clicked();
 
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
 private:
-  void setView(mapView_t *view);
+    void setView(mapView_t *view);
 
-  Ui::TwilightDialog *ui;  
+    Ui::TwilightDialog *ui;  
 
-  daylight_t m_dayLight;
-  rts_t      m_rts;
-  mapView_t  m_view;
+    daylight_t m_dayLight;
+    rts_t      m_rts;
+    mapView_t  m_view;
 };
 
 #endif // TWILIGHTDIALOG_H

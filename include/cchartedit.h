@@ -39,14 +39,14 @@
 
 class CChartEdit : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CChartEdit(QWidget *parent = 0);
-  void setValues(magRange_t *data, int count);
+    explicit CChartEdit(QWidget *parent = 0);
+    void setValues(magRange_t *data, int count);
 
 protected:
-  void paintEvent(QPaintEvent *);
-  QList <magRange_t>  tData;
+    void paintEvent(QPaintEvent *);
+    QList <magRange_t>  tData;
 
 signals:
 

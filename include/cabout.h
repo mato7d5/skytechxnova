@@ -38,25 +38,25 @@ class CAbout;
 
 class CAbout : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CAbout(QWidget *parent = 0);
-  ~CAbout();
+    explicit CAbout(QWidget *parent = 0);
+    ~CAbout();
 
 protected:
-  void changeEvent(QEvent *e);
-  void mouseMoveEvent(QMouseEvent *event);
-  void mousePressEvent(QMouseEvent *event);
-  void mouseReleaseEvent(QMouseEvent *event);
+    void changeEvent(QEvent *e);
+    void mouseMoveEvent(QMouseEvent *event);
+    void mousePressEvent(QMouseEvent *event);
+    void mouseReleaseEvent(QMouseEvent *event);
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
 private:
-  Ui::CAbout *ui;
-  bool   m_moving;
-  QPoint m_lastMousePosition;
+    Ui::CAbout *ui;
+    bool   m_moving;
+    QPoint m_lastMousePosition;
 };
 
 #endif // CABOUT_H

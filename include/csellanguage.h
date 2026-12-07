@@ -38,24 +38,24 @@ class CSelLanguage;
 
 class CSelLanguage : public QDialog
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  explicit CSelLanguage(QWidget *parent = 0);
-  ~CSelLanguage();
+    explicit CSelLanguage(QWidget *parent = 0);
+    ~CSelLanguage();
 
 protected:
-  void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e);
 
 private slots:
-  void on_pushButton_clicked();
+    void on_pushButton_clicked();
 
-  void on_pushButton_2_clicked();
+    void on_pushButton_2_clicked();
 
-  void on_listWidget_doubleClicked(const QModelIndex &);
+    void on_listWidget_doubleClicked(const QModelIndex &);
 
 private:
-  Ui::CSelLanguage *ui;
+    Ui::CSelLanguage *ui;
 };
 
 #endif // CSELLANGUAGE_H

@@ -35,13 +35,13 @@ License text: COPYING (in the source tree),
 
 class CLFModel : public QStandardItemModel
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  CLFModel( int rows, int columns, QObject * parent = 0 );
+    CLFModel( int rows, int columns, QObject * parent = 0 );
 
 public slots:
-  void slotDataChange( const QModelIndex & topLeft, const QModelIndex & bottomRight);
+    void slotDataChange( const QModelIndex & topLeft, const QModelIndex & bottomRight);
 
 };
 

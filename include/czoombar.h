@@ -35,32 +35,32 @@ License text: COPYING (in the source tree),
 
 class CZoomBar : public QWidget
 {
-  Q_OBJECT
+    Q_OBJECT
 public:
-  explicit CZoomBar(QWidget *parent = 0);
-  void     setObjAlign(int al);
+    explicit CZoomBar(QWidget *parent = 0);
+    void     setObjAlign(int al);
 
 protected:
-  void paintEvent(QPaintEvent *);
-  void mousePressEvent(QMouseEvent *e);
-  void mouseMoveEvent(QMouseEvent *e);
-  void mouseReleaseEvent(QMouseEvent *e);
+    void paintEvent(QPaintEvent *);
+    void mousePressEvent(QMouseEvent *e);
+    void mouseMoveEvent(QMouseEvent *e);
+    void mouseReleaseEvent(QMouseEvent *e);
 
-  int     m_y;
-  bool    m_bZoom;
-  QPoint  m_lastPos;
-  QTimer *m_tm;
-  QElapsedTimer m_at;
-  QTimer *m_alphaTimer;
-  float   m_zm;
-  float   m_alpha;
+    int     m_y;
+    bool    m_bZoom;
+    QPoint  m_lastPos;
+    QTimer *m_tm;
+    QElapsedTimer m_at;
+    QTimer *m_alphaTimer;
+    float   m_zm;
+    float   m_alpha;
   
 signals:
-  void sigZoom(float zoom);
+    void sigZoom(float zoom);
   
 public slots:
-  void timerUpdate();
-  void timerAlphaUpdate();
+    void timerUpdate();
+    void timerAlphaUpdate();
   
 };
 

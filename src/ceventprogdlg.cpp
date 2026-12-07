@@ -36,7 +36,7 @@ CEventProgDlg::CEventProgDlg(QWidget *parent) :
 {
     ui->setupUi(this);
     setWindowFlags(((windowFlags() | Qt::CustomizeWindowHint)
-                   & ~Qt::WindowCloseButtonHint));
+                    & ~Qt::WindowCloseButtonHint));
     setFixedSize(width(), height());
 
     // todo: transparent movie
@@ -69,35 +69,35 @@ void CEventProgDlg::changeEvent(QEvent *e)
 
 void CEventProgDlg::setMaxThreads(int count)
 {
-  m_count = count;
+    m_count = count;
 }
 
 void CEventProgDlg::slotProgress(int val, int id, int founded)
 {
-  tMap[id] = val;
-  int min = 9999;
+    tMap[id] = val;
+    int min = 9999;
 
-  QMap <int, int>::iterator i;
-  for (i = tMap.begin(); i != tMap.end(); ++i)
-  {
-    if (i.value() < min)
-      min = i.value();
-  }
+    QMap <int, int>::iterator i;
+    for (i = tMap.begin(); i != tMap.end(); ++i)
+    {
+        if (i.value() < min)
+            min = i.value();
+    }
 
-  ui->label_2->setText(tr("Events found : ") + QString::number(founded));
-  ui->progressBar->setValue(min);
+    ui->label_2->setText(tr("Events found : ") + QString::number(founded));
+    ui->progressBar->setValue(min);
 }
 
 void CEventProgDlg::slotThreadDone(void)
 {
-  if (--m_count == 0)
-  {
-    done(1);
-  }
+    if (--m_count == 0)
+    {
+        done(1);
+    }
 }
 
 // cancel
 void CEventProgDlg::on_pushButton_clicked()
 {
-  done(0);
+    done(0);
 }

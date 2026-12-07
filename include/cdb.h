@@ -41,10 +41,10 @@
 class CDB : public QSqlDatabase
 {
 public:
-  explicit CDB( const QSqlDatabase & other );
-  bool init(void);
+    explicit CDB( const QSqlDatabase & other );
+    bool init(void);
 
-  bool addToGallery(const QString name, const QString id, const QString path);
+    bool addToGallery(const QString name, const QString id, const QString path);
 
 signals:
 

@@ -37,8 +37,8 @@ License text: COPYING (in the source tree),
 class CGeoHash
 {
 public:  
-  CGeoHash();
-  static quint64 calculate(geoPos_t* geoPos);
+    CGeoHash();
+    static quint64 calculate(geoPos_t* geoPos);
 };
 
 #endif // CGEOHASH_H
