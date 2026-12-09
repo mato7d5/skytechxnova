@@ -333,12 +333,12 @@ int main(int argc, char *argv[])
         switch (loc.language())
         {
         case QLocale::Czech:
-            languagePath = "../languages/cesky.qm";
+            languagePath = "./languages/cesky.qm";
             set.setValue("language", languagePath);
             break;
 
         case QLocale::Slovak:
-            languagePath = "../languages/slovensky.qm";
+            languagePath = "./languages/slovensky.qm";
             set.setValue("language", languagePath);
             break;
         }

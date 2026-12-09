@@ -51,7 +51,7 @@ CMake options:
 - `SKYTECH_BUILD_ASCOM` (OFF): ASCOM telescope plugin, needs the Qt ActiveQt module.
 - `SKYTECH_BUILD_RADIOTEL_TEST` (OFF): radio telescope test tool, needs the Qt SerialPort module.
 
-Translations: `lupdate.bat [build-dir]`, or the targets `update_translations` (runs lupdate on `english.ts`, `cesky.ts` and `slovensky.ts`) and `release_translations_in_tree` (regenerates the `.qm` files). The program loads the `.qm` files at run time from the `languages` folder next to the `bin` folder (`cmake --install` puts them there).
+Translations: `lupdate.bat [build-dir]`, or the targets `update_translations` (runs lupdate on `language/english.ts`, `language/cesky.ts` and `language/slovensky.ts`) and `release_translations_in_tree` (regenerates the `.qm` files in `language/`). The program loads the `.qm` files at run time from the `languages` folder next to the `bin` folder (`cmake --install` puts them there).
 
 At startup the program reads its catalogues from `./data` relative to the working directory.
 

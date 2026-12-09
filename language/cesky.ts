@@ -248,7 +248,7 @@ Zoomování kolečkem myši</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/c3dsolar.cpp" line="+45"/>
+        <location filename="src/c3dsolar.cpp" line="+74"/>
         <location line="+16"/>
         <location line="+9"/>
         <source>None</source>
@@ -338,7 +338,7 @@ Zoomování kolečkem myši</translation>
 <context>
     <name>C3DSolarWidget</name>
     <message>
-        <location filename="src/c3dsolarwidget.cpp" line="+332"/>
+        <location filename="src/c3dsolarwidget.cpp" line="+361"/>
         <source>Sun</source>
         <translation>Slunce</translation>
     </message>
@@ -421,7 +421,7 @@ Zoomování kolečkem myši</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="src/cabout.cpp" line="+74"/>
+        <location filename="src/cabout.cpp" line="+134"/>
         <source>&lt;b&gt;Main DSO catalogue&lt;/b&gt;&lt;br&gt;</source>
         <translation></translation>
     </message>
@@ -445,7 +445,7 @@ Zoomování kolečkem myši</translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="src/caddcustomobject.cpp" line="+22"/>
+        <location filename="src/caddcustomobject.cpp" line="+51"/>
         <source>Custom catalogue</source>
         <translation>Vlastní katalog</translation>
     </message>
@@ -601,7 +601,7 @@ Zoomování kolečkem myši</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cadvsearch.cpp" line="+124"/>
+        <location filename="src/cadvsearch.cpp" line="+153"/>
         <source>Not found!!!</source>
         <translation>Nenalezeno!!!</translation>
     </message>
@@ -624,7 +624,7 @@ Zoomování kolečkem myši</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/castcomsearch.cpp" line="+15"/>
+        <location filename="src/castcomsearch.cpp" line="+44"/>
         <source>Search a asteroid</source>
         <translation>Hledat asteroid</translation>
     </message>
@@ -714,7 +714,7 @@ Zoomování kolečkem myši</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/casterdlg.cpp" line="+503"/>
+        <location filename="src/casterdlg.cpp" line="+532"/>
         <source>Save current catalogue to disc?</source>
         <translation>Uložit aktuální katalog na disk?</translation>
     </message>
@@ -860,7 +860,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/casteredit.cpp" line="+12"/>
+        <location filename="src/casteredit.cpp" line="+41"/>
         <source>Unnamed</source>
         <translation>Unnamed</translation>
     </message>
@@ -878,7 +878,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
 <context>
     <name>CAstro</name>
     <message>
-        <location filename="src/castro.cpp" line="+1648"/>
+        <location filename="src/castro.cpp" line="+1677"/>
         <source>New</source>
         <translation>Nov</translation>
     </message>
@@ -1037,7 +1037,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cbinocularedit.cpp" line="+13"/>
+        <location filename="src/cbinocularedit.cpp" line="+42"/>
         <source>Unnamed</source>
         <translation>Unnamed</translation>
     </message>
@@ -1055,7 +1055,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
 <context>
     <name>CBkImages</name>
     <message>
-        <location filename="src/cbkimages.cpp" line="+216"/>
+        <location filename="src/cbkimages.cpp" line="+242"/>
         <source>Please wait...</source>
         <translation>Prosím čekejte...</translation>
     </message>
@@ -1065,7 +1065,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location line="+306"/>
+        <location line="+302"/>
         <source>R</source>
         <translation>R</translation>
     </message>
@@ -1112,7 +1112,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cchartdialog.cpp" line="+98"/>
+        <location filename="src/cchartdialog.cpp" line="+127"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
@@ -1198,7 +1198,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/ccomdlg.cpp" line="+769"/>
+        <location filename="src/ccomdlg.cpp" line="+798"/>
         <source>Save current catalogue to disc?</source>
         <translation>Uložit aktuální katalog na disk?</translation>
     </message>
@@ -1343,7 +1343,7 @@ Nové komety : %2</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/ccomedit.cpp" line="+12"/>
+        <location filename="src/ccomedit.cpp" line="+41"/>
         <source>Unnamed</source>
         <translation>Unnamed</translation>
     </message>
@@ -1362,7 +1362,7 @@ Nové komety : %2</translation>
     <name>CDSOCatalogue</name>
     <message>
         <location filename="ui/cdsocatalogue.ui" line="+14"/>
-        <location filename="src/cdsocatalogue.cpp" line="+420"/>
+        <location filename="src/cdsocatalogue.cpp" line="+449"/>
         <source>DSO Catalogue</source>
         <translation>Katalog DSO</translation>
     </message>
@@ -1682,7 +1682,7 @@ Nové komety : %2</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cdsocomnamesearch.cpp" line="+82"/>
+        <location filename="src/cdsocomnamesearch.cpp" line="+111"/>
         <source>Object not found!</source>
         <translation>Objekt nenalezen</translation>
     </message>
@@ -1720,7 +1720,7 @@ Nové komety : %2</translation>
         <translation type="vanished">Storno</translation>
     </message>
     <message>
-        <location filename="src/cdsogalerylist.cpp" line="+18"/>
+        <location filename="src/cdsogalerylist.cpp" line="+47"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -1823,7 +1823,7 @@ Nové komety : %2</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cdssdlg.cpp" line="+650"/>
+        <location filename="src/cdssdlg.cpp" line="+679"/>
         <source>Save DSS File</source>
         <translation>Uložit soubor DSS</translation>
     </message>
@@ -1868,7 +1868,7 @@ Nové komety : %2</translation>
 <context>
     <name>CDSSOpenDialog</name>
     <message>
-        <location filename="src/cdssopendialog.cpp" line="+47"/>
+        <location filename="src/cdssopendialog.cpp" line="+53"/>
         <source>Rescale to</source>
         <translation>Změnit velikost na</translation>
     </message>
@@ -1926,7 +1926,7 @@ Nové komety : %2</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cdailyev.cpp" line="+40"/>
+        <location filename="src/cdailyev.cpp" line="+69"/>
         <location line="+211"/>
         <location line="+4"/>
         <source>Events for </source>
@@ -2104,7 +2104,7 @@ Nové komety : %2</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cdbstarsdlg.cpp" line="+18"/>
+        <location filename="src/cdbstarsdlg.cpp" line="+47"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -2142,7 +2142,7 @@ Nové komety : %2</translation>
 <context>
     <name>CDecSpinBox</name>
     <message>
-        <location filename="src/CRADecSpinBox.cpp" line="+77"/>
+        <location filename="src/CRADecSpinBox.cpp" line="+106"/>
         <source>°</source>
         <translation></translation>
     </message>
@@ -2200,7 +2200,7 @@ Nové komety : %2</translation>
         <translation>Delta-T Algoritmus   (* Implicitní hodnota)</translation>
     </message>
     <message>
-        <location filename="src/cdeltat.cpp" line="+56"/>
+        <location filename="src/cdeltat.cpp" line="+85"/>
         <source>Use another DeltaT. Current value is %1 sec.</source>
         <translation>Použij jinou hodnotu. Aktuální hodnota je %1 sek.</translation>
     </message>
@@ -2234,7 +2234,7 @@ Nové komety : %2</translation>
 <context>
     <name>CDownload</name>
     <message>
-        <location filename="src/cdownload.cpp" line="+132"/>
+        <location filename="src/cdownload.cpp" line="+159"/>
         <source>Cannot create file</source>
         <translation>Soubor nelze vytvořit</translation>
     </message>
@@ -2262,7 +2262,7 @@ Nové komety : %2</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cdownloadfile.cpp" line="+67"/>
+        <location filename="src/cdownloadfile.cpp" line="+96"/>
         <source>Save TLE File</source>
         <translation>Uložit TLE soubor</translation>
     </message>
@@ -2313,7 +2313,7 @@ Nové komety : %2</translation>
 <context>
     <name>CDrawing</name>
     <message>
-        <location filename="src/cdrawing.cpp" line="+459"/>
+        <location filename="src/cdrawing.cpp" line="+488"/>
         <location line="+5"/>
         <source>Move object by mouse.
 </source>
@@ -2374,7 +2374,7 @@ ESC : Storno
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cdrawinglist.cpp" line="+17"/>
+        <location filename="src/cdrawinglist.cpp" line="+46"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
@@ -2423,7 +2423,7 @@ ESC : Storno
 <context>
     <name>CDso</name>
     <message>
-        <location filename="src/cdso.cpp" line="+281"/>
+        <location filename="src/cdso.cpp" line="+310"/>
         <source>Unknown object</source>
         <translation>Neznamý objekt</translation>
     </message>
@@ -2527,7 +2527,7 @@ ESC : Storno
 <context>
     <name>CEditSearch</name>
     <message>
-        <location filename="src/ceditsearch.cpp" line="+19"/>
+        <location filename="src/ceditsearch.cpp" line="+48"/>
         <source>Find next</source>
         <translation>Najdi další</translation>
     </message>
@@ -2656,7 +2656,7 @@ ESC : Storno
         <translation>Krok</translation>
     </message>
     <message>
-        <location filename="src/cephlist.cpp" line="+34"/>
+        <location filename="src/cephlist.cpp" line="+63"/>
         <source>JD</source>
         <translation>JD</translation>
     </message>
@@ -2867,7 +2867,7 @@ ESC : Storno
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cephtable.cpp" line="+15"/>
+        <location filename="src/cephtable.cpp" line="+44"/>
         <source>Ephemerides of </source>
         <oldsource>Ephemerids of </oldsource>
         <translation>Efemeridy </translation>
@@ -2896,194 +2896,157 @@ ESC : Storno
 <context>
     <name>CEventProgDlg</name>
     <message>
-        <location filename="ui/ceventprogdlg.ui" line="+14"/>
         <source>Working...</source>
-        <translation>Pracuji...</translation>
+        <translation type="vanished">Pracuji...</translation>
     </message>
     <message>
-        <location line="+118"/>
         <source>Cancel</source>
-        <translation>Storno</translation>
+        <translation type="vanished">Storno</translation>
     </message>
     <message>
-        <location filename="src/ceventprogdlg.cpp" line="+19"/>
-        <location line="+39"/>
         <source>Events found : </source>
-        <translation>Událostí nalezeno : </translation>
+        <translation type="vanished">Událostí nalezeno : </translation>
     </message>
 </context>
 <context>
     <name>CEventSearch</name>
     <message>
-        <location filename="ui/ceventsearch.ui" line="+14"/>
         <source>Event search</source>
-        <translation>Hledání událostí</translation>
+        <translation type="vanished">Hledání událostí</translation>
     </message>
     <message>
         <source>Search event from current observer location</source>
         <translation type="vanished">Hledat úkazy z aktuálního pozorovacího místa</translation>
     </message>
     <message>
-        <location line="+286"/>
         <source>Search</source>
-        <translation>Hledat</translation>
+        <translation type="vanished">Hledat</translation>
     </message>
     <message>
-        <location line="+23"/>
         <source>Cancel</source>
-        <translation>Storno</translation>
+        <translation type="vanished">Storno</translation>
     </message>
     <message>
-        <location line="-159"/>
         <source>Events</source>
-        <translation>Události</translation>
+        <translation type="vanished">Události</translation>
     </message>
     <message>
-        <location line="-123"/>
         <source>Set 1 year interval</source>
-        <translation>Roční interval</translation>
+        <translation type="vanished">Roční interval</translation>
     </message>
     <message>
-        <location line="+100"/>
         <source>Location</source>
-        <translation>Poloha</translation>
+        <translation type="vanished">Poloha</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Topocentric</source>
-        <translation>Topocentrická</translation>
+        <translation type="vanished">Topocentrická</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Geocentric</source>
-        <translation>Geocentrická</translation>
+        <translation type="vanished">Geocentrická</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Solar eclipse</source>
-        <translation>Zatmění Slunce</translation>
+        <translation type="vanished">Zatmění Slunce</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Lunar eclipse</source>
-        <translation>Zatmění Měsíce</translation>
+        <translation type="vanished">Zatmění Měsíce</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Planet conjunction</source>
-        <translation>Konjukce planet</translation>
+        <translation type="vanished">Konjukce planet</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Planet opposition</source>
-        <translation>Opozice planet</translation>
+        <translation type="vanished">Opozice planet</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Sun transit</source>
-        <translation>Přechod přes Sl. disk</translation>
+        <translation type="vanished">Přechod přes Sl. disk</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Occultations by the Moon</source>
-        <translation>Zákryt Měsícem</translation>
+        <translation type="vanished">Zákryt Měsícem</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Maximum elongation</source>
-        <translation>Největší elongace</translation>
+        <translation type="vanished">Největší elongace</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Biggest Moon</source>
-        <translation>Největší úplněk</translation>
+        <translation type="vanished">Největší úplněk</translation>
     </message>
     <message>
-        <location line="-125"/>
         <source>Objects</source>
-        <translation>Objekty</translation>
+        <translation type="vanished">Objekty</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Check all</source>
-        <translation>Označ vše</translation>
+        <translation type="vanished">Označ vše</translation>
     </message>
     <message>
-        <location line="+20"/>
         <source>Uncheck all</source>
-        <translation>Odznač vše</translation>
+        <translation type="vanished">Odznač vše</translation>
     </message>
     <message>
-        <location line="+101"/>
         <source>Settings</source>
-        <translation>Nastavení</translation>
+        <translation type="vanished">Nastavení</translation>
     </message>
     <message>
-        <location line="+27"/>
         <source>High precission</source>
-        <translation>Vyšší přesnost</translation>
+        <translation type="vanished">Vyšší přesnost</translation>
     </message>
     <message>
-        <location line="-21"/>
         <source>Total lunar eclipse only</source>
-        <translation>Pouze úplné zatmění Měsíce</translation>
+        <translation type="vanished">Pouze úplné zatmění Měsíce</translation>
     </message>
     <message>
-        <location line="+14"/>
         <source>Max. conjuction  distance (deg.)</source>
-        <translation>Max. vzdálenost konjunkce (°)</translation>
+        <translation type="vanished">Max. vzdálenost konjunkce (°)</translation>
     </message>
     <message>
-        <location line="-7"/>
         <source>Total solar eclipse only</source>
-        <translation>Pouze úplné zatmění Slunce</translation>
+        <translation type="vanished">Pouze úplné zatmění Slunce</translation>
     </message>
     <message>
-        <location line="-213"/>
         <source>Interval</source>
-        <translation>Interval</translation>
+        <translation type="vanished">Interval</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>From today</source>
-        <translation>Ode dneška</translation>
+        <translation type="vanished">Ode dneška</translation>
     </message>
     <message>
-        <location line="+29"/>
         <source>From</source>
-        <translation>Od</translation>
+        <translation type="vanished">Od</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>To</source>
-        <translation>Do</translation>
+        <translation type="vanished">Do</translation>
     </message>
     <message>
-        <location filename="src/ceventsearch.cpp" line="+406"/>
         <source>Invalid date interval!!!</source>
-        <translation>Špatný zadaný interval!!!</translation>
+        <translation type="vanished">Špatný zadaný interval!!!</translation>
     </message>
     <message>
-        <location line="+65"/>
         <source>You must select least two objects!</source>
         <oldsource>You must select two objects only!</oldsource>
-        <translation>Musíš vybrat pouze dva objekty!</translation>
+        <translation type="vanished">Musíš vybrat pouze dva objekty!</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>No object is selected!</source>
-        <translation>Žádný objekt není vybrán!</translation>
+        <translation type="vanished">Žádný objekt není vybrán!</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>No event found!</source>
-        <translation>Žádná událost nebyla nalezena!</translation>
+        <translation type="vanished">Žádná událost nebyla nalezena!</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>%1 event(s) found!
 The results are shown in the sidebar tab &apos;Event information&apos;</source>
-        <translation>%1 událost(í) nalezeno
+        <translation type="vanished">%1 událost(í) nalezeno
 Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</translation>
     </message>
     <message>
@@ -3134,7 +3097,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cfinderedit.cpp" line="+13"/>
+        <location filename="src/cfinderedit.cpp" line="+42"/>
         <source>Unnamed</source>
         <translation>Unnamed</translation>
     </message>
@@ -3244,7 +3207,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CGalLoader</name>
     <message>
-        <location filename="src/cgalery.cpp" line="+182"/>
+        <location filename="src/cgalery.cpp" line="+211"/>
         <source>Image was not found!!!</source>
         <translation>Obrázek nebyl nalezen!!!</translation>
     </message>
@@ -3310,7 +3273,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cgetprofile.cpp" line="+27"/>
+        <location filename="src/cgetprofile.cpp" line="+56"/>
         <source>Black &amp; white</source>
         <translation>Černobílý</translation>
     </message>
@@ -3486,7 +3449,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/chorizoneditor.cpp" line="+27"/>
+        <location filename="src/chorizoneditor.cpp" line="+56"/>
         <location line="+44"/>
         <source>Open a File</source>
         <translation>Otevřít soubor</translation>
@@ -3510,7 +3473,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CImageView</name>
     <message>
-        <location filename="src/cimageview.cpp" line="+25"/>
+        <location filename="src/cimageview.cpp" line="+54"/>
         <source>Rescale to screen size</source>
         <translation>Roztáhnout na velikost obrazovky</translation>
     </message>
@@ -3712,7 +3675,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cinsertfrmfield.cpp" line="+28"/>
+        <location filename="src/cinsertfrmfield.cpp" line="+57"/>
         <source>Custom</source>
         <translation>Vlastní</translation>
     </message>
@@ -3804,7 +3767,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CLunarFeatures</name>
     <message>
-        <location filename="src/clunarfeatures.cpp" line="+515"/>
+        <location filename="src/clunarfeatures.cpp" line="+544"/>
         <source>Landing site</source>
         <translation>Místa přistání</translation>
     </message>
@@ -3880,7 +3843,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/clunarfeaturessearch.cpp" line="+20"/>
+        <location filename="src/clunarfeaturessearch.cpp" line="+49"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -3923,17 +3886,15 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CLvQInfo</name>
     <message>
-        <location filename="src/clvqinfo.cpp" line="+36"/>
         <source>Label</source>
-        <translation>Název</translation>
+        <translation type="vanished">Název</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Value</source>
-        <translation>Hodnota</translation>
+        <translation type="vanished">Hodnota</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location filename="src/clvqinfo.cpp" line="+82"/>
         <source>Quick information : </source>
         <translation>Rychlé informace : </translation>
     </message>
@@ -3946,7 +3907,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CMapView</name>
     <message>
-        <location filename="src/cmapview.cpp" line="+1881"/>
+        <location filename="src/cmapview.cpp" line="+1904"/>
         <source>R.A. : %1</source>
         <translation></translation>
     </message>
@@ -4169,7 +4130,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="src/cmooncal.cpp" line="+41"/>
+        <location filename="src/cmooncal.cpp" line="+70"/>
         <source>Moon</source>
         <translation>Měsíc</translation>
     </message>
@@ -4272,7 +4233,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CNameMagView</name>
     <message>
-        <location filename="src/cnamemagview.cpp" line="+16"/>
+        <location filename="src/cnamemagview.cpp" line="+45"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -4285,7 +4246,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CObjFillInfo</name>
     <message>
-        <location filename="src/cobjfillinfo.cpp" line="+50"/>
+        <location filename="src/cobjfillinfo.cpp" line="+79"/>
         <source>Date &amp; Time</source>
         <translation>Datum a čas</translation>
     </message>
@@ -5520,7 +5481,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Fyzická data</translation>
     </message>
     <message>
-        <location filename="src/cobjinfo.cpp" line="+111"/>
+        <location filename="src/cobjinfo.cpp" line="+140"/>
         <source>Equator radius</source>
         <translation>Rovníkový poloměr</translation>
     </message>
@@ -5649,7 +5610,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cobjtracking.cpp" line="+299"/>
+        <location filename="src/cobjtracking.cpp" line="+328"/>
         <source>Track of </source>
         <translation>Sledování dráhy </translation>
     </message>
@@ -5692,7 +5653,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
     </message>
     <message>
         <location filename="ui/cplanetaltitude.ui" line="+20"/>
-        <location filename="src/cplanetaltitude.cpp" line="+93"/>
+        <location filename="src/cplanetaltitude.cpp" line="+122"/>
         <location line="+44"/>
         <source>Planet altitude</source>
         <translation>Výška planet</translation>
@@ -5836,7 +5797,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cplanetsize.cpp" line="+161"/>
+        <location filename="src/cplanetsize.cpp" line="+190"/>
         <source>Diameter : </source>
         <translation>Průměr : </translation>
     </message>
@@ -5929,7 +5890,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>Dnes</translation>
     </message>
     <message>
-        <location filename="src/cplanetvis.cpp" line="+150"/>
+        <location filename="src/cplanetvis.cpp" line="+179"/>
         <source>Planet visibility at </source>
         <translation>Viditelnost planet </translation>
     </message>
@@ -6000,7 +5961,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CPushColorButton</name>
     <message>
-        <location filename="src/cpushcolorbutton.cpp" line="+30"/>
+        <location filename="src/cpushcolorbutton.cpp" line="+59"/>
         <source>Set color...</source>
         <translation>Nastav barvu...</translation>
     </message>
@@ -6064,7 +6025,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/crestoretm.cpp" line="+100"/>
+        <location filename="src/crestoretm.cpp" line="+129"/>
         <location line="+2"/>
         <source>N/A</source>
         <translation>N/A</translation>
@@ -6117,7 +6078,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/csatevents.cpp" line="+50"/>
+        <location filename="src/csatevents.cpp" line="+79"/>
         <source>Events for %1</source>
         <translation>Události pro %1</translation>
     </message>
@@ -6186,7 +6147,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
 <context>
     <name>CSatelliteChartWidget</name>
     <message>
-        <location filename="src/csatelliteevent.cpp" line="+197"/>
+        <location filename="src/csatelliteevent.cpp" line="+226"/>
         <source>N/A</source>
         <translation>N/A</translation>
     </message>
@@ -6253,7 +6214,7 @@ Výsledek je zobrazen v postraním panelu &apos;Informace o událostech&apos;</t
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/csatellitedlg.cpp" line="+19"/>
+        <location filename="src/csatellitedlg.cpp" line="+48"/>
         <source>Save current catalogue to disc?</source>
         <translation>Uložit aktuální katalog na disk?</translation>
     </message>
@@ -6379,7 +6340,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/csaveimage.cpp" line="+133"/>
+        <location filename="src/csaveimage.cpp" line="+162"/>
         <source>JPG Quality : %1</source>
         <translation>Kvalita JPG : %1</translation>
     </message>
@@ -6493,7 +6454,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/csellanguage.cpp" line="+82"/>
+        <location filename="src/csellanguage.cpp" line="+111"/>
         <source>Information</source>
         <translation>Informace</translation>
     </message>
@@ -6690,7 +6651,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/csethorizon.cpp" line="+25"/>
+        <location filename="src/csethorizon.cpp" line="+54"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -6880,7 +6841,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/csetposition.cpp" line="+96"/>
+        <location filename="src/csetposition.cpp" line="+125"/>
         <source>FOV : </source>
         <translation>FOV : </translation>
     </message>
@@ -6949,7 +6910,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/csettime.cpp" line="+16"/>
+        <location filename="src/csettime.cpp" line="+45"/>
         <source>Set local time</source>
         <translation>Nastavení místního času</translation>
     </message>
@@ -7036,7 +6997,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation type="vanished">Pořadí efemerid (Soubory musí být uloženy v adredáři SkytechX\data\jplde)</translation>
     </message>
     <message>
-        <location line="+5654"/>
+        <location line="+5640"/>
         <source>Park the telescope before disconnection</source>
         <translation>Zaparkovat dalekohled před odpojením</translation>
     </message>
@@ -7084,7 +7045,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
     </message>
     <message>
         <location line="+16"/>
-        <location filename="src/csetting.cpp" line="+755"/>
+        <location filename="src/csetting.cpp" line="+782"/>
         <source>Server is running</source>
         <translation>Server běží</translation>
     </message>
@@ -7124,7 +7085,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location line="-6227"/>
+        <location line="-6213"/>
         <source>Map profile</source>
         <translation>Profil mapy</translation>
     </message>
@@ -7158,12 +7119,12 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <location line="+3233"/>
         <location line="+66"/>
         <location line="+66"/>
-        <location line="+1283"/>
+        <location line="+1269"/>
         <source>TextLabel</source>
         <translation></translation>
     </message>
     <message>
-        <location line="-4566"/>
+        <location line="-4552"/>
         <source>Map</source>
         <translation>Mapa</translation>
     </message>
@@ -7745,12 +7706,12 @@ Přeješ si zobrazovat tento dialog příště?</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+2943"/>
+        <location line="+2929"/>
         <source>Comets</source>
         <translation>Komety</translation>
     </message>
     <message>
-        <location line="-2907"/>
+        <location line="-2893"/>
         <location line="+115"/>
         <source>Symbol radius</source>
         <translation>Velikost symbolu</translation>
@@ -7790,18 +7751,18 @@ Přeješ si zobrazovat tento dialog příště?</translation>
     </message>
     <message>
         <location line="+10"/>
-        <location line="+2877"/>
+        <location line="+2863"/>
         <source>Asteroids</source>
         <translation>Asteroidy</translation>
     </message>
     <message>
-        <location line="-2769"/>
-        <location line="+2914"/>
+        <location line="-2755"/>
+        <location line="+2900"/>
         <source>Satellites</source>
         <translation>Satelity</translation>
     </message>
     <message>
-        <location line="-2878"/>
+        <location line="-2864"/>
         <source>Symbol multiplier</source>
         <translation>Násobitel velikosti</translation>
     </message>
@@ -8015,12 +7976,11 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Sledování dráh objektů</translation>
     </message>
     <message>
-        <location line="+14"/>
         <source>Event list</source>
-        <translation>Seznam událostí</translation>
+        <translation type="vanished">Seznam událostí</translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="+7"/>
         <source>Drawing on map</source>
         <translation>Kreslení na mapě</translation>
     </message>
@@ -8065,13 +8025,13 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Zobraz URAT1 hvězdy od jasnosti</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+233"/>
         <source>Map position</source>
         <translation>Pozice mapy</translation>
     </message>
     <message>
-        <location line="-93"/>
-        <location line="+168"/>
+        <location line="-79"/>
+        <location line="+154"/>
         <location line="+6"/>
         <location line="+10"/>
         <location filename="src/csetting.cpp" line="-109"/>
@@ -8080,7 +8040,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Ostatní</translation>
     </message>
     <message>
-        <location line="-2114"/>
+        <location line="-2100"/>
         <source>Online sun texture</source>
         <translation>Online textura slunce</translation>
     </message>
@@ -8125,12 +8085,11 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Chytré umístění popisků</translation>
     </message>
     <message>
-        <location line="+71"/>
         <source>DSS background images</source>
-        <translation>Obrázky DSS na pozadí</translation>
+        <translation type="vanished">Obrázky DSS na pozadí</translation>
     </message>
     <message>
-        <location line="+110"/>
+        <location line="+167"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show zoom control bar on map.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Zobrazí prvek pro ovládání zvětšení mapy.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -8179,7 +8138,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Uložit poslední polohu a čas</translation>
     </message>
     <message>
-        <location line="-1247"/>
+        <location line="-1233"/>
         <source>Drawing (Field of view, Telrad, etc.)</source>
         <translation>Kreslení (Zorné pole, Telrad atd.)</translation>
     </message>
@@ -8204,7 +8163,7 @@ Přeješ si zobrazovat tento dialog příště?</translation>
         <translation>Zobraz UCAC5 hvězdy od jasnosti</translation>
     </message>
     <message>
-        <location line="+380"/>
+        <location line="+366"/>
         <source>Use selected coordinates</source>
         <translation>Použij zvolené souřadnice</translation>
     </message>
@@ -8403,10 +8362,10 @@ meze tak se použijí PLAN404 nebo VSOP87</translation>
         <translation>Násobitel rychlosti</translation>
     </message>
     <message>
-        <location line="-5087"/>
+        <location line="-5073"/>
         <location line="+159"/>
         <location line="+694"/>
-        <location line="+4254"/>
+        <location line="+4240"/>
         <source>%</source>
         <translation></translation>
     </message>
@@ -8520,12 +8479,12 @@ meze tak se použijí PLAN404 nebo VSOP87</translation>
     <message>
         <location line="+5"/>
         <location line="+1"/>
-        <location line="+2518"/>
+        <location line="+2516"/>
         <source>Used : %1 MB</source>
         <translation>Použito : %1 MB</translation>
     </message>
     <message>
-        <location line="-2404"/>
+        <location line="-2402"/>
         <source>At startup only</source>
         <translation>Pouze při spuštení</translation>
     </message>
@@ -8615,7 +8574,7 @@ meze tak se použijí PLAN404 nebo VSOP87</translation>
         <translation>Kreslení</translation>
     </message>
     <message>
-        <location filename="ui/csetting.ui" line="-2313"/>
+        <location filename="ui/csetting.ui" line="-2299"/>
         <location filename="src/csetting.cpp" line="+1"/>
         <source>Tracking</source>
         <translation>Sledování</translation>
@@ -8763,7 +8722,7 @@ které mají definovanou jasnost.</translation>
         <translation>UCAC4 musí být v zapisovatelné složce!!!</translation>
     </message>
     <message>
-        <location line="+581"/>
+        <location line="+579"/>
         <source>Load this profile?</source>
         <translation>Načíst tento profil?</translation>
     </message>
@@ -9026,39 +8985,33 @@ které mají definovanou jasnost.</translation>
 <context>
     <name>CSkEventDocDialog</name>
     <message>
-        <location filename="ui/cskeventdocdialog.ui" line="+14"/>
         <source>Event report</source>
-        <translation>Zpráva o události</translation>
+        <translation type="vanished">Zpráva o události</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Print</source>
         <oldsource>Print...</oldsource>
-        <translation>Tisk</translation>
+        <translation type="vanished">Tisk</translation>
     </message>
     <message>
-        <location line="+14"/>
         <source>Save to PDF</source>
-        <translation>Ulož do PDF</translation>
+        <translation type="vanished">Ulož do PDF</translation>
     </message>
     <message>
         <source>Save to PDF...</source>
         <translation type="vanished">Ulož do PDF...</translation>
     </message>
     <message>
-        <location line="+14"/>
         <source>Colored</source>
-        <translation>Barevně</translation>
+        <translation type="vanished">Barevně</translation>
     </message>
     <message>
-        <location line="+23"/>
         <source>Close</source>
-        <translation>Zavřít</translation>
+        <translation type="vanished">Zavřít</translation>
     </message>
     <message>
-        <location filename="src/cskeventdocdialog.cpp" line="+114"/>
         <source>Save PDF File</source>
-        <translation>Ulož PFD Soubor</translation>
+        <translation type="vanished">Ulož PFD Soubor</translation>
     </message>
 </context>
 <context>
@@ -9148,7 +9101,7 @@ které mají definovanou jasnost.</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/csolarsystem.cpp" line="+17"/>
+        <location filename="src/csolarsystem.cpp" line="+46"/>
         <source>Inner Solar system</source>
         <translation>Vnitřní soustava</translation>
     </message>
@@ -9166,7 +9119,7 @@ které mají definovanou jasnost.</translation>
 <context>
     <name>CStatusBar</name>
     <message>
-        <location filename="src/cstatusbar.cpp" line="+228"/>
+        <location filename="src/cstatusbar.cpp" line="+257"/>
         <source>Constellation under cursor</source>
         <translation>Souhvězdí pod kurzorem</translation>
     </message>
@@ -9285,7 +9238,7 @@ které mají definovanou jasnost.</translation>
     </message>
     <message>
         <location line="-7"/>
-        <location filename="src/cteleeditdlg.cpp" line="+21"/>
+        <location filename="src/cteleeditdlg.cpp" line="+50"/>
         <source>Focal distance</source>
         <translation>Ohnisková vzdálenost</translation>
     </message>
@@ -9348,7 +9301,7 @@ které mají definovanou jasnost.</translation>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="src/ctimedialog.cpp" line="+113"/>
+        <location filename="src/ctimedialog.cpp" line="+142"/>
         <source>UTC Time</source>
         <translation>Čas UTC</translation>
     </message>
@@ -9487,7 +9440,7 @@ které mají definovanou jasnost.</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/ctimelapsepref.cpp" line="+16"/>
+        <location filename="src/ctimelapsepref.cpp" line="+45"/>
         <source>Seconds</source>
         <translation>Sekundy</translation>
     </message>
@@ -9556,7 +9509,7 @@ které mají definovanou jasnost.</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="src/ctimewidget.cpp" line="+49"/>
+        <location filename="src/ctimewidget.cpp" line="+78"/>
         <source> sec.</source>
         <translation></translation>
     </message>
@@ -9589,7 +9542,7 @@ které mají definovanou jasnost.</translation>
         <translation>Předchozí</translation>
     </message>
     <message>
-        <location filename="src/ctipofday.cpp" line="+58"/>
+        <location filename="src/ctipofday.cpp" line="+87"/>
         <source>During object search on toolbar press Enter + Shift to locate the object with current field of view.</source>
         <translation>Při hledání objektu v nástrojové liště pokud stiskněte Enter spolu s klávesou Shift tak se objekt vycentruje ale zorné pole se nezmění.</translation>
     </message>
@@ -9679,7 +9632,7 @@ které mají definovanou jasnost.</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/ctracklist.cpp" line="+16"/>
+        <location filename="src/ctracklist.cpp" line="+45"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -9702,7 +9655,7 @@ které mají definovanou jasnost.</translation>
 <context>
     <name>CTycho</name>
     <message>
-        <location filename="src/tycho.cpp" line="+311"/>
+        <location filename="src/tycho.cpp" line="+340"/>
         <source>Please wait...</source>
         <translation>Prosím čekejte...</translation>
     </message>
@@ -9761,7 +9714,7 @@ které mají definovanou jasnost.</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/ctychosearch.cpp" line="+85"/>
+        <location filename="src/ctychosearch.cpp" line="+114"/>
         <source>Star not found!</source>
         <translation>Hvězda nebyla nalezena!</translation>
     </message>
@@ -9800,7 +9753,7 @@ které mají definovanou jasnost.</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cversioncheck.cpp" line="+27"/>
+        <location filename="src/cversioncheck.cpp" line="+56"/>
         <source>SkytechX Nova is up to date.</source>
         <translation>SkytechX Nova je aktuální.</translation>
     </message>
@@ -9828,7 +9781,7 @@ které mají definovanou jasnost.</translation>
         <translation>Resetuj pohled</translation>
     </message>
     <message>
-        <location filename="src/cwposmap.cpp" line="+57"/>
+        <location filename="src/cwposmap.cpp" line="+86"/>
         <source>No location selected!</source>
         <translation>Nebyla zvolena žádná lokace!</translation>
     </message>
@@ -10068,7 +10021,7 @@ které mají definovanou jasnost.</translation>
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/cwpossel.cpp" line="+182"/>
+        <location filename="src/cwpossel.cpp" line="+211"/>
         <location line="+350"/>
         <source>Location of </source>
         <translation>Poloha </translation>
@@ -10137,7 +10090,7 @@ které mají definovanou jasnost.</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/cweather.cpp" line="+117"/>
+        <location filename="src/cweather.cpp" line="+146"/>
         <source>Temperature : </source>
         <translation>Teplota : </translation>
     </message>
@@ -10193,7 +10146,7 @@ které mají definovanou jasnost.</translation>
 <context>
     <name>GCVS</name>
     <message>
-        <location filename="src/gcvs.cpp" line="+20"/>
+        <location filename="src/gcvs.cpp" line="+49"/>
         <location line="+27"/>
         <source>Eruptive</source>
         <translation>Eruptivní</translation>
@@ -10264,7 +10217,7 @@ které mají definovanou jasnost.</translation>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="src/lunarphase.cpp" line="+35"/>
+        <location filename="src/lunarphase.cpp" line="+42"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
@@ -10307,7 +10260,7 @@ které mají definovanou jasnost.</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="src/mainwindow.cpp" line="+1073"/>
+        <location filename="src/mainwindow.cpp" line="+981"/>
         <source>Version check is not available.</source>
         <translation>Kontrola verzí není dostupná.</translation>
     </message>
@@ -10318,19 +10271,19 @@ které mají definovanou jasnost.</translation>
     </message>
     <message>
         <location line="+75"/>
-        <location line="+5009"/>
+        <location line="+4151"/>
         <source>Time window</source>
         <translation>Časové okno</translation>
     </message>
     <message>
-        <location line="-4980"/>
-        <location line="+4561"/>
-        <location filename="src/mainwindow.cpp" line="+3319"/>
+        <location line="-4122"/>
+        <location line="+3711"/>
+        <location filename="src/mainwindow.cpp" line="+2100"/>
         <source>Telescope</source>
         <translation>Dalekohled</translation>
     </message>
     <message>
-        <location line="-4452"/>
+        <location line="-3602"/>
         <source>R.A.</source>
         <translation></translation>
     </message>
@@ -10351,12 +10304,12 @@ které mají definovanou jasnost.</translation>
     </message>
     <message>
         <location line="+122"/>
-        <location line="+5053"/>
+        <location line="+4195"/>
         <source>Time dialog</source>
         <translation>Časový dialog</translation>
     </message>
     <message>
-        <location line="-4835"/>
+        <location line="-3977"/>
         <source>&amp;File</source>
         <translation>&amp;Soubor</translation>
     </message>
@@ -10396,7 +10349,7 @@ které mají definovanou jasnost.</translation>
         <translation>&amp;Pozorování</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+29"/>
         <source>&amp;Telescope</source>
         <translation>&amp;Dalekohled</translation>
     </message>
@@ -10421,12 +10374,12 @@ které mají definovanou jasnost.</translation>
     </message>
     <message>
         <location line="+34"/>
-        <location line="+3153"/>
+        <location line="+2309"/>
         <source>Drawing</source>
         <translation>&amp;Kreslení</translation>
     </message>
     <message>
-        <location line="-3115"/>
+        <location line="-2271"/>
         <source>Magnitude control</source>
         <translation>Ovládání jasnosti</translation>
     </message>
@@ -10458,12 +10411,12 @@ které mají definovanou jasnost.</translation>
         <translation>Aktualizuj s časem mapy</translation>
     </message>
     <message>
-        <location line="-424"/>
+        <location line="-423"/>
         <source>Planet satellite</source>
         <translation>Měsíce planet</translation>
     </message>
     <message>
-        <location line="+427"/>
+        <location line="+426"/>
         <source>Autoupdate</source>
         <translation>Autoupdate</translation>
     </message>
@@ -10484,73 +10437,61 @@ které mají definovanou jasnost.</translation>
         <translation type="vanished">Sledovat dráhu objektu...</translation>
     </message>
     <message>
-        <location line="+220"/>
         <source>DSS Images</source>
-        <translation>Obrázky DSS</translation>
+        <translation type="vanished">Obrázky DSS</translation>
     </message>
     <message>
-        <location line="+3310"/>
         <source>Open DSS file...</source>
-        <translation>Otevři soubor DSS...</translation>
+        <translation type="vanished">Otevři soubor DSS...</translation>
     </message>
     <message>
-        <location line="-3279"/>
         <source>Load all images on screen</source>
-        <translation>Načti všechny obrázky na obrazovce</translation>
+        <translation type="vanished">Načti všechny obrázky na obrazovce</translation>
     </message>
     <message>
         <source>Manager...</source>
         <translation type="vanished">Manažér</translation>
     </message>
     <message>
-        <location line="+29"/>
         <source>Download progress</source>
-        <translation>Download</translation>
+        <translation type="vanished">Download</translation>
     </message>
     <message>
-        <location line="+53"/>
         <source>Center</source>
-        <translation>Centruj</translation>
+        <translation type="vanished">Centruj</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>Center &amp;&amp; Zoom</source>
-        <translation>Vycentrovat a zvětšit</translation>
+        <translation type="vanished">Vycentrovat a zvětšit</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>Clear list</source>
-        <translation>Smazat seznam</translation>
+        <translation type="vanished">Smazat seznam</translation>
     </message>
     <message>
-        <location line="+42"/>
-        <location line="+3623"/>
+        <location line="+3167"/>
         <source>Hide all</source>
         <translation>Skryj vše</translation>
     </message>
     <message>
-        <location line="-3610"/>
-        <location line="+3416"/>
+        <location line="-186"/>
         <source>Show all</source>
         <translation>Zobraz vše</translation>
     </message>
     <message>
-        <location line="-3397"/>
         <source>Delete permanently</source>
-        <translation>Smazat permanentně...</translation>
+        <translation type="vanished">Smazat permanentně...</translation>
     </message>
     <message>
-        <location line="+38"/>
         <source>Hide DSO shapes</source>
-        <translation>Skryj tvary DSO</translation>
+        <translation type="vanished">Skryj tvary DSO</translation>
     </message>
     <message>
-        <location line="-10"/>
         <source>Show Frame &amp;&amp; Name</source>
-        <translation>Zobraz rámeček a jméno</translation>
+        <translation type="vanished">Zobraz rámeček a jméno</translation>
     </message>
     <message>
-        <location line="-451"/>
+        <location line="-2971"/>
         <source>Extra info.</source>
         <translation>Extra info.</translation>
     </message>
@@ -10560,109 +10501,88 @@ které mají definovanou jasnost.</translation>
         <translation>Zrušit výběr</translation>
     </message>
     <message>
-        <location line="+42"/>
         <source>Open...</source>
-        <translation>Otevřít soubor...</translation>
+        <translation type="vanished">Otevřít soubor...</translation>
     </message>
     <message>
-        <location line="+261"/>
         <source>Process all images</source>
-        <translation>Proveď na všech</translation>
+        <translation type="vanished">Proveď na všech</translation>
     </message>
     <message>
-        <location line="+24"/>
-        <location line="+956"/>
+        <location line="+439"/>
         <source>Reset</source>
         <translation>Reset</translation>
     </message>
     <message>
-        <location line="-939"/>
         <source>Reset all</source>
-        <translation>Resetuj vše</translation>
+        <translation type="vanished">Resetuj vše</translation>
     </message>
     <message>
-        <location line="+36"/>
         <source>Brightness</source>
-        <translation>Jas</translation>
+        <translation type="vanished">Jas</translation>
     </message>
     <message>
-        <location line="+29"/>
         <source>Contrast</source>
-        <translation>Kontrast</translation>
+        <translation type="vanished">Kontrast</translation>
     </message>
     <message>
-        <location line="+35"/>
         <source>Gamma</source>
-        <translation>Gama</translation>
+        <translation type="vanished">Gama</translation>
     </message>
     <message>
-        <location line="+44"/>
         <source>Invert image</source>
-        <translation>Invertuj</translation>
+        <translation type="vanished">Invertuj</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>Auto adjust</source>
-        <translation>Nastav automaticky</translation>
+        <translation type="vanished">Nastav automaticky</translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location line="+3983"/>
+        <location line="+3195"/>
         <source>H</source>
         <translation>H</translation>
     </message>
     <message>
-        <location line="-3940"/>
         <source>Event information</source>
-        <translation>Informace o událostech</translation>
+        <translation type="vanished">Informace o událostech</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+1165"/>
+        <location line="-2610"/>
         <location line="+644"/>
-        <location filename="src/mainwindow.cpp" line="-3823"/>
-        <location line="+106"/>
+        <location filename="src/mainwindow.cpp" line="-2495"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location line="-1775"/>
         <source>Description</source>
-        <translation>Popis</translation>
+        <translation type="vanished">Popis</translation>
     </message>
     <message>
-        <location line="-16"/>
         <source>Visibility</source>
-        <translation>Viditelnost</translation>
+        <translation type="vanished">Viditelnost</translation>
     </message>
     <message>
-        <location line="+59"/>
-        <location filename="src/mainwindow.cpp" line="+1210"/>
         <source>Current event : </source>
-        <translation>Aktuální událost : </translation>
+        <translation type="vanished">Aktuální událost : </translation>
     </message>
     <message>
-        <location line="+9"/>
         <source>Click change time to event</source>
-        <translation>Kliknutím nastav čas události</translation>
+        <translation type="vanished">Kliknutím nastav čas události</translation>
     </message>
     <message>
-        <location line="+42"/>
         <source>Zoom to event</source>
-        <translation>Zoom na událost</translation>
+        <translation type="vanished">Zoom na událost</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>Move to event</source>
-        <translation>Přesun na událost</translation>
+        <translation type="vanished">Přesun na událost</translation>
     </message>
     <message>
-        <location line="-196"/>
         <source>Clear all</source>
-        <translation>Smaž vše</translation>
+        <translation type="vanished">Smaž vše</translation>
     </message>
     <message>
-        <location line="+1328"/>
+        <location line="-539"/>
         <source>Lunar features</source>
         <translation>Měsíční povrch</translation>
     </message>
@@ -10692,18 +10612,18 @@ které mají definovanou jasnost.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="-3001"/>
-        <location line="+3046"/>
+        <location line="-2156"/>
+        <location line="+2201"/>
         <source>Filter</source>
         <translation>Filtr</translation>
     </message>
     <message>
-        <location line="-2897"/>
+        <location line="-2052"/>
         <source>Apply</source>
         <translation>Použít</translation>
     </message>
     <message>
-        <location line="+519"/>
+        <location line="+518"/>
         <source>Set time to object transit</source>
         <translation>Nastav čas na průchod objektu</translation>
     </message>
@@ -10733,69 +10653,57 @@ které mají definovanou jasnost.</translation>
         <translation>Přidá tento objekt do vlastního seznamu DSO</translation>
     </message>
     <message>
-        <location line="+98"/>
         <source>Open DSS file</source>
-        <translation>Otevři soubor DSS</translation>
+        <translation type="vanished">Otevři soubor DSS</translation>
     </message>
     <message>
-        <location line="+20"/>
         <source>Load all DSS files on screen </source>
-        <translation>Načte včechny DSS soubory na obrazovce</translation>
+        <translation type="vanished">Načte včechny DSS soubory na obrazovce</translation>
     </message>
     <message>
-        <location line="+10"/>
         <source>Open DSS manager dialog</source>
-        <translation>Otevře dialog DSS manažer</translation>
+        <translation type="vanished">Otevře dialog DSS manažer</translation>
     </message>
     <message>
-        <location line="+72"/>
         <source>Center selected DSS</source>
-        <translation>Vycentruje zvoleny DSS</translation>
+        <translation type="vanished">Vycentruje zvoleny DSS</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>Center/Zoom selected DSS</source>
-        <translation>Vycentruje/přiblíží zvolený DSS</translation>
+        <translation type="vanished">Vycentruje/přiblíží zvolený DSS</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>Remove all DSS from the list</source>
-        <translation>Odstraní všechny DSS ze seznamu</translation>
+        <translation type="vanished">Odstraní všechny DSS ze seznamu</translation>
     </message>
     <message>
-        <location line="+42"/>
         <source>Hide all DSS from map</source>
-        <translation>Skryje všechny DSS na mapě</translation>
+        <translation type="vanished">Skryje všechny DSS na mapě</translation>
     </message>
     <message>
-        <location line="+13"/>
         <source>Show all DSS on map</source>
-        <translation>Zobrazí všechny DSS na mapě</translation>
+        <translation type="vanished">Zobrazí všechny DSS na mapě</translation>
     </message>
     <message>
-        <location line="+19"/>
         <source>Remove selected DSS from disc</source>
-        <translation>Odstraní vybraný DSS z disku</translation>
+        <translation type="vanished">Odstraní vybraný DSS z disku</translation>
     </message>
     <message>
-        <location line="+280"/>
         <source>Set filter</source>
-        <translation>Nastav filtr</translation>
+        <translation type="vanished">Nastav filtr</translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+1067"/>
+        <location line="+806"/>
         <location line="+84"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location line="-983"/>
         <source>Search new event...</source>
-        <translation>Hledej novou událost...</translation>
+        <translation type="vanished">Hledej novou událost...</translation>
     </message>
     <message>
-        <location line="+183"/>
+        <location line="-800"/>
         <source>Map control</source>
         <translation>Ovládání mapy</translation>
     </message>
@@ -10835,7 +10743,7 @@ které mají definovanou jasnost.</translation>
         <translation>Rotuje mapu vpravo</translation>
     </message>
     <message>
-        <location line="-1358"/>
+        <location line="-514"/>
         <source>Set time to object rise</source>
         <translation>Nastav čas na východ objektu</translation>
     </message>
@@ -10853,22 +10761,19 @@ které mají definovanou jasnost.</translation>
         <translation type="vanished">Zobraz rozš. informace</translation>
     </message>
     <message>
-        <location line="+777"/>
         <source>Double click show event information</source>
-        <translation>Dvojklik zobrazí informace o události</translation>
+        <translation type="vanished">Dvojklik zobrazí informace o události</translation>
     </message>
     <message>
-        <location line="+182"/>
         <source>Create report of event</source>
-        <translation>Vytvoření zprávy o události</translation>
+        <translation type="vanished">Vytvoření zprávy o události</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Event Report...</source>
-        <translation>Zpráva o události...</translation>
+        <translation type="vanished">Zpráva o události...</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+150"/>
         <source>RA</source>
         <translation>R.A.</translation>
     </message>
@@ -10994,12 +10899,12 @@ které mají definovanou jasnost.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="-2465"/>
+        <location line="-1621"/>
         <source>Slew to object</source>
         <translation>Přesun k objektu</translation>
     </message>
     <message>
-        <location line="+1363"/>
+        <location line="+519"/>
         <source>Telescope handpad</source>
         <translation>Ovládání dalekohledu</translation>
     </message>
@@ -11079,7 +10984,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="+85"/>
         <location line="+633"/>
-        <location filename="src/mainwindow.cpp" line="-1514"/>
+        <location filename="src/mainwindow.cpp" line="-193"/>
         <source>Search</source>
         <translation>Hledat</translation>
     </message>
@@ -11090,18 +10995,18 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+18"/>
-        <location line="+1048"/>
+        <location line="+1043"/>
         <source>Grids</source>
         <translation>Souř. síť</translation>
     </message>
     <message>
-        <location line="-1033"/>
-        <location line="+2215"/>
+        <location line="-1028"/>
+        <location line="+2202"/>
         <source>Rendering</source>
         <translation>Rendering</translation>
     </message>
     <message>
-        <location line="-2199"/>
+        <location line="-2186"/>
         <source>Telescope control</source>
         <translation>Ovládání dalekohledu</translation>
     </message>
@@ -11207,7 +11112,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="src/mainwindow.cpp" line="+655"/>
+        <location filename="src/mainwindow.cpp" line="+541"/>
         <source>1°</source>
         <translation></translation>
     </message>
@@ -11610,13 +11515,13 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location line="+1566"/>
+        <location line="+1553"/>
         <location filename="src/mainwindow.cpp" line="+1"/>
         <source>W</source>
         <translation>Z</translation>
     </message>
     <message>
-        <location line="-1563"/>
+        <location line="-1550"/>
         <source>Look at west</source>
         <translation>Koukni na západ</translation>
     </message>
@@ -11718,7 +11623,7 @@ p, li { white-space: pre-wrap; }
         <translation>Nastavení...</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+9"/>
         <source>Connect device...</source>
         <translation>Připojit zařízení...</translation>
     </message>
@@ -11738,7 +11643,7 @@ p, li { white-space: pre-wrap; }
         <translation>Ctrl+Shift+Y</translation>
     </message>
     <message>
-        <location line="+426"/>
+        <location line="+418"/>
         <source>Clear all drawing...</source>
         <translation>Smazat všechno kreslení...</translation>
     </message>
@@ -11809,7 +11714,7 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Zvolit...</translation>
     </message>
     <message>
-        <location line="-1476"/>
+        <location line="-1468"/>
         <source>Select world location...</source>
         <translation>Výběr polohy pozorovatele...</translation>
     </message>
@@ -11819,7 +11724,7 @@ p, li { white-space: pre-wrap; }
         <translation>Odpojení</translation>
     </message>
     <message>
-        <location line="+570"/>
+        <location line="+562"/>
         <source>Ctrl+Shift+E</source>
         <translation></translation>
     </message>
@@ -11860,13 +11765,13 @@ p, li { white-space: pre-wrap; }
         <translation>Soumrak...</translation>
     </message>
     <message>
-        <location line="-3286"/>
-        <location line="+1897"/>
+        <location line="-3273"/>
+        <location line="+1892"/>
         <source>Find telescope</source>
         <translation>Najdi dalekohled</translation>
     </message>
     <message>
-        <location line="-1797"/>
+        <location line="-1792"/>
         <source>PB1</source>
         <translation></translation>
     </message>
@@ -11876,7 +11781,7 @@ p, li { white-space: pre-wrap; }
         <translation></translation>
     </message>
     <message>
-        <location line="+1798"/>
+        <location line="+1793"/>
         <source>Very fast (100ms)</source>
         <translation>Velmi rychle (100ms)</translation>
     </message>
@@ -11926,7 +11831,7 @@ p, li { white-space: pre-wrap; }
         <translation>Obnov čas a polohu mapy</translation>
     </message>
     <message>
-        <location line="+1050"/>
+        <location line="+1042"/>
         <source>Moonless nights...</source>
         <translation>Bezměsíční noci...</translation>
     </message>
@@ -12031,17 +11936,16 @@ p, li { white-space: pre-wrap; }
         <translation>Přesun dalekohledu do středu obrazovky</translation>
     </message>
     <message>
-        <location line="-1856"/>
+        <location line="-1843"/>
         <source>HiPS (Hierarchical Progressive Surveys)</source>
         <translation>HiPS (Hierarchical Progressive Surveys</translation>
     </message>
     <message>
-        <location filename="src/mainwindow.cpp" line="+748"/>
         <source>Geocentric</source>
-        <translation>Geocentricky</translation>
+        <translation type="vanished">Geocentricky</translation>
     </message>
     <message>
-        <location filename="ui/mainwindow.ui" line="+1872"/>
+        <location line="+1859"/>
         <source>If checked then solar system is geocentric</source>
         <translation>Pokud je zaškrtnuto tak je solární systém zobrazen geocentricky</translation>
     </message>
@@ -12058,7 +11962,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="-312"/>
         <location line="+317"/>
-        <location filename="src/mainwindow.cpp" line="-756"/>
+        <location filename="src/mainwindow.cpp" line="-8"/>
         <source>M</source>
         <translation>M</translation>
     </message>
@@ -12077,7 +11981,7 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">Obnovení časová značky...</translation>
     </message>
     <message>
-        <location line="-1161"/>
+        <location line="-1153"/>
         <source>Daily events...</source>
         <translation>Denní události...</translation>
     </message>
@@ -12173,14 +12077,8 @@ p, li { white-space: pre-wrap; }
         <translation></translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Search events...</source>
-        <translation>Hledání události...</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Ctrl+F</source>
-        <translation></translation>
+        <translation type="vanished">Hledání události...</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -12228,8 +12126,8 @@ p, li { white-space: pre-wrap; }
         <translation>Sledování objektů...</translation>
     </message>
     <message>
-        <location line="-354"/>
-        <location line="+363"/>
+        <location line="-346"/>
+        <location line="+355"/>
         <source>Telescope FOV...</source>
         <translation>Zorné pole dalekohledu...</translation>
     </message>
@@ -12781,7 +12679,7 @@ p, li { white-space: pre-wrap; }
         <translation>Zobrazí/Skryje horizont</translation>
     </message>
     <message>
-        <location filename="src/mainwindow.cpp" line="-732"/>
+        <location filename="src/mainwindow.cpp" line="-618"/>
         <source>Sidebar</source>
         <translation>Postraní okno</translation>
     </message>
@@ -12816,108 +12714,87 @@ p, li { white-space: pre-wrap; }
         <translation>Ekliptikární síť</translation>
     </message>
     <message>
-        <location line="+73"/>
         <source>Name</source>
-        <translation>Název</translation>
+        <translation type="vanished">Název</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Size</source>
-        <translation>Velikost</translation>
+        <translation type="vanished">Velikost</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>File Size</source>
-        <translation>Velikost souboru</translation>
+        <translation type="vanished">Velikost souboru</translation>
     </message>
     <message>
-        <location line="+56"/>
-        <location line="+33"/>
         <source>Date</source>
-        <translation>Datum</translation>
+        <translation type="vanished">Datum</translation>
     </message>
     <message>
-        <location line="-32"/>
         <source>Event</source>
-        <translation>Událost</translation>
+        <translation type="vanished">Událost</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Location</source>
-        <translation>Poloha</translation>
+        <translation type="vanished">Poloha</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Max. elongation of </source>
-        <translation>Největší elongace </translation>
+        <translation type="vanished">Největší elongace </translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Opposition of </source>
-        <translation>Opozice </translation>
+        <translation type="vanished">Opozice </translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Conjunction of </source>
-        <translation>Konjukce </translation>
+        <translation type="vanished">Konjukce </translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Solar eclipse</source>
-        <translation>Zatmění Slunce</translation>
+        <translation type="vanished">Zatmění Slunce</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Transit of </source>
-        <translation>Přechod </translation>
+        <translation type="vanished">Přechod </translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Occultation of </source>
-        <translation>Zákryt </translation>
+        <translation type="vanished">Zákryt </translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Lunar eclipse</source>
-        <translation>Zatmění Měsíce</translation>
+        <translation type="vanished">Zatmění Měsíce</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Biggest Moon</source>
-        <translation>Největší úplněk</translation>
+        <translation type="vanished">Největší úplněk</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Show all events</source>
-        <translation>Zobraz všechny události</translation>
+        <translation type="vanished">Zobraz všechny události</translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>All events</source>
-        <translation>Vše</translation>
+        <translation type="vanished">Vše</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Not visible</source>
-        <translation>Není vidět</translation>
+        <translation type="vanished">Není vidět</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Partial visible</source>
-        <translation>Částečně je vidět</translation>
+        <translation type="vanished">Částečně je vidět</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Full visisble</source>
-        <translation>Plná viditelnost</translation>
+        <translation type="vanished">Plná viditelnost</translation>
     </message>
     <message>
-        <location line="+9"/>
         <source>Desc.</source>
-        <translation>Pozn.</translation>
+        <translation type="vanished">Pozn.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+78"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
@@ -12975,7 +12852,7 @@ p, li { white-space: pre-wrap; }
         <translation>Otevře nápovědu ve webovém prohlížeči.</translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+130"/>
         <source>Black clock</source>
         <translation>Černé hodiny</translation>
     </message>
@@ -12995,7 +12872,7 @@ p, li { white-space: pre-wrap; }
         <translation>Stopky</translation>
     </message>
     <message>
-        <location line="+173"/>
+        <location line="+172"/>
         <source>Mi+</source>
         <translation>Mi+</translation>
     </message>
@@ -13015,49 +12892,41 @@ p, li { white-space: pre-wrap; }
         <translation>Profil : </translation>
     </message>
     <message>
-        <location line="+48"/>
         <source>Edit </source>
-        <translation>Uprav</translation>
+        <translation type="vanished">Uprav</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Rename </source>
-        <translation>Přejmenovat </translation>
+        <translation type="vanished">Přejmenovat </translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>Show FITS header</source>
-        <translation>Zobraz hlavičku FITS</translation>
+        <translation type="vanished">Zobraz hlavičku FITS</translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Download new DSS from same location</source>
-        <translation>Download nového DSS na stejné pozici</translation>
+        <translation type="vanished">Download nového DSS na stejné pozici</translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>Copy image to clipboard</source>
-        <translation>Kopíruj obrázek do schránky</translation>
+        <translation type="vanished">Kopíruj obrázek do schránky</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Rename</source>
-        <translation>Přejmenuj</translation>
+        <translation type="vanished">Přejmenuj</translation>
     </message>
     <message>
-        <location line="+19"/>
         <source>Cannot rename a file!!!</source>
-        <translation>Soubor nelze přejmenovat!!!</translation>
+        <translation type="vanished">Soubor nelze přejmenovat!!!</translation>
     </message>
     <message>
-        <location line="+44"/>
         <source>Move, Rotate, Scale
 ENTER/ESC - Done</source>
-        <translation>Přesun, Rotace, Měřítko
+        <translation type="vanished">Přesun, Rotace, Měřítko
 ENTER-ESC Hotovo</translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+88"/>
         <source>Error downloading file : </source>
         <translation>Chyba při stahování souboru :  </translation>
     </message>
@@ -13067,175 +12936,132 @@ ENTER-ESC Hotovo</translation>
         <translation>Neplatný nebo poškozený soubor</translation>
     </message>
     <message>
-        <location line="+424"/>
         <source> and </source>
-        <translation> a </translation>
+        <translation type="vanished"> a </translation>
     </message>
     <message>
-        <location line="+58"/>
         <source>Max. west elongation is </source>
-        <translation>Nejvetší západní elongace je </translation>
+        <translation type="vanished">Nejvetší západní elongace je </translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max. east elongation is </source>
-        <translation>Nejvetší východní elongace je </translation>
+        <translation type="vanished">Nejvetší východní elongace je </translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>Size : %1&quot;  R = %2 AU</source>
-        <translation>Vel : %1&quot;  R: %2 AU</translation>
+        <translation type="vanished">Vel : %1&quot;  R: %2 AU</translation>
     </message>
     <message>
-        <location line="+4"/>
-        <location line="+4"/>
         <source>Begin : </source>
-        <translation>Začátek : </translation>
+        <translation type="vanished">Začátek : </translation>
     </message>
     <message>
-        <location line="-4"/>
-        <location line="+4"/>
         <source>, end : </source>
-        <translation>, konec : </translation>
+        <translation type="vanished">, konec : </translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>Distance : %1</source>
-        <translation>Vzdál. : %1</translation>
+        <translation type="vanished">Vzdál. : %1</translation>
     </message>
     <message>
-        <location line="+4"/>
         <source>Moon distance : %1 E.radii</source>
-        <translation>Vzdálenost Měsíce %1 E.radii</translation>
+        <translation type="vanished">Vzdálenost Měsíce %1 E.radii</translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Partial penumbral lunar eclipse</source>
-        <translation>Částečné polostínové zatmení Měsíce</translation>
+        <translation type="vanished">Částečné polostínové zatmení Měsíce</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Penumbral lunar eclipse</source>
-        <translation>Polostínové zatmení Měsíce</translation>
+        <translation type="vanished">Polostínové zatmení Měsíce</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Partial umbral lunar eclipse</source>
-        <translation>Částečné zatmení Měsíce</translation>
+        <translation type="vanished">Částečné zatmení Měsíce</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Total lunar eclipse</source>
-        <translation>Úplné zatmění Měsíce</translation>
+        <translation type="vanished">Úplné zatmění Měsíce</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Total solar eclipse. Dur : </source>
-        <translation>Úplné zatmění Slunce. Doba : </translation>
+        <translation type="vanished">Úplné zatmění Slunce. Doba : </translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+4"/>
-        <location line="+3"/>
-        <source> Mag. %1</source>
-        <translation></translation>
-    </message>
-    <message>
-        <location line="-3"/>
         <source>Partial solar eclipse</source>
-        <translation>Částečné zatmění Slunce</translation>
+        <translation type="vanished">Částečné zatmění Slunce</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Annular (ring) solar eclipse. Dur : </source>
-        <translation>Prstencove zatmění Slunce. Doba : </translation>
+        <translation type="vanished">Prstencove zatmění Slunce. Doba : </translation>
     </message>
     <message>
-        <location line="+88"/>
-        <location line="+71"/>
-        <location line="+105"/>
         <source>First contact</source>
-        <translation>První kontakt</translation>
+        <translation type="vanished">První kontakt</translation>
     </message>
     <message>
-        <location line="-160"/>
-        <location line="+71"/>
         <source>First inner contact</source>
-        <translation>První vnitřní kontakt</translation>
+        <translation type="vanished">První vnitřní kontakt</translation>
     </message>
     <message>
-        <location line="-58"/>
         <source>Greatest transit</source>
-        <translation>Největší přechod</translation>
+        <translation type="vanished">Největší přechod</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+71"/>
         <source>Last inner contact</source>
-        <translation>Poslední vnitřní kontakt</translation>
+        <translation type="vanished">Poslední vnitřní kontakt</translation>
     </message>
     <message>
-        <location line="-58"/>
-        <location line="+71"/>
-        <location line="+53"/>
         <source>Last contact</source>
-        <translation>Poslední kontakt</translation>
+        <translation type="vanished">Poslední kontakt</translation>
     </message>
     <message>
-        <location line="-80"/>
         <source>Greatest occultation</source>
-        <translation>Největší zákryt</translation>
+        <translation type="vanished">Největší zákryt</translation>
     </message>
     <message>
-        <location line="+41"/>
         <source>P1 : Beginning of the penumbral eclipse</source>
-        <translation>P1 : Začátek polostínového zatmění</translation>
+        <translation type="vanished">P1 : Začátek polostínového zatmění</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>U1 : Beginning of the partial eclipse</source>
-        <translation>U1 : Začátek částečného zatmění</translation>
+        <translation type="vanished">U1 : Začátek částečného zatmění</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>U2 : Beginning of the total eclipse</source>
-        <translation>U2 : Začátek úplného zatmění</translation>
+        <translation type="vanished">U2 : Začátek úplného zatmění</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+34"/>
         <source>Greatest eclipse</source>
-        <translation>Největší zatmění</translation>
+        <translation type="vanished">Největší zatmění</translation>
     </message>
     <message>
-        <location line="-33"/>
         <source>U3 : End of the total eclipse</source>
-        <translation>U2 : Konec úplného zatmění</translation>
+        <translation type="vanished">U2 : Konec úplného zatmění</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>U4 : End of the partial eclipse</source>
-        <translation>U4 : Konec částečného zatmění</translation>
+        <translation type="vanished">U4 : Konec částečného zatmění</translation>
     </message>
     <message>
-        <location line="+1554"/>
+        <location line="+1623"/>
         <source>Night mode is enabled!
 The color setting will be may be incorrect.</source>
         <translation>Noční režim je zapnut!
 Nastavení barev může být zobrazeno špatně.</translation>
     </message>
     <message>
-        <location line="+310"/>
+        <location line="+197"/>
         <source>Don&apos;t show this message again</source>
         <translation>Příště tuto zprávu nezobrazovat </translation>
     </message>
     <message>
-        <location line="+2172"/>
+        <location line="+1605"/>
         <source>You can&apos;t track this object!!!</source>
         <translation>Dráhu tohoto objektu nelze sledovat!!!</translation>
     </message>
     <message>
-        <location line="+869"/>
+        <location line="+747"/>
         <source>Clear all object tracking?</source>
         <translation>Smazat všechny dráhy objektů?</translation>
     </message>
@@ -13244,28 +13070,24 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation type="vanished">P2 : Konec polostínového zatmění</translation>
     </message>
     <message>
-        <location line="-4874"/>
         <source>Second contact</source>
-        <translation>Druhý kontakt</translation>
+        <translation type="vanished">Druhý kontakt</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Third contact</source>
-        <translation>Třetí kontakt</translation>
+        <translation type="vanished">Třetí kontakt</translation>
     </message>
     <message>
-        <location line="+205"/>
-        <location line="+2199"/>
         <source>Total size : </source>
-        <translation>Celková velikost : </translation>
+        <translation type="vanished">Celková velikost : </translation>
     </message>
     <message>
-        <location line="-2153"/>
+        <location line="-3723"/>
         <source>Cannot parse version file!!!</source>
         <translation></translation>
     </message>
     <message>
-        <location line="+259"/>
+        <location line="+170"/>
         <source>Save map to image</source>
         <translation>Ulož mapu do obrázku</translation>
     </message>
@@ -13275,7 +13097,7 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+250"/>
+        <location line="+243"/>
         <source>Object &apos;%1&apos; not found!</source>
         <translation>Object %1 nebyl nalezen!</translation>
     </message>
@@ -13284,46 +13106,42 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation type="vanished">Nemůžete měnit nastavení mapy během nočního zobrazení!</translation>
     </message>
     <message>
-        <location line="+781"/>
         <source>Loading DSS images.
 Please wait...</source>
-        <translation>Nahrávám DSS obrázky
+        <translation type="vanished">Nahrávám DSS obrázky
 Prosím čekejte...</translation>
     </message>
     <message>
-        <location line="+123"/>
+        <location line="+791"/>
         <source>Open a File</source>
         <translation>Otevřít soubor</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+457"/>
-        <location line="+37"/>
         <source>Please wait...</source>
         <translation>Prosím čekejte...</translation>
     </message>
     <message>
-        <location line="-347"/>
+        <location line="+147"/>
         <source>Disconnect current telescope?</source>
         <translation>Odpojit dalekohled?</translation>
     </message>
     <message>
-        <location line="+418"/>
+        <location line="+131"/>
         <source>Telescope - </source>
         <translation>Dalekohled - </translation>
     </message>
     <message>
-        <location line="+65"/>
         <source>Location was changed! Result may by inaccurate!</source>
-        <translation>Poloha pozorovatele byla změněna. Výsledek může být nepřesný!</translation>
+        <translation type="vanished">Poloha pozorovatele byla změněna. Výsledek může být nepřesný!</translation>
     </message>
     <message>
-        <location line="+1120"/>
+        <location line="+967"/>
         <source>Copy &apos;</source>
         <translation>Kopíruj </translation>
     </message>
     <message>
-        <location line="+689"/>
+        <location line="+627"/>
         <source>FOV : </source>
         <translation>FOV : </translation>
     </message>
@@ -13333,24 +13151,22 @@ Prosím čekejte...</translation>
         <translation>Rot : </translation>
     </message>
     <message>
-        <location line="+70"/>
         <source>Can&apos;t do that. Auto adjust is used!!!</source>
-        <translation>Nelze provést. Je zapnuta automatická korekce!!!</translation>
+        <translation type="vanished">Nelze provést. Je zapnuta automatická korekce!!!</translation>
     </message>
     <message>
-        <location line="+306"/>
+        <location line="+264"/>
         <source>You cannot hold static object!!!</source>
         <translation>Nelze sledovat statické objekty!!!</translation>
     </message>
     <message>
-        <location line="-6388"/>
-        <location line="+734"/>
-        <location line="+3478"/>
+        <location line="-4658"/>
+        <location line="+615"/>
         <source>None</source>
         <translation>Žádný</translation>
     </message>
     <message>
-        <location line="-4213"/>
+        <location line="-616"/>
         <source>Custom</source>
         <translation>Vlastní</translation>
     </message>
@@ -13375,7 +13191,7 @@ Prosím čekejte...</translation>
         <translation>Vystoupnutí</translation>
     </message>
     <message>
-        <location line="+367"/>
+        <location line="+251"/>
         <source>Lettered crater</source>
         <translation>Krátery (menší)</translation>
     </message>
@@ -13385,14 +13201,12 @@ Prosím čekejte...</translation>
         <translation>Hory/Pohoří</translation>
     </message>
     <message>
-        <location line="+1477"/>
         <source>P4 : End of the penumbral eclipse</source>
-        <translation>P4 : Konec polostínového zatmění</translation>
+        <translation type="vanished">P4 : Konec polostínového zatmění</translation>
     </message>
     <message>
-        <location line="+369"/>
         <source>Histogram : </source>
-        <translation>Histogram : </translation>
+        <translation type="vanished">Histogram : </translation>
     </message>
     <message>
         <source>Night mode is enabled!
@@ -13401,7 +13215,7 @@ The color settings may be incorrect visually.</source>
 Nastavení barev může být zobrazeno špatně.</translation>
     </message>
     <message>
-        <location line="+1948"/>
+        <location line="+2572"/>
         <source>R.A. : </source>
         <translation></translation>
     </message>
@@ -13411,42 +13225,35 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation>Dek. : </translation>
     </message>
     <message>
-        <location line="+42"/>
         <source>Partial</source>
-        <translation>Částečná</translation>
+        <translation type="vanished">Částečná</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Full</source>
-        <translation>Plná</translation>
+        <translation type="vanished">Plná</translation>
     </message>
     <message>
-        <location line="+62"/>
         <source>Do you wand delete all images?</source>
-        <translation>Chceš smazat všechny obrázky?</translation>
+        <translation type="vanished">Chceš smazat všechny obrázky?</translation>
     </message>
     <message>
-        <location line="+360"/>
         <source>Sun altitude : </source>
-        <translation>Výška Slunce : </translation>
+        <translation type="vanished">Výška Slunce : </translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Moon altitude : </source>
-        <translation>Výška Měsíce : </translation>
+        <translation type="vanished">Výška Měsíce : </translation>
     </message>
     <message>
-        <location line="+9"/>
         <source>Object altitude : </source>
-        <translation>Výška objektu : </translation>
+        <translation type="vanished">Výška objektu : </translation>
     </message>
     <message>
-        <location line="+5"/>
         <source>Altitude of the center conjunctions : </source>
-        <translation>Výška středu konjunkce : </translation>
+        <translation type="vanished">Výška středu konjunkce : </translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+396"/>
         <source>Maximal diameter : %1 Km</source>
         <translation>Maximální průměr : %1 Km</translation>
     </message>
@@ -13456,7 +13263,7 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation>Smazat všechno kreslení z mapy?</translation>
     </message>
     <message>
-        <location line="+446"/>
+        <location line="+428"/>
         <source>Save File</source>
         <translation>Uložit soubor</translation>
     </message>
@@ -13466,12 +13273,11 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation></translation>
     </message>
     <message>
-        <location line="+134"/>
         <source>Do you want delete file </source>
-        <translation>Chceš smazat soubor </translation>
+        <translation type="vanished">Chceš smazat soubor </translation>
     </message>
     <message>
-        <location line="+126"/>
+        <location line="+198"/>
         <source>You can append only deep sky objects!</source>
         <translation>Přidávat lze jenom nehvězdné objekty!</translation>
     </message>
@@ -13541,7 +13347,7 @@ Nastavení barev může být zobrazeno špatně.</translation>
 <context>
     <name>PlanetReport</name>
     <message>
-        <location filename="src/planetreport.cpp" line="+40"/>
+        <location filename="src/planetreport.cpp" line="+47"/>
         <source>Planet report on %1</source>
         <translation></translation>
     </message>
@@ -13564,8 +13370,8 @@ Nastavení barev může být zobrazeno špatně.</translation>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="src/skymap.cpp" line="+1357"/>
-        <location filename="src/background.cpp" line="+536"/>
+        <location filename="src/skymap.cpp" line="+1386"/>
+        <location filename="src/background.cpp" line="+565"/>
         <location filename="core/skutils.cpp" line="+570"/>
         <source>N</source>
         <translation>S</translation>
@@ -13620,11 +13426,10 @@ Nastavení barev může být zobrazeno špatně.</translation>
     </message>
     <message>
         <location line="+47"/>
-        <location filename="src/ceventsearch.cpp" line="-355"/>
         <location filename="src/ccomdlg.cpp" line="+47"/>
         <location filename="src/csatellitedlg.cpp" line="-140"/>
-        <location filename="src/dssheaderdialog.cpp" line="+16"/>
-        <location filename="src/variablestarsdialog.cpp" line="+57"/>
+        <location filename="src/dssheaderdialog.cpp" line="+45"/>
+        <location filename="src/variablestarsdialog.cpp" line="+64"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
@@ -13674,7 +13479,7 @@ Nastavení barev může být zobrazeno špatně.</translation>
         <translation>Měsíc</translation>
     </message>
     <message>
-        <location filename="src/mapobj.cpp" line="+459"/>
+        <location filename="src/mapobj.cpp" line="+488"/>
         <location filename="src/castro.cpp" line="+6"/>
         <source>Earth shadow</source>
         <translation>Zemský stín</translation>
@@ -13716,7 +13521,7 @@ ESC : Storno
         <translation type="vanished">JD</translation>
     </message>
     <message>
-        <location filename="src/cdssmanager.cpp" line="+20"/>
+        <location filename="src/cdssmanager.cpp" line="+49"/>
         <source>File name</source>
         <translation>Jméno souboru</translation>
     </message>
@@ -13840,7 +13645,7 @@ ESC : Storno
         <translation>Ok</translation>
     </message>
     <message>
-        <location filename="src/mainwindow.cpp" line="-2012"/>
+        <location filename="src/mainwindow.cpp" line="-1445"/>
         <location filename="core/skutils.cpp" line="-12"/>
         <source>Question</source>
         <translation>Otázka</translation>
@@ -13987,7 +13792,7 @@ ESC : Storno
         <translation>Opravdu chceš synchronizovat dalekohled?</translation>
     </message>
     <message>
-        <location filename="src/smap.cpp" line="+19"/>
+        <location filename="src/smap.cpp" line="+48"/>
         <location line="+7"/>
         <location line="+8"/>
         <location line="+8"/>
@@ -14121,7 +13926,7 @@ ESC : Storno
     </message>
     <message>
         <location line="+13"/>
-        <location filename="src/shortcutdialog.cpp" line="+111"/>
+        <location filename="src/shortcutdialog.cpp" line="+140"/>
         <source>Shortcut</source>
         <translation>Zkratka</translation>
     </message>
@@ -14176,7 +13981,7 @@ ESC : Storno
 <context>
     <name>SkServer</name>
     <message>
-        <location filename="src/skserver.cpp" line="+44"/>
+        <location filename="src/skserver.cpp" line="+73"/>
         <source>SkytechX Nova Server</source>
         <translation>SkytechX Nova Server</translation>
     </message>
@@ -14201,7 +14006,7 @@ ESC : Storno
     </message>
     <message>
         <location line="+10"/>
-        <location filename="src/skstopwatchctrl.cpp" line="+51"/>
+        <location filename="src/skstopwatchctrl.cpp" line="+58"/>
         <source>Start</source>
         <translation>Start</translation>
     </message>
@@ -14259,7 +14064,7 @@ ESC : Storno
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="src/sunspotsdialog.cpp" line="+44"/>
+        <location filename="src/sunspotsdialog.cpp" line="+51"/>
         <source>Daily total sunspot number [1/1/1818 - now]</source>
         <translation></translation>
     </message>
@@ -14411,7 +14216,7 @@ ESC : Storno
         <translation type="vanished">Storno</translation>
     </message>
     <message>
-        <location filename="src/twilightdialog.cpp" line="+75"/>
+        <location filename="src/twilightdialog.cpp" line="+82"/>
         <source>Twilight</source>
         <translation>Soumrak</translation>
     </message>
@@ -14419,7 +14224,7 @@ ESC : Storno
 <context>
     <name>VOCatalog</name>
     <message>
-        <location filename="src/vocatalog.cpp" line="+63"/>
+        <location filename="src/vocatalog.cpp" line="+92"/>
         <source>No data!</source>
         <translation>Žádná data!</translation>
     </message>
@@ -14472,7 +14277,7 @@ ESC : Storno
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="src/vocatalogmanagerdialog.cpp" line="+44"/>
+        <location filename="src/vocatalogmanagerdialog.cpp" line="+51"/>
         <source>Catalog</source>
         <translation>Katalog</translation>
     </message>
@@ -14667,7 +14472,7 @@ ESC : Storno
     </message>
     <message>
         <location line="+11"/>
-        <location filename="src/votdataeditor.cpp" line="+519"/>
+        <location filename="src/votdataeditor.cpp" line="+526"/>
         <source>Cancel</source>
         <translation>Storno</translation>
     </message>
@@ -14760,7 +14565,7 @@ ESC : Storno
         <translation>Storno</translation>
     </message>
     <message>
-        <location filename="src/votdataheaderlist.cpp" line="+95"/>
+        <location filename="src/votdataheaderlist.cpp" line="+102"/>
         <source>Error download file!!!
 </source>
         <translation>Chyba při stahování souboru!!! </translation>
@@ -14787,7 +14592,7 @@ Nejsou rovníkové rouřadnice!</translation>
         <translation></translation>
     </message>
     <message>
-        <location filename="src/votdataselectorwidget.cpp" line="+39"/>
+        <location filename="src/votdataselectorwidget.cpp" line="+46"/>
         <source>Count : </source>
         <translation>Počet :</translation>
     </message>
@@ -14845,7 +14650,7 @@ Nejsou rovníkové rouřadnice!</translation>
         <translation>Zvolit...</translation>
     </message>
     <message>
-        <location filename="src/votheaderlist.cpp" line="+42"/>
+        <location filename="src/votheaderlist.cpp" line="+49"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
@@ -15004,7 +14809,7 @@ Nejsou rovníkové rouřadnice!</translation>
 <context>
     <name>loadDSOPlugin</name>
     <message>
-        <location filename="src/dsoplug.cpp" line="+19"/>
+        <location filename="src/dsoplug.cpp" line="+48"/>
         <source>Plugin load failure!
 </source>
         <translation>Nepovedlo se načíst plugin!

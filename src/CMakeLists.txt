@@ -254,22 +254,30 @@ if(MSVC)
 endif()
 
 # Translations: "cmake --build build --target update_translations" runs lupdate,
-# "release_translations_in_tree" regenerates the .qm files next to the
-# sources. The program loads them at run time from ../languages/ (relative to
+# "release_translations_in_tree" regenerates the .qm files in the language/
+# folder of the source tree. The program loads them at run time from ../languages/ (relative to
 # the folder with the executable), see install() below.
 if(TARGET Qt6::lrelease)
     qt_add_translations(skytechx_nova
         TS_FILES
-            ${PROJECT_SOURCE_DIR}/english.ts
-            ${PROJECT_SOURCE_DIR}/cesky.ts
-            ${PROJECT_SOURCE_DIR}/slovensky.ts
+            ${PROJECT_SOURCE_DIR}/language/english.ts
+            ${PROJECT_SOURCE_DIR}/language/cesky.ts
+            ${PROJECT_SOURCE_DIR}/language/slovensky.ts
         QM_FILES_OUTPUT_VARIABLE SKYTECH_QM_FILES
         LUPDATE_OPTIONS -locations relative
         NO_GENERATE_PLURALS_TS_FILE)
     add_custom_target(release_translations_in_tree
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SKYTECH_QM_FILES} ${PROJECT_SOURCE_DIR}
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SKYTECH_QM_FILES} ${PROJECT_SOURCE_DIR}/language
         DEPENDS release_translations
         COMMENT "Copying .qm files into the source tree")
+    # Compile the translations on every build and copy them into
+    # <build>/languages so the program can be run straight from the build dir.
+    add_custom_target(copy_translations_to_build ALL
+        COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/languages
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different ${SKYTECH_QM_FILES} ${CMAKE_BINARY_DIR}/languages
+        COMMENT "Copying .qm files into ${CMAKE_BINARY_DIR}/languages")
+    add_dependencies(copy_translations_to_build release_translations)
+    add_dependencies(skytechx_nova copy_translations_to_build)
 endif()
 
 # Optional: deploy Qt runtime next to the executable (Windows)
@@ -297,7 +305,7 @@ endif()
 
 install(TARGETS skytechx_nova RUNTIME DESTINATION bin)
 install(FILES
-    ${PROJECT_SOURCE_DIR}/english.qm
-    ${PROJECT_SOURCE_DIR}/cesky.qm
-    ${PROJECT_SOURCE_DIR}/slovensky.qm
+    ${PROJECT_SOURCE_DIR}/language/english.qm
+    ${PROJECT_SOURCE_DIR}/language/cesky.qm
+    ${PROJECT_SOURCE_DIR}/language/slovensky.qm
     DESTINATION languages)

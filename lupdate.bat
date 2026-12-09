@@ -1,6 +1,6 @@
 @echo off
-rem Updates translation sources (english.ts, cesky.ts, slovensky.ts) and compiles them into the
-rem embedded .qm files. Uses the CMake targets so that only sources that are part
+rem Updates translation sources (language\english.ts, language\cesky.ts, language\slovensky.ts)
+rem and compiles them into the .qm files in language\. Uses the CMake targets so that only sources that are part
 rem of the build are scanned. Obsolete translations are kept in the .ts files.
 rem
 rem   lupdate.bat [build-dir]      (default: build)
