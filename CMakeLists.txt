@@ -33,12 +33,12 @@ find_package(OpenMP REQUIRED COMPONENTS CXX)
 
 qt_standard_project_setup()
 
-# Source layout: src/ (*.cpp), include/ (*.h), ui/ (Qt Designer forms).
+# Source layout: src/skytechx/ (*.cpp), include/skytechx/ (*.h), ui/ (Qt Designer forms).
 # Bundled libraries keep their own folders. Every folder has its own
-# CMakeLists.txt; src/ defines the skytechx_nova target and the others add
-# their files to it, so src must come first.
-add_subdirectory(src)
-add_subdirectory(include)
+# CMakeLists.txt; src/skytechx/ defines the skytechx_nova target and the others add
+# their files to it, so src/skytechx must come first.
+add_subdirectory(src/skytechx)
+add_subdirectory(include/skytechx)
 add_subdirectory(ui)
 add_subdirectory(core)
 add_subdirectory(de404)

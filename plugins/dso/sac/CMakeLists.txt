@@ -12,5 +12,5 @@ set_target_properties(sac_plugin PROPERTIES
     DEBUG_POSTFIX d
     AUTOMOC ON)
 
-target_include_directories(sac_plugin PRIVATE ${PROJECT_SOURCE_DIR}/include)
+target_include_directories(sac_plugin PRIVATE ${PROJECT_SOURCE_DIR}/include/skytechx)
 target_link_libraries(sac_plugin PRIVATE Qt6::Core)

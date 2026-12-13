@@ -1,6 +1,6 @@
 # SkytechX Nova - main application target (skytechx_nova)
 #
-# Defines the executable with the application sources in src/. The other
+# Defines the executable with the application sources in src/skytechx/. The other
 # folders (include, ui, core, de404, ...) add their files to this target from
 # their own CMakeLists.txt, see the top-level CMakeLists.txt.
 
@@ -214,11 +214,11 @@ set(SKYTECH_SOURCES
 
 qt_add_executable(skytechx_nova WIN32
     ${SKYTECH_SOURCES}
-    ../resource.qrc
+    ${PROJECT_SOURCE_DIR}/resource.qrc
 )
 
 if(WIN32)
-    target_sources(skytechx_nova PRIVATE ../skytech_rc.rc)
+    target_sources(skytechx_nova PRIVATE ${PROJECT_SOURCE_DIR}/skytech_rc.rc)
 endif()
 
 set_target_properties(skytechx_nova PROPERTIES
