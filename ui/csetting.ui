@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1109</width>
-    <height>737</height>
+    <height>740</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -17,13 +17,13 @@
    <item>
     <widget class="QTabWidget" name="tabWidget">
      <property name="tabPosition">
-      <enum>QTabWidget::North</enum>
+      <enum>QTabWidget::TabPosition::North</enum>
      </property>
      <property name="tabShape">
-      <enum>QTabWidget::Rounded</enum>
+      <enum>QTabWidget::TabShape::Rounded</enum>
      </property>
      <property name="currentIndex">
-      <number>1</number>
+      <number>6</number>
      </property>
      <property name="documentMode">
       <bool>false</bool>
@@ -31,7 +31,7 @@
      <property name="movable">
       <bool>false</bool>
      </property>
-     <widget class="QWidget" name="tab">
+     <widget class="QWidget" name="tabMapProfile">
       <attribute name="title">
        <string>Map profile</string>
       </attribute>
@@ -44,7 +44,6 @@
             <widget class="QLabel" name="label_29">
              <property name="font">
               <font>
-               <weight>75</weight>
                <bold>true</bold>
               </font>
              </property>
@@ -52,7 +51,7 @@
               <string>Current map profile:</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -72,7 +71,7 @@
              <item>
               <widget class="QListView" name="listView">
                <property name="editTriggers">
-                <set>QAbstractItemView::NoEditTriggers</set>
+                <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
                </property>
                <property name="alternatingRowColors">
                 <bool>true</bool>
@@ -114,7 +113,7 @@
              <item>
               <spacer name="verticalSpacer">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -139,7 +138,7 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_2">
+     <widget class="QWidget" name="tabMap">
       <attribute name="title">
        <string>Map</string>
       </attribute>
@@ -177,10 +176,10 @@
             <bool>false</bool>
            </property>
            <property name="frameShape">
-            <enum>QFrame::StyledPanel</enum>
+            <enum>QFrame::Shape::StyledPanel</enum>
            </property>
            <property name="currentIndex">
-            <number>16</number>
+            <number>10</number>
            </property>
            <widget class="QWidget" name="stackedWidget_2Page1">
             <layout class="QVBoxLayout" name="verticalLayout_18">
@@ -238,10 +237,10 @@
                   </size>
                  </property>
                  <property name="frameShape">
-                  <enum>QFrame::Box</enum>
+                  <enum>QFrame::Shape::Box</enum>
                  </property>
                  <property name="frameShadow">
-                  <enum>QFrame::Raised</enum>
+                  <enum>QFrame::Shadow::Raised</enum>
                  </property>
                 </widget>
                </item>
@@ -328,10 +327,10 @@
                <item row="16" column="0">
                 <spacer name="verticalSpacer_13">
                  <property name="orientation">
-                  <enum>Qt::Vertical</enum>
+                  <enum>Qt::Orientation::Vertical</enum>
                  </property>
                  <property name="sizeType">
-                  <enum>QSizePolicy::Fixed</enum>
+                  <enum>QSizePolicy::Policy::Fixed</enum>
                  </property>
                  <property name="sizeHint" stdset="0">
                   <size>
@@ -434,7 +433,7 @@
                <item row="21" column="6">
                 <spacer name="horizontalSpacer_6">
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                  <property name="sizeHint" stdset="0">
                   <size>
@@ -494,7 +493,7 @@
                <item row="17" column="0" colspan="7">
                 <widget class="Line" name="line_4">
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                 </widget>
                </item>
@@ -565,7 +564,7 @@
                <item row="26" column="0">
                 <spacer name="verticalSpacer_4">
                  <property name="orientation">
-                  <enum>Qt::Vertical</enum>
+                  <enum>Qt::Orientation::Vertical</enum>
                  </property>
                  <property name="sizeHint" stdset="0">
                   <size>
@@ -612,7 +611,7 @@
                     <string>From FOV</string>
                    </property>
                    <property name="alignment">
-                    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
                    </property>
                   </widget>
                  </item>
@@ -626,7 +625,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -639,7 +638,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -668,7 +667,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -681,7 +680,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -710,7 +709,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -723,7 +722,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -752,7 +751,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -765,7 +764,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -794,7 +793,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -807,7 +806,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -836,7 +835,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -849,7 +848,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -878,7 +877,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -891,7 +890,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -920,7 +919,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -933,7 +932,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -962,7 +961,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -975,7 +974,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1004,7 +1003,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1017,7 +1016,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1043,7 +1042,7 @@
                  <item row="10" column="1">
                   <spacer name="verticalSpacer_5">
                    <property name="orientation">
-                    <enum>Qt::Vertical</enum>
+                    <enum>Qt::Orientation::Vertical</enum>
                    </property>
                    <property name="sizeHint" stdset="0">
                     <size>
@@ -1075,13 +1074,13 @@
                  <item>
                   <widget class="QTreeView" name="treeView_2">
                    <property name="editTriggers">
-                    <set>QAbstractItemView::NoEditTriggers</set>
+                    <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
                    </property>
                    <property name="alternatingRowColors">
                     <bool>true</bool>
                    </property>
                    <property name="selectionBehavior">
-                    <enum>QAbstractItemView::SelectItems</enum>
+                    <enum>QAbstractItemView::SelectionBehavior::SelectItems</enum>
                    </property>
                   </widget>
                  </item>
@@ -1207,7 +1206,7 @@
                          <string/>
                         </property>
                         <property name="icon">
-                         <iconset resource="resource.qrc">
+                         <iconset>
                           <normaloff>:/res/ico_reset_all.png</normaloff>:/res/ico_reset_all.png</iconset>
                         </property>
                        </widget>
@@ -1224,7 +1223,7 @@
                     <item>
                      <spacer name="verticalSpacer_10">
                       <property name="orientation">
-                       <enum>Qt::Vertical</enum>
+                       <enum>Qt::Orientation::Vertical</enum>
                       </property>
                       <property name="sizeHint" stdset="0">
                        <size>
@@ -1260,7 +1259,7 @@
                    <item>
                     <spacer name="horizontalSpacer_16">
                      <property name="orientation">
-                      <enum>Qt::Horizontal</enum>
+                      <enum>Qt::Orientation::Horizontal</enum>
                      </property>
                      <property name="sizeHint" stdset="0">
                       <size>
@@ -1277,7 +1276,7 @@
                <item row="3" column="0">
                 <widget class="Line" name="line_8">
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                 </widget>
                </item>
@@ -1295,7 +1294,7 @@
                        <string>With shape show from FOV</string>
                       </property>
                       <property name="alignment">
-                       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                       </property>
                      </widget>
                     </item>
@@ -1324,7 +1323,7 @@
                        <string>Other from FOV</string>
                       </property>
                       <property name="alignment">
-                       <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                       <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
                       </property>
                      </widget>
                     </item>
@@ -1402,7 +1401,7 @@
                     <string>From FOV</string>
                    </property>
                    <property name="alignment">
-                    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+                    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
                    </property>
                   </widget>
                  </item>
@@ -1416,7 +1415,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1429,7 +1428,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1458,7 +1457,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1471,7 +1470,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1500,7 +1499,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1513,7 +1512,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1542,7 +1541,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1555,7 +1554,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1584,7 +1583,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1597,7 +1596,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1626,7 +1625,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1639,7 +1638,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1668,7 +1667,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1681,7 +1680,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1710,7 +1709,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1723,7 +1722,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1752,7 +1751,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1765,7 +1764,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1794,7 +1793,7 @@
                     <bool>true</bool>
                    </property>
                    <property name="buttonSymbols">
-                    <enum>QAbstractSpinBox::NoButtons</enum>
+                    <enum>QAbstractSpinBox::ButtonSymbols::NoButtons</enum>
                    </property>
                    <property name="decimals">
                     <number>1</number>
@@ -1807,7 +1806,7 @@
                     <number>250</number>
                    </property>
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                   </widget>
                  </item>
@@ -1837,7 +1836,7 @@
              <item>
               <spacer name="verticalSpacer_6">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -1854,7 +1853,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_2">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox">
@@ -1950,7 +1949,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_3">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="1" column="0">
                 <widget class="QLabel" name="label_16">
@@ -2153,7 +2152,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_4">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="1" column="0">
                 <widget class="QLabel" name="label_14">
@@ -2194,10 +2193,10 @@
                   <number>255</number>
                  </property>
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                  <property name="tickPosition">
-                  <enum>QSlider::TicksAbove</enum>
+                  <enum>QSlider::TickPosition::TicksAbove</enum>
                  </property>
                 </widget>
                </item>
@@ -2252,7 +2251,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_5">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QCheckBox" name="checkBox_4">
@@ -2292,10 +2291,10 @@
                     </size>
                    </property>
                    <property name="frameShape">
-                    <enum>QFrame::StyledPanel</enum>
+                    <enum>QFrame::Shape::StyledPanel</enum>
                    </property>
                    <property name="frameShadow">
-                    <enum>QFrame::Sunken</enum>
+                    <enum>QFrame::Shadow::Sunken</enum>
                    </property>
                   </widget>
                  </item>
@@ -2335,7 +2334,7 @@
              <item>
               <widget class="QTabWidget" name="tabWidget_3">
                <property name="currentIndex">
-                <number>0</number>
+                <number>3</number>
                </property>
                <widget class="QWidget" name="tab_12">
                 <attribute name="title">
@@ -2508,10 +2507,10 @@
                            <number>255</number>
                           </property>
                           <property name="orientation">
-                           <enum>Qt::Horizontal</enum>
+                           <enum>Qt::Orientation::Horizontal</enum>
                           </property>
                           <property name="tickPosition">
-                           <enum>QSlider::TicksAbove</enum>
+                           <enum>QSlider::TickPosition::TicksAbove</enum>
                           </property>
                          </widget>
                         </item>
@@ -2566,7 +2565,7 @@
                         <item>
                          <spacer name="verticalSpacer_16">
                           <property name="orientation">
-                           <enum>Qt::Vertical</enum>
+                           <enum>Qt::Orientation::Vertical</enum>
                           </property>
                           <property name="sizeHint" stdset="0">
                            <size>
@@ -2624,7 +2623,7 @@
                         <item>
                          <spacer name="horizontalSpacer_10">
                           <property name="orientation">
-                           <enum>Qt::Horizontal</enum>
+                           <enum>Qt::Orientation::Horizontal</enum>
                           </property>
                           <property name="sizeHint" stdset="0">
                            <size>
@@ -2639,7 +2638,7 @@
                       <item>
                        <spacer name="verticalSpacer_12">
                         <property name="orientation">
-                         <enum>Qt::Vertical</enum>
+                         <enum>Qt::Orientation::Vertical</enum>
                         </property>
                         <property name="sizeHint" stdset="0">
                          <size>
@@ -2683,7 +2682,7 @@
                         <item>
                          <spacer name="verticalSpacer_15">
                           <property name="orientation">
-                           <enum>Qt::Vertical</enum>
+                           <enum>Qt::Orientation::Vertical</enum>
                           </property>
                           <property name="sizeHint" stdset="0">
                            <size>
@@ -2703,7 +2702,7 @@
                  <item>
                   <spacer name="verticalSpacer_11">
                    <property name="orientation">
-                    <enum>Qt::Vertical</enum>
+                    <enum>Qt::Orientation::Vertical</enum>
                    </property>
                    <property name="sizeHint" stdset="0">
                     <size>
@@ -2775,10 +2774,10 @@
                       <number>255</number>
                      </property>
                      <property name="orientation">
-                      <enum>Qt::Horizontal</enum>
+                      <enum>Qt::Orientation::Horizontal</enum>
                      </property>
                      <property name="tickPosition">
-                      <enum>QSlider::TicksAbove</enum>
+                      <enum>QSlider::TickPosition::TicksAbove</enum>
                      </property>
                     </widget>
                    </item>
@@ -2930,7 +2929,7 @@
                  <item>
                   <layout class="QFormLayout" name="formLayout_8">
                    <property name="fieldGrowthPolicy">
-                    <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                    <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                    </property>
                    <item row="0" column="0">
                     <widget class="QLabel" name="label_41">
@@ -3174,7 +3173,7 @@
                         <item>
                          <widget class="Line" name="line_7">
                           <property name="orientation">
-                           <enum>Qt::Horizontal</enum>
+                           <enum>Qt::Orientation::Horizontal</enum>
                           </property>
                          </widget>
                         </item>
@@ -3203,7 +3202,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_13">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QCheckBox" name="checkBox_6">
@@ -3261,10 +3260,10 @@
                   <number>50</number>
                  </property>
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                  <property name="tickPosition">
-                  <enum>QSlider::TicksAbove</enum>
+                  <enum>QSlider::TickPosition::TicksAbove</enum>
                  </property>
                 </widget>
                </item>
@@ -3289,13 +3288,13 @@
                   </size>
                  </property>
                  <property name="frameShape">
-                  <enum>QFrame::StyledPanel</enum>
+                  <enum>QFrame::Shape::StyledPanel</enum>
                  </property>
                  <property name="text">
                   <string>TextLabel</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignCenter</set>
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
                  </property>
                 </widget>
                </item>
@@ -3327,10 +3326,10 @@
                   <number>50</number>
                  </property>
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                  <property name="tickPosition">
-                  <enum>QSlider::TicksAbove</enum>
+                  <enum>QSlider::TickPosition::TicksAbove</enum>
                  </property>
                 </widget>
                </item>
@@ -3355,13 +3354,13 @@
                   </size>
                  </property>
                  <property name="frameShape">
-                  <enum>QFrame::StyledPanel</enum>
+                  <enum>QFrame::Shape::StyledPanel</enum>
                  </property>
                  <property name="text">
                   <string>TextLabel</string>
                  </property>
                  <property name="alignment">
-                  <set>Qt::AlignCenter</set>
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
                  </property>
                 </widget>
                </item>
@@ -3393,10 +3392,10 @@
                   <number>50</number>
                  </property>
                  <property name="orientation">
-                  <enum>Qt::Horizontal</enum>
+                  <enum>Qt::Orientation::Horizontal</enum>
                  </property>
                  <property name="tickPosition">
-                  <enum>QSlider::TicksAbove</enum>
+                  <enum>QSlider::TickPosition::TicksAbove</enum>
                  </property>
                 </widget>
                </item>
@@ -3421,7 +3420,7 @@
                   </size>
                  </property>
                  <property name="frameShape">
-                  <enum>QFrame::StyledPanel</enum>
+                  <enum>QFrame::Shape::StyledPanel</enum>
                  </property>
                  <property name="text">
                   <string>TextLabel</string>
@@ -3475,7 +3474,7 @@
                     <item row="1" column="1">
                      <spacer name="horizontalSpacer_11">
                       <property name="orientation">
-                       <enum>Qt::Horizontal</enum>
+                       <enum>Qt::Orientation::Horizontal</enum>
                       </property>
                       <property name="sizeHint" stdset="0">
                        <size>
@@ -3517,7 +3516,7 @@
                       <item>
                        <spacer name="horizontalSpacer_12">
                         <property name="orientation">
-                         <enum>Qt::Horizontal</enum>
+                         <enum>Qt::Orientation::Horizontal</enum>
                         </property>
                         <property name="sizeHint" stdset="0">
                          <size>
@@ -3561,7 +3560,7 @@
                       <item>
                        <spacer name="horizontalSpacer_13">
                         <property name="orientation">
-                         <enum>Qt::Horizontal</enum>
+                         <enum>Qt::Orientation::Horizontal</enum>
                         </property>
                         <property name="sizeHint" stdset="0">
                          <size>
@@ -3625,7 +3624,7 @@
                 <item>
                  <spacer name="horizontalSpacer_14">
                   <property name="orientation">
-                   <enum>Qt::Horizontal</enum>
+                   <enum>Qt::Orientation::Horizontal</enum>
                   </property>
                   <property name="sizeHint" stdset="0">
                    <size>
@@ -3641,7 +3640,7 @@
              <item>
               <spacer name="verticalSpacer_7">
                <property name="orientation">
-                <enum>Qt::Vertical</enum>
+                <enum>Qt::Orientation::Vertical</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -3658,7 +3657,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_15">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_10">
@@ -3869,7 +3868,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_17">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_23">
@@ -3993,7 +3992,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_19">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_27">
@@ -4111,7 +4110,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_18">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_25">
@@ -4229,7 +4228,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_24">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_41">
@@ -4347,7 +4346,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_36">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_53">
@@ -4465,7 +4464,7 @@
              <item>
               <layout class="QFormLayout" name="formLayout_39">
                <property name="fieldGrowthPolicy">
-                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
                </property>
                <item row="0" column="0">
                 <widget class="QGroupBox" name="groupBox_58">
@@ -4603,7 +4602,7 @@
                     <item>
                      <spacer name="verticalSpacer_14">
                       <property name="orientation">
-                       <enum>Qt::Vertical</enum>
+                       <enum>Qt::Orientation::Vertical</enum>
                       </property>
                       <property name="sizeHint" stdset="0">
                        <size>
@@ -4628,7 +4627,7 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_4">
+     <widget class="QWidget" name="tabAutosave">
       <attribute name="title">
        <string>Autosave</string>
       </attribute>
@@ -4705,7 +4704,7 @@
               <item>
                <spacer name="horizontalSpacer">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -4720,7 +4719,7 @@
             <item>
              <spacer name="verticalSpacer_2">
               <property name="orientation">
-               <enum>Qt::Vertical</enum>
+               <enum>Qt::Orientation::Vertical</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -4737,7 +4736,7 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_6">
+     <widget class="QWidget" name="tabOther">
       <attribute name="title">
        <string>Other</string>
       </attribute>
@@ -4818,10 +4817,10 @@
                       <number>10</number>
                      </property>
                      <property name="orientation">
-                      <enum>Qt::Horizontal</enum>
+                      <enum>Qt::Orientation::Horizontal</enum>
                      </property>
                      <property name="tickPosition">
-                      <enum>QSlider::TicksBelow</enum>
+                      <enum>QSlider::TickPosition::TicksBelow</enum>
                      </property>
                     </widget>
                    </item>
@@ -4838,7 +4837,7 @@
                    <item row="7" column="0">
                     <spacer name="verticalSpacer_20">
                      <property name="orientation">
-                      <enum>Qt::Vertical</enum>
+                      <enum>Qt::Orientation::Vertical</enum>
                      </property>
                      <property name="sizeHint" stdset="0">
                       <size>
@@ -4917,7 +4916,7 @@
                    <item row="5" column="0">
                     <spacer name="verticalSpacer_21">
                      <property name="orientation">
-                      <enum>Qt::Vertical</enum>
+                      <enum>Qt::Orientation::Vertical</enum>
                      </property>
                      <property name="sizeHint" stdset="0">
                       <size>
@@ -4949,7 +4948,7 @@
               <item>
                <spacer name="horizontalSpacer_25">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -4962,7 +4961,7 @@
               <item>
                <spacer name="horizontalSpacer_24">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -5042,7 +5041,7 @@
                    <item>
                     <spacer name="verticalSpacer_9">
                      <property name="orientation">
-                      <enum>Qt::Vertical</enum>
+                      <enum>Qt::Orientation::Vertical</enum>
                      </property>
                      <property name="sizeHint" stdset="0">
                       <size>
@@ -5092,7 +5091,7 @@
                  <item>
                   <spacer name="horizontalSpacer_18">
                    <property name="orientation">
-                    <enum>Qt::Horizontal</enum>
+                    <enum>Qt::Orientation::Horizontal</enum>
                    </property>
                    <property name="sizeHint" stdset="0">
                     <size>
@@ -5114,7 +5113,7 @@
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_19">
+     <widget class="QWidget" name="tabEphemeris">
       <attribute name="title">
        <string>Ephemeris</string>
       </attribute>
@@ -5167,7 +5166,7 @@
               <item>
                <spacer name="horizontalSpacer_23">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -5182,7 +5181,7 @@
             <item>
              <widget class="Line" name="line_6">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
              </widget>
             </item>
@@ -5200,7 +5199,7 @@ then PLAN404 or VSOP87 is used</string>
          <item row="2" column="2">
           <spacer name="horizontalSpacer_22">
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
            <property name="sizeHint" stdset="0">
             <size>
@@ -5213,7 +5212,7 @@ then PLAN404 or VSOP87 is used</string>
          <item row="4" column="0">
           <spacer name="verticalSpacer_19">
            <property name="orientation">
-            <enum>Qt::Vertical</enum>
+            <enum>Qt::Orientation::Vertical</enum>
            </property>
            <property name="sizeHint" stdset="0">
             <size>
@@ -5277,7 +5276,7 @@ then PLAN404 or VSOP87 is used</string>
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_16">
+     <widget class="QWidget" name="tabGamepad">
       <attribute name="title">
        <string>Gamepad</string>
       </attribute>
@@ -5306,7 +5305,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <spacer name="horizontalSpacer_8">
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
@@ -5382,7 +5381,7 @@ then PLAN404 or VSOP87 is used</string>
            <item row="1" column="3">
             <spacer name="horizontalSpacer_9">
              <property name="orientation">
-              <enum>Qt::Horizontal</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
@@ -5410,7 +5409,7 @@ then PLAN404 or VSOP87 is used</string>
          <item>
           <widget class="Line" name="line_2">
            <property name="orientation">
-            <enum>Qt::Horizontal</enum>
+            <enum>Qt::Orientation::Horizontal</enum>
            </property>
           </widget>
          </item>
@@ -5443,7 +5442,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Move map down</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5459,7 +5458,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Less DSO</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5469,7 +5468,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>More DSO</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5488,7 +5487,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Less stars</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5498,7 +5497,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>More stars</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5508,7 +5507,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Move map right</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5533,7 +5532,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Zoom in</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5555,7 +5554,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Move map left</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5568,7 +5567,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Zoom out</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5581,7 +5580,7 @@ then PLAN404 or VSOP87 is used</string>
               <string>Move map up</string>
              </property>
              <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
             </widget>
            </item>
@@ -5623,7 +5622,7 @@ then PLAN404 or VSOP87 is used</string>
        <item>
         <spacer name="verticalSpacer_8">
          <property name="orientation">
-          <enum>Qt::Vertical</enum>
+          <enum>Qt::Orientation::Vertical</enum>
          </property>
          <property name="sizeHint" stdset="0">
           <size>
@@ -5635,13 +5634,13 @@ then PLAN404 or VSOP87 is used</string>
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_20">
+     <widget class="QWidget" name="tabTelescope">
       <attribute name="title">
        <string>Telescope</string>
       </attribute>
       <layout class="QVBoxLayout" name="verticalLayout_109">
        <item>
-        <widget class="QGroupBox" name="groupBox_34">
+        <widget class="QGroupBox" name="telescopeGroupBox">
          <property name="title">
           <string>Telescope control</string>
          </property>
@@ -5649,49 +5648,49 @@ then PLAN404 or VSOP87 is used</string>
           <item>
            <layout class="QFormLayout" name="formLayout_20">
             <item row="0" column="0">
-             <widget class="QCheckBox" name="checkBox_14">
+             <widget class="QCheckBox" name="parkBeforeDisconnectCheckBox">
               <property name="text">
                <string>Park the telescope before disconnection</string>
               </property>
              </widget>
             </item>
             <item row="1" column="0">
-             <widget class="QLabel" name="label_123">
+             <widget class="QLabel" name="minimumSpeedLbl">
               <property name="text">
                <string>Minimum speed</string>
               </property>
              </widget>
             </item>
             <item row="2" column="0">
-             <widget class="QLineEdit" name="lineEdit_6">
+             <widget class="QLineEdit" name="minimumTelescopeSpeedEdit">
               <property name="toolTip">
                <string>In percent or deg/s eg. 10%  or 0.2 </string>
               </property>
              </widget>
             </item>
             <item row="3" column="0">
-             <widget class="QLabel" name="label_124">
+             <widget class="QLabel" name="mediumSpeedLbl">
               <property name="text">
                <string>Medium speed</string>
               </property>
              </widget>
             </item>
             <item row="4" column="0">
-             <widget class="QLineEdit" name="lineEdit_7">
+             <widget class="QLineEdit" name="mediumTelescopeSpeedEdit">
               <property name="toolTip">
                <string>In percent or deg/s eg. 10%  or 0.2 </string>
               </property>
              </widget>
             </item>
             <item row="5" column="0">
-             <widget class="QLabel" name="label_125">
+             <widget class="QLabel" name="maximumSpeedLbl">
               <property name="text">
                <string>Maximum speed</string>
               </property>
              </widget>
             </item>
             <item row="6" column="0">
-             <widget class="QLineEdit" name="lineEdit_8">
+             <widget class="QLineEdit" name="maximumTelescopeSpeedEdit">
               <property name="toolTip">
                <string>In percent or deg/s eg. 10%  or 0.2 </string>
               </property>
@@ -5700,7 +5699,7 @@ then PLAN404 or VSOP87 is used</string>
             <item row="7" column="0">
              <spacer name="verticalSpacer_18">
               <property name="orientation">
-               <enum>Qt::Vertical</enum>
+               <enum>Qt::Orientation::Vertical</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -5717,7 +5716,7 @@ then PLAN404 or VSOP87 is used</string>
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_7">
+     <widget class="QWidget" name="tabOnlineData">
       <attribute name="title">
        <string>Online data</string>
       </attribute>
@@ -5725,13 +5724,13 @@ then PLAN404 or VSOP87 is used</string>
        <item>
         <widget class="QTabWidget" name="tabWidget_2">
          <property name="tabShape">
-          <enum>QTabWidget::Rounded</enum>
+          <enum>QTabWidget::TabShape::Rounded</enum>
          </property>
          <property name="currentIndex">
           <number>0</number>
          </property>
          <property name="elideMode">
-          <enum>Qt::ElideNone</enum>
+          <enum>Qt::TextElideMode::ElideNone</enum>
          </property>
          <property name="usesScrollButtons">
           <bool>true</bool>
@@ -5747,7 +5746,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <widget class="QTreeWidget" name="treeWidgetComet">
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="alternatingRowColors">
               <bool>true</bool>
@@ -5771,7 +5770,7 @@ then PLAN404 or VSOP87 is used</string>
              <item>
               <spacer name="horizontalSpacer_3">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -5793,7 +5792,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <widget class="QTreeWidget" name="treeWidgetAsteroids">
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="alternatingRowColors">
               <bool>true</bool>
@@ -5817,7 +5816,7 @@ then PLAN404 or VSOP87 is used</string>
              <item>
               <spacer name="horizontalSpacer_2">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -5846,7 +5845,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <widget class="QTreeWidget" name="treeWidgetDSS">
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="alternatingRowColors">
               <bool>true</bool>
@@ -5870,7 +5869,7 @@ then PLAN404 or VSOP87 is used</string>
              <item>
               <spacer name="horizontalSpacer_4">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -5892,7 +5891,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <widget class="QTreeWidget" name="treeWidgetSun">
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="alternatingRowColors">
               <bool>true</bool>
@@ -5916,7 +5915,7 @@ then PLAN404 or VSOP87 is used</string>
              <item>
               <spacer name="horizontalSpacer_5">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -5938,7 +5937,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <widget class="QTreeWidget" name="treeWidgetSat">
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="alternatingRowColors">
               <bool>true</bool>
@@ -5962,7 +5961,7 @@ then PLAN404 or VSOP87 is used</string>
              <item>
               <spacer name="horizontalSpacer_17">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -5984,7 +5983,7 @@ then PLAN404 or VSOP87 is used</string>
            <item>
             <widget class="QTreeWidget" name="treeWidgetHiPS">
              <property name="contextMenuPolicy">
-              <enum>Qt::CustomContextMenu</enum>
+              <enum>Qt::ContextMenuPolicy::CustomContextMenu</enum>
              </property>
              <property name="alternatingRowColors">
               <bool>true</bool>
@@ -6008,7 +6007,7 @@ then PLAN404 or VSOP87 is used</string>
              <item>
               <spacer name="horizontalSpacer_26">
                <property name="orientation">
-                <enum>Qt::Horizontal</enum>
+                <enum>Qt::Orientation::Horizontal</enum>
                </property>
                <property name="sizeHint" stdset="0">
                 <size>
@@ -6026,7 +6025,7 @@ then PLAN404 or VSOP87 is used</string>
        </item>
       </layout>
      </widget>
-     <widget class="QWidget" name="tab_18">
+     <widget class="QWidget" name="tabServer">
       <attribute name="title">
        <string>Server</string>
       </attribute>
@@ -6062,7 +6061,6 @@ then PLAN404 or VSOP87 is used</string>
                <widget class="QLabel" name="label_server_state">
                 <property name="font">
                  <font>
-                  <weight>75</weight>
                   <bold>true</bold>
                  </font>
                 </property>
@@ -6074,7 +6072,7 @@ then PLAN404 or VSOP87 is used</string>
               <item>
                <spacer name="horizontalSpacer_21">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -6108,7 +6106,7 @@ then PLAN404 or VSOP87 is used</string>
               <item>
                <spacer name="horizontalSpacer_7">
                 <property name="orientation">
-                 <enum>Qt::Horizontal</enum>
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                 <property name="sizeHint" stdset="0">
                  <size>
@@ -6141,7 +6139,7 @@ then PLAN404 or VSOP87 is used</string>
             <item>
              <spacer name="horizontalSpacer_19">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -6156,7 +6154,7 @@ then PLAN404 or VSOP87 is used</string>
           <item>
            <widget class="Line" name="line_5">
             <property name="orientation">
-             <enum>Qt::Horizontal</enum>
+             <enum>Qt::Orientation::Horizontal</enum>
             </property>
            </widget>
           </item>
@@ -6179,7 +6177,7 @@ then PLAN404 or VSOP87 is used</string>
             <item>
              <spacer name="horizontalSpacer_20">
               <property name="orientation">
-               <enum>Qt::Horizontal</enum>
+               <enum>Qt::Orientation::Horizontal</enum>
               </property>
               <property name="sizeHint" stdset="0">
                <size>
@@ -6194,7 +6192,7 @@ then PLAN404 or VSOP87 is used</string>
           <item>
            <spacer name="verticalSpacer_17">
             <property name="orientation">
-             <enum>Qt::Vertical</enum>
+             <enum>Qt::Orientation::Vertical</enum>
             </property>
             <property name="sizeHint" stdset="0">
              <size>
@@ -6216,7 +6214,7 @@ then PLAN404 or VSOP87 is used</string>
      <item>
       <spacer name="horizontalSpacer_15">
        <property name="orientation">
-        <enum>Qt::Horizontal</enum>
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
        <property name="sizeHint" stdset="0">
         <size>

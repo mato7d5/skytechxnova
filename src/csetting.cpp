@@ -150,9 +150,9 @@ CSetting::CSetting(QWidget *parent, int tab) :
     ui->spinBox_server_port->setValue(setting.value("server_port", SK_SERVER_DEFAULT_PORT).toInt());
 
     // telescope
-    ui->lineEdit_6->setText(g_tpSpeed[0]);
-    ui->lineEdit_7->setText(g_tpSpeed[1]);
-    ui->lineEdit_8->setText(g_tpSpeed[2]);
+    ui->minimumTelescopeSpeedEdit->setText(g_tpSpeed[0]);
+    ui->mediumTelescopeSpeedEdit->setText(g_tpSpeed[1]);
+    ui->maximumTelescopeSpeedEdit->setText(g_tpSpeed[2]);
 
     // toolbar
     int tbIconSize = setting.value("toolbar_icon_size", 24).toInt();
@@ -175,7 +175,7 @@ CSetting::CSetting(QWidget *parent, int tab) :
     //int size = set.value("toolbar_icon_size", 24).toInt();
 
     ui->checkBox_13->setChecked(bAlternativeMouse);
-    ui->checkBox_14->setChecked(bParkTelescope);
+    ui->parkBeforeDisconnectCheckBox->setChecked(bParkTelescope);
 
     ui->checkBox_21->setChecked(setting.value("sound_enable", false).toBool());
     ui->horizontalSlider_17->setRange(0, 100);
@@ -1168,9 +1168,9 @@ void CSetting::apply()
     g_skSet.map.smartLabels = ui->checkBox_18->isChecked();
 
     // telescope
-    g_tpSpeed[0] = ui->lineEdit_6->text().replace(",", ".");
-    g_tpSpeed[1] = ui->lineEdit_7->text().replace(",", ".");
-    g_tpSpeed[2] = ui->lineEdit_8->text().replace(",", ".");
+    g_tpSpeed[0] = ui->minimumTelescopeSpeedEdit->text().replace(",", ".");
+    g_tpSpeed[1] = ui->mediumTelescopeSpeedEdit->text().replace(",", ".");
+    g_tpSpeed[2] = ui->maximumTelescopeSpeedEdit->text().replace(",", ".");
 
     // status bar
     QSettings set;
@@ -1281,7 +1281,7 @@ void CSetting::on_pushButton_clicked()
     g_showZoomBar = ui->checkBox_10->isChecked();
 
     bAlternativeMouse = ui->checkBox_13->isChecked();
-    bParkTelescope = ui->checkBox_14->isChecked();
+    bParkTelescope = ui->parkBeforeDisconnectCheckBox->isChecked();
 
     QSettings setting;
 
