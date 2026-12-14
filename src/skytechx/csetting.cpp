@@ -59,6 +59,8 @@ License text: COPYING (in the source tree),
 #include "hipsrenderer.h"
 #include "cplanetrenderer.h"
 
+#include "AppConfig.h"
+
 #include <QSettings>
 
 static int currentRow = 0;
@@ -86,6 +88,7 @@ CSetting::CSetting(QWidget *parent, int tab) :
     ui(new Ui::CSetting)
 {
     QSettings setting;
+    AppConfig& appConfig = AppConfig::GetInstance();
 
     ui->setupUi(this);
 
@@ -153,6 +156,13 @@ CSetting::CSetting(QWidget *parent, int tab) :
     ui->minimumTelescopeSpeedEdit->setText(g_tpSpeed[0]);
     ui->mediumTelescopeSpeedEdit->setText(g_tpSpeed[1]);
     ui->maximumTelescopeSpeedEdit->setText(g_tpSpeed[2]);
+
+    auto ascomRemoteServer = appConfig.GetValue(AppConfigName::AscomAlpacaRemoteServer).toString();
+    if (ascomRemoteServer.isEmpty())
+        ascomRemoteServer = "http://localhost";
+
+    ui->ascomRemoteServerEdit->setText(ascomRemoteServer);
+    ui->ascomRemoteServerPortSpinBox->setValue(appConfig.GetValue(AppConfigName::AscomAlpacaRemoteServerPort).toInt());
 
     // toolbar
     int tbIconSize = setting.value("toolbar_icon_size", 24).toInt();
@@ -843,6 +853,8 @@ void CSetting::fillAstComList(QTreeWidget* list, const QList<urlItem_t>& strList
 void CSetting::apply()
 //////////////////////
 {
+    auto& appConfig = AppConfig::GetInstance();
+
     g_skSet = set;
 
     applyGamepad();
@@ -1171,6 +1183,10 @@ void CSetting::apply()
     g_tpSpeed[0] = ui->minimumTelescopeSpeedEdit->text().replace(",", ".");
     g_tpSpeed[1] = ui->mediumTelescopeSpeedEdit->text().replace(",", ".");
     g_tpSpeed[2] = ui->maximumTelescopeSpeedEdit->text().replace(",", ".");
+
+    // ASCOM Settings
+    appConfig.SetValue(AppConfigName::AscomAlpacaRemoteServer, ui->ascomRemoteServerEdit->text());
+    appConfig.SetValue(AppConfigName::AscomAlpacaRemoteServerPort, ui->ascomRemoteServerPortSpinBox->value());
 
     // status bar
     QSettings set;

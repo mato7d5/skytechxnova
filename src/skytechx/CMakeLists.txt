@@ -210,8 +210,6 @@ set(SKYTECH_SOURCES
     shortcutdialog.cpp
 )
 
-
-
 qt_add_executable(skytechx_nova WIN32
     ${SKYTECH_SOURCES}
     ${PROJECT_SOURCE_DIR}/resource.qrc
