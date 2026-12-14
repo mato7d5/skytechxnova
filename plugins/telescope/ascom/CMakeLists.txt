@@ -1,2 +1,2 @@
 # ASCOM telescope plugins
-add_subdirectory(ascom6)
+add_subdirectory(alpaca)

@@ -38,9 +38,9 @@ License text: COPYING (in the source tree),
 #define TPI_CAN_SYNC             (1 << 1)
 #define TPI_CAN_ALT_AZM_ONLY     (1 << 2)
 
-class CTelePluginInterface : public QObject
-{
+class CTelePluginInterface : public QObject {
     Q_OBJECT
+
 public:
     virtual void init(void) = 0;
     virtual void stop(void) = 0;
@@ -75,6 +75,6 @@ public slots:
     //virtual void slotUpdate() = 0;
 };
 
-Q_DECLARE_INTERFACE(CTelePluginInterface, "Qt.Skytech.CTelePluginInterface")
+Q_DECLARE_INTERFACE(CTelePluginInterface, "Qt.SkytechXNova.CTelePluginInterface")
 
 #endif // C_TELE_PLUGIN_INTERFACE_H
