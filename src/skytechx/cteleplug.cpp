@@ -31,11 +31,78 @@ License text: COPYING (in the source tree),
 #include "mapobj.h"
 #include "soundmanager.h"
 
+#include <QNetworkDatagram>
+#include <QJsonObject>
+#include <QMutexLocker>
+#include <QTimer>
+
 extern bool bParkTelescope;
 
 CTelePluginInterface   *g_pTelePlugin = NULL;
 QPluginLoader          *tpLoader = NULL;
+/*
+CTelescopePlugin::CTelescopePlugin()
+    : udp_socket_(std::make_unique<QUdpSocket>())
+    , udp_socket_localhost_(std::make_unique<QUdpSocket>())
+{
 
+}
+
+int CTelescopePlugin::FindAlapacaTelescopes()
+{
+    alpaca_telescopes_.clear();
+    udp_socket_->close();
+    udp_socket_localhost_->close();
+    timer_.stop();
+
+    udp_socket_->bind(QHostAddress::Any, 32227);
+    udp_socket_localhost_->bind(QHostAddress::LocalHost, 32227);
+
+    connect(udp_socket_.get(), &QUdpSocket::readyRead, this, &CTelescopePlugin::readPendingDatagramsAny);
+    connect(udp_socket_localhost_.get(), &QUdpSocket::readyRead, this, &CTelescopePlugin::readPendingDatagramsLocalhost);
+
+    udp_socket_->writeDatagram("alapacadiscovery1", QHostAddress::Broadcast, 32227);
+    udp_socket_localhost_->writeDatagram("alapacadiscovery1", QHostAddress::LocalHost, 32227);
+    connect(&timer_, &QTimer::timeout, this, &CTelescopePlugin::onTimeout);
+}
+
+void CTelescopePlugin::readPendingDatagramsAny() {
+    while (udp_socket_->hasPendingDatagrams()) {
+        const QNetworkDatagram datagram = udp_socket_->receiveDatagram();
+        processDiscoveryDatagram(datagram);
+    }
+}
+
+void CTelescopePlugin::readPendingDatagramsLocalhost() {
+    while (udp_socket_localhost_->hasPendingDatagrams()) {
+        const QNetworkDatagram datagram = udp_socket_localhost_->receiveDatagram();
+        processDiscoveryDatagram(datagram);
+    }
+}
+
+void CTelescopePlugin::processDiscoveryDatagram(const QNetworkDatagram &datagram) {
+    QJsonParseError parse_error;
+    const QJsonDocument doc = QJsonDocument::fromJson(datagram.data(), &parse_error);
+
+    if (parse_error.error != QJsonParseError::NoError || !doc.isObject()) 
+        return;
+
+    const QJsonObject obj = doc.object();
+    const int port = obj.value("AlpacaPort").toInt(-1);
+
+    if (port == -1)
+        return;
+
+    const QHostAddress server = datagram.senderAddress();
+
+    {
+        QMutexLocker locker(&mutex_);
+        alpaca_telescopes_.append({server.toString(), port});
+    }
+}
+*/
+
+/*
 double tpGetTelePluginSpeed(const QString &value, QVector <double> list)
 {
     if (value.endsWith("%"))
@@ -198,3 +265,5 @@ void tpUnloadDriver(QWidget *parent)
     g_pTelePlugin = NULL;
     pcMapView->m_lastTeleRaDec.Ra = CM_UNDEF;
 }
+
+*/

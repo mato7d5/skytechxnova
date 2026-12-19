@@ -40,16 +40,27 @@ qt_standard_project_setup()
 add_subdirectory(src/skytechx)
 add_subdirectory(include/skytechx)
 
-# Files placed directly in src/ and include/ (not in their subfolders).
-# They are listed by hand: add every new file in src/ or include/ here.
+# Sources in src/ outside src/skytechx/. They are listed by hand: add every new
+# .cpp file here. Headers are found through the include directories below.
 set(SKYTECH_TOP_SOURCES
     ${PROJECT_SOURCE_DIR}/src/AppConfig.cpp
+    ${PROJECT_SOURCE_DIR}/src/Alpaca/ASCOMAlpaca.cpp
+    ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaServer.cpp
+    ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaDevice.cpp
+    ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaTelescope.cpp
 )
-set(SKYTECH_TOP_HEADERS
-    ${PROJECT_SOURCE_DIR}/include/AppConfig.h
+target_sources(skytechx_nova PRIVATE
+    ${SKYTECH_TOP_SOURCES}
+    # Headers with Q_OBJECT must be listed: AUTOMOC does not find them through
+    # the include directories when they are not next to their .cpp file.
+    ${PROJECT_SOURCE_DIR}/include/Alpaca/ASCOMAlpaca.h
+    ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaDevice.h
+    ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaServer.h
+    ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaTelescope.h
 )
-target_sources(skytechx_nova PRIVATE ${SKYTECH_TOP_SOURCES} ${SKYTECH_TOP_HEADERS})
-target_include_directories(skytechx_nova PRIVATE ${PROJECT_SOURCE_DIR}/include)
+target_include_directories(skytechx_nova PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
 
 add_subdirectory(ui)
 add_subdirectory(core)

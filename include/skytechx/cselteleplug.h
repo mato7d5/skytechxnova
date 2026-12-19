@@ -34,6 +34,7 @@ License text: COPYING (in the source tree),
 
 #include "skcore.h"
 #include "cteleplug.h"
+#include "Alpaca/ASCOMAlpaca.h"
 
 #define TP_OBS_LOC_MODE_NONE           0
 #define TP_OBS_LOC_MODE_TO             1
@@ -60,13 +61,13 @@ protected:
   
 private slots:
     void on_pushButton_clicked();
-
     void on_pushButton_2_clicked();
-
     void on_listWidget_doubleClicked(const QModelIndex &index);
+    void OnLoadedAlpacaServer(const AlpacaServer* server);
 
 private:
-    Ui::CSelTelePlug *ui;
+    Ui::CSelTelePlug *ui_ {nullptr};
+    std::unique_ptr<ASCOMAlpaca> alpaca_ {};
 };
 
 #endif // CSELTELEPLUG_H

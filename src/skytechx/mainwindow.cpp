@@ -2819,7 +2819,7 @@ void MainWindow::on_actionConnect_device_triggered()
     {
         qDebug("sel = %s", qPrintable(dlg.m_libName));
 
-        if (tpLoadDriver(this, dlg.m_libName))
+/*        if (tpLoadDriver(this, dlg.m_libName))
         {
             g_pTelePlugin->init();
             if (!g_pTelePlugin->setup(this))
@@ -2850,14 +2850,15 @@ void MainWindow::on_actionConnect_device_triggered()
 
             if (!g_pTelePlugin->connectDev(this))
             {
-                tpUnloadDriver(this);
+//                tpUnloadDriver(this);
                 ui->widget->repaintMap();
                 return;
             }
 
             ui->actionFast_250ms->setChecked(true);
             g_pTelePlugin->setRefresh(250);
-
+            g_pTelePlugin->setRefresh(250);
+        }
             qDebug() << g_pTelePlugin->getAttributes();
 
             ui->widget->m_lastTeleRaDec.Ra = CM_UNDEF;
@@ -2889,7 +2890,7 @@ void MainWindow::on_actionConnect_device_triggered()
             }
             break;
             }
-        }
+        }*/
         ui->widget->repaintMap();
         slotTimeUpdate();
     }
@@ -2947,7 +2948,7 @@ void MainWindow::on_actionDisconnect_triggered()
         }
     }
 
-    tpUnloadDriver(this);
+//    tpUnloadDriver(this);
     ui->widget->repaintMap();
 }
 
@@ -5052,7 +5053,8 @@ void MainWindow::on_pb_tc_right_pressed()
 {
     double m = ui->cb_axis_x_invert->isChecked() ? -1 : 1;
     int s = getTelescopeSpeed();
-    double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_raRates);
+//    double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_raRates);
+    double rate = 0.5;
 
     m_slewButton = true;
     g_pTelePlugin->moveAxis(0, -rate * m);
@@ -5067,7 +5069,8 @@ void MainWindow::on_pb_tc_left_pressed()
 {
     double m = ui->cb_axis_x_invert->isChecked() ? -1 : 1;
     int s = getTelescopeSpeed();
-    double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_raRates);
+    //double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_raRates);
+    double rate = 0.5;
 
     m_slewButton = true;
     g_pTelePlugin->moveAxis(0, rate * m);
@@ -5082,7 +5085,8 @@ void MainWindow::on_pb_tc_up_pressed()
 {
     double m = ui->cb_axis_y_invert->isChecked() ? -1 : 1;
     int s = getTelescopeSpeed();
-    double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_decRates);
+    //double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_decRates);
+    double rate = 0.5;
 
     m_slewButton = true;
     g_pTelePlugin->moveAxis(1, rate * m);
@@ -5097,7 +5101,8 @@ void MainWindow::on_pb_tc_down_pressed()
 {
     double m = ui->cb_axis_y_invert->isChecked() ? -1 : 1;
     int s = getTelescopeSpeed();
-    double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_decRates);
+   // double rate = tpGetTelePluginSpeed(g_tpSpeed[s], m_decRates);
+   double rate = 0.5;
 
     m_slewButton = true;
     g_pTelePlugin->moveAxis(1, -rate * m);
@@ -5226,8 +5231,6 @@ void MainWindow::on_actionVariable_stars_triggered()
         }
     }
 }
-
-
 
 void MainWindow::on_actionTelescope_frame_triggered()
 {

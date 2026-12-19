@@ -35,33 +35,35 @@ int g_telePlugObsLocMode;
 /////////////////////////////////////////////
 CSelTelePlug::CSelTelePlug(QWidget *parent) :
     QDialog(parent),
-    ui(new Ui::CSelTelePlug)
+    ui_(new Ui::CSelTelePlug)
 /////////////////////////////////////////////
 {
-    ui->setupUi(this);
+    ui_->setupUi(this);
 
     QSettings set;
 
-    //ui->groupBox->hide();
+    alpaca_ = std::make_unique<ASCOMAlpaca>(this);
+    connect(alpaca_.get(), &ASCOMAlpaca::AlpacaServerLoaded, this, &CSelTelePlug::OnLoadedAlpacaServer);
+    alpaca_->StartDiscovery(5000);
 
     g_telePlugObsLocMode = set.value("tp_obs_loc_mode", TP_OBS_LOC_MODE_NONE).toInt();
 
     switch (g_telePlugObsLocMode)
     {
     case TP_OBS_LOC_MODE_NONE:
-        ui->radioButton_3->setChecked(true);
+        ui_->radioButton_3->setChecked(true);
         break;
 
     case TP_OBS_LOC_MODE_TO:
-        ui->radioButton->setChecked(true);
+        ui_->radioButton->setChecked(true);
         break;
 
     case TP_OBS_LOC_MODE_FROM:
-        ui->radioButton_2->setChecked(true);
+        ui_->radioButton_2->setChecked(true);
         break;
     }
 
-    QDir dir("./data/plugins/telescope/", "*.dll");
+   /* QDir dir("./data/plugins/telescope/", "*.dll");
     dir.setFilter(QDir::Files);
     QFileInfoList list = dir.entryInfoList();
 
@@ -78,14 +80,14 @@ CSelTelePlug::CSelTelePlug(QWidget *parent) :
         }
     }
     if (ui->listWidget->count() > 0)
-        ui->listWidget->setCurrentRow(0);
+        ui->listWidget->setCurrentRow(0);*/
 }
 
 /////////////////////////////
 CSelTelePlug::~CSelTelePlug()
 /////////////////////////////
 {
-    delete ui;
+    delete ui_;
 }
 
 /////////////////////////////////////////
@@ -95,7 +97,7 @@ void CSelTelePlug::changeEvent(QEvent *e)
     QDialog::changeEvent(e);
     switch (e->type()) {
     case QEvent::LanguageChange:
-        ui->retranslateUi(this);
+        ui_->retranslateUi(this);
         break;
     default:
         break;
@@ -106,18 +108,18 @@ void CSelTelePlug::changeEvent(QEvent *e)
 void CSelTelePlug::on_pushButton_clicked()
 //////////////////////////////////////////
 {
-    QListWidgetItem *item = ui->listWidget->currentItem();
+    QListWidgetItem *item = ui_->listWidget->currentItem();
 
     if (item == NULL)
         return;
 
     m_libName = item->data(Qt::UserRole).toString();
 
-    if (ui->radioButton_3->isChecked())
+    if (ui_->radioButton_3->isChecked())
         g_telePlugObsLocMode = TP_OBS_LOC_MODE_NONE;
-    else if (ui->radioButton->isChecked())
+    else if (ui_->radioButton->isChecked())
         g_telePlugObsLocMode = TP_OBS_LOC_MODE_TO;
-    if (ui->radioButton_2->isChecked())
+    if (ui_->radioButton_2->isChecked())
         g_telePlugObsLocMode = TP_OBS_LOC_MODE_FROM;
 
     QSettings set;
@@ -142,3 +144,26 @@ void CSelTelePlug::on_listWidget_doubleClicked(const QModelIndex &)
     on_pushButton_clicked();
 }
 
+void CSelTelePlug::OnLoadedAlpacaServer(const AlpacaServer *server) {
+    if (server == nullptr)
+        return;
+
+    /*for (int i = 0; i < list.count(); i++)
+    {
+        QFileInfo fi = list.at(i);
+        QString name = tpGetDriverName(fi.filePath());
+
+        if (!name.isEmpty())
+        {
+            QListWidgetItem *item = new QListWidgetItem(name);
+            item->setData(Qt::UserRole, fi.filePath());
+            ui->listWidget->addItem(item);
+        }
+    }
+    if (ui->listWidget->count() > 0)
+        ui->listWidget->setCurrentRow(0);*/
+
+    QListWidgetItem *item = new QListWidgetItem(QString("Server %1:%2").arg(server->Address().toString()).arg(server->Port()));
+    item->setData(Qt::UserRole, QString("%1:%2").arg(server->Address().toString()).arg(server->Port()));
+    ui_->listWidget->addItem(item);
+}

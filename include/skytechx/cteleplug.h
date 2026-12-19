@@ -31,9 +31,43 @@ License text: COPYING (in the source tree),
 #define CTELEPLUG_H
 
 #include <QtCore>
-
+#include <QString>
+#include <QList>
+#include <QUdpSocket>
+#include <QMutex>
+#include <QTimer>
 #include "cteleplugininterface.h"
 
+class QNetworkDatagram;
+/*
+struct AlpacaServer {
+    QString alpaca_server_;
+    int alpaca_port_ {0};
+};
+
+class CTelescopePlugin final {
+public:
+    CTelescopePlugin();
+    ~CTelescopePlugin() noexcept = default;
+
+    int FindAlapacaTelescopes();
+
+public slots:
+    void readPendingDatagramsAny();
+    void readPendingDatagramsLocalhost();
+    void onTimeout();
+
+private:
+    void processDiscoveryDatagram(const QNetworkDatagram &datagram);
+
+    QMutex mutex_;
+    QList<AlpacaServer> alpaca_telescopes_;
+    std::unique_ptr<QUdpSocket> udp_socket_;
+    std::unique_ptr<QUdpSocket> udp_socket_localhost_;
+    QTimer timer_;
+};
+*/
+/*
 QString tpGetDriverName(QString libName);
 bool tpLoadDriver(QWidget *parent, QString libName);
 void tpUnloadDriver(QWidget *parent);
@@ -41,6 +75,8 @@ void tpUnloadDriver(QWidget *parent);
 double tpGetTelePluginSpeed(const QString &value, QVector <double> list);
 double tpGetTelePluginRatePercent(double percent, QVector <double> list);
 double tpGetTelePluginRateValue(double value, QVector <double> list);
+
+*/
 
 extern CTelePluginInterface *g_pTelePlugin;
 extern QPluginLoader        *tpLoader;
