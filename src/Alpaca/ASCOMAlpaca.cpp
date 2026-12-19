@@ -115,18 +115,18 @@ void ASCOMAlpaca::OnReadyRead() {
 
         const QHostAddress address = datagram.senderAddress();
 
-        auto server = std::make_shared<AlpacaServer>(address, port);
+        auto server = QSharedPointer<AlpacaServer>::create(address, port);
         if (!added_servers.contains(*server)) {
             added_servers.insert(*server);
             
-            emit LoadDevicesOnServer(server.get());
+            emit LoadDevicesOnServer(server);
 
-            servers_.append(std::move(server));
+            servers_.append(server);
         }
     }
 }
 
-void ASCOMAlpaca::OnLoadDevicesOnServer(AlpacaServer* server) {
+void ASCOMAlpaca::OnLoadDevicesOnServer(QSharedPointer<AlpacaServer> server) {
     if (server == nullptr)
         return;
 
@@ -174,7 +174,7 @@ void ASCOMAlpaca::OnLoadDevicesOnServer(AlpacaServer* server) {
             const int device_number = d.value("DeviceNumber").toInt();
             const QString device_id = d.value("UniqueID").toString();
 
-            server->AddDevice(std::make_shared<AlpacaDevice>(server, device_name, device_id, device_number));            
+            server->AddDevice(QSharedPointer<AlpacaDevice>::create(server, device_name, device_id, device_number));            
         }
 
         emit AlpacaServerLoaded(server);

@@ -144,7 +144,7 @@ void CSelTelePlug::on_listWidget_doubleClicked(const QModelIndex &)
     on_pushButton_clicked();
 }
 
-void CSelTelePlug::OnLoadedAlpacaServer(const AlpacaServer *server) {
+void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> server) {
     if (server == nullptr)
         return;
 

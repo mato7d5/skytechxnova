@@ -26,7 +26,7 @@ License text: COPYING (in the source tree),
 #include "Alpaca/AlpacaDevice.h"
 #include "Alpaca/AlpacaServer.h"
 
-AlpacaDevice::AlpacaDevice(const AlpacaServer* server, const QString &device_name, const QString &device_unique_id, int device_number)
+AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, const QString &device_name, const QString &device_unique_id, int device_number)
     : server_(server),
       device_name_(device_name),
       device_unique_id_(device_unique_id),

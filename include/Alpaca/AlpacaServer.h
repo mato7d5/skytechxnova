@@ -30,7 +30,7 @@ License text: COPYING (in the source tree),
 
 #include <QHostAddress>
 #include <QHashFunctions>
-#include <memory>
+#include <QSharedPointer>
 
 class AlpacaServer final {
 public:
@@ -45,7 +45,7 @@ public:
     const QHostAddress& Address() const noexcept { return address_; }
     int Port() const noexcept { return port_; }
 
-    void AddDevice(std::shared_ptr<AlpacaDevice> device);
+    void AddDevice(QSharedPointer<AlpacaDevice> device);
 
     friend bool operator==(const AlpacaServer &lhs, const AlpacaServer &rhs) noexcept {
         return lhs.address_ == rhs.address_ && lhs.port_ == rhs.port_;
@@ -61,7 +61,7 @@ public:
 
 private:
     QHostAddress address_;
-    QList<std::shared_ptr<AlpacaDevice>> devices_;
+    QList<QSharedPointer<AlpacaDevice>> devices_;
     int port_;
 };
 

@@ -27,6 +27,7 @@ License text: COPYING (in the source tree),
 #define __ALPACA_DEVICE_H__
 
 #include <QString>
+#include <QSharedPointer>
 
 class AlpacaServer;
 
@@ -37,7 +38,7 @@ enum class AlpacaDeviceType {
 
 class AlpacaDevice  {
 public:
-    AlpacaDevice(const AlpacaServer* server, const QString &device_name, const QString &device_unique_id, int device_number);
+    AlpacaDevice(QSharedPointer<AlpacaServer> server, const QString &device_name, const QString &device_unique_id, int device_number);
     virtual ~AlpacaDevice() noexcept = default;
 
     AlpacaDevice(const AlpacaDevice&) = default;
@@ -46,7 +47,7 @@ public:
     AlpacaDevice& operator=(AlpacaDevice&&) noexcept = default;
 
 protected:
-    const AlpacaServer* server_ {nullptr};
+    QSharedPointer<AlpacaServer> server_ {nullptr};
     QString device_name_;
     QString device_unique_id_;
     int device_number_;

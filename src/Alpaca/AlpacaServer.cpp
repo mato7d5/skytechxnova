@@ -32,6 +32,6 @@ AlpacaServer::AlpacaServer(const QHostAddress &address, int port) :
 
 }
 
-void AlpacaServer::AddDevice(std::shared_ptr<AlpacaDevice> device) {
+void AlpacaServer::AddDevice(QSharedPointer<AlpacaDevice> device) {
     devices_.append(device);
 }

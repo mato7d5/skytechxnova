@@ -63,7 +63,7 @@ private slots:
     void on_pushButton_clicked();
     void on_pushButton_2_clicked();
     void on_listWidget_doubleClicked(const QModelIndex &index);
-    void OnLoadedAlpacaServer(const AlpacaServer* server);
+    void OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> server);
 
 private:
     Ui::CSelTelePlug *ui_ {nullptr};

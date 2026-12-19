@@ -47,21 +47,19 @@ public:
 signals:
     void ErrorOccurred(const QString &error);
     void TimedFinished(int server_count);
-    void LoadDevicesOnServer(AlpacaServer* server);
-    void AlpacaServerLoaded(const AlpacaServer* server);
-   // void OnFinished(int server_count);
-    //void OnFinishedServersLoaded();
+    void LoadDevicesOnServer(QSharedPointer<AlpacaServer> server);
+    void AlpacaServerLoaded(const QSharedPointer<AlpacaServer> server);
 
 private slots:
     void OnTimeout();
     void OnReadyRead();
-    void OnLoadDevicesOnServer(AlpacaServer* server);
+    void OnLoadDevicesOnServer(QSharedPointer<AlpacaServer> server);
 
 private:
     static const int discovery_port_ = 32227;
 
     QNetworkAccessManager network_manager_;
-    QList<std::shared_ptr<AlpacaServer>> servers_;
+    QList<QSharedPointer<AlpacaServer>> servers_;
     QSet<QHostAddress> targets_;
     QUdpSocket udp_socket_;
     QTimer timer_;
