@@ -18,7 +18,6 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 option(SKYTECH_BUILD_PLUGINS "Build the DSO catalogue plugins" ON)
-option(SKYTECH_BUILD_ASCOM "Build the ASCOM telescope plugin (needs Qt ActiveQt / AxContainer)" OFF)
 option(COPY_QT_LIBS "Copy the required Qt runtime libraries next to the executable" OFF)
 
 if(COPY_QT_LIBS AND NOT WIN32)
@@ -72,5 +71,5 @@ add_subdirectory(elp2000)
 add_subdirectory(jpl)
 add_subdirectory(hips)
 
-# Plugins (options SKYTECH_BUILD_PLUGINS, SKYTECH_BUILD_ASCOM)
+# Plugins (option SKYTECH_BUILD_PLUGINS)
 add_subdirectory(plugins)

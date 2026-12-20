@@ -47,9 +47,7 @@ cmake --build build --target deploy      (runs windeployqt next to the executabl
 The project can also be opened directly in Qt Creator, Visual Studio or VS Code (`CMakeLists.txt`).
 
 CMake options:
-- `SKYTECH_BUILD_PLUGINS` (ON): builds the SAC deep-sky catalogue plugin (`sac_x64.dll`). Copy it to `data/plugins/dso/`.
-- `SKYTECH_BUILD_ASCOM` (OFF): ASCOM telescope plugin, needs the Qt ActiveQt module.
-Translations: `lupdate.bat [build-dir]`, or the targets `update_translations` (runs lupdate on `language/english.ts`, `language/cesky.ts` and `language/slovensky.ts`) and `release_translations_in_tree` (regenerates the `.qm` files in `language/`). The program loads the `.qm` files at run time from the `languages` folder next to the `bin` folder (`cmake --install` puts them there).
+- `SKYTECH_BUILD_PLUGINS` (ON): builds the SAC deep-sky catalogue plugin (`sac_x64.dll`). Copy it to `data/plugins/dso/`.Translations: `lupdate.bat [build-dir]`, or the targets `update_translations` (runs lupdate on `language/english.ts`, `language/cesky.ts` and `language/slovensky.ts`) and `release_translations_in_tree` (regenerates the `.qm` files in `language/`). The program loads the `.qm` files at run time from the `languages` folder next to the `bin` folder (`cmake --install` puts them there).
 
 At startup the program reads its catalogues from `./data` relative to the working directory.
 
