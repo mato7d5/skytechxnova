@@ -28,30 +28,44 @@ License text: COPYING (in the source tree),
 
 #include <QString>
 #include <QSharedPointer>
+#include <QUrl>
 
 class AlpacaServer;
+class AlpacaController;
+class QHostAddress;
 
 enum class AlpacaDeviceType {
     Telescope,
     Other
 };
 
-class AlpacaDevice  {
+class AlpacaDevice final  {
 public:
     AlpacaDevice(QSharedPointer<AlpacaServer> server, const QString &device_name, const QString &device_unique_id, int device_number);
-    virtual ~AlpacaDevice() noexcept = default;
+    ~AlpacaDevice() noexcept = default;
 
     AlpacaDevice(const AlpacaDevice&) = default;
     AlpacaDevice(AlpacaDevice&&) noexcept = default;
     AlpacaDevice& operator=(const AlpacaDevice&) = default;
     AlpacaDevice& operator=(AlpacaDevice&&) noexcept = default;
 
+    QString DeviceName() const { return device_name_; }
+    QString DeviceUniqueId() const { return device_unique_id_; }
+    int DeviceNumber() const { return device_number_; }
+    AlpacaDeviceType DeviceType() const { return device_type_; }
+
+    QString GetDeviceAsString() const;
+
 protected:
     QSharedPointer<AlpacaServer> server_ {nullptr};
+    QSharedPointer<AlpacaController> controller_ {nullptr};
     QString device_name_;
     QString device_unique_id_;
     int device_number_;
     AlpacaDeviceType device_type_;
+
+private:
+    static QUrl GetDeviceUrl(const QHostAddress& address, const QString& device_name, int device_number);
 };
 
 #endif // __ALPACA_DEVICE_H__

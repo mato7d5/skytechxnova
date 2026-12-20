@@ -35,3 +35,15 @@ AlpacaServer::AlpacaServer(const QHostAddress &address, int port) :
 void AlpacaServer::AddDevice(QSharedPointer<AlpacaDevice> device) {
     devices_.append(device);
 }
+
+QList<QSharedPointer<AlpacaDevice>> AlpacaServer::GetDevices(AlpacaDeviceType type) const {
+    QList<QSharedPointer<AlpacaDevice>> devices;
+
+    for (const auto &device : devices_) {
+        if (device->DeviceType() == type) {
+            devices.append(device);
+        }
+    }
+
+    return devices;
+}

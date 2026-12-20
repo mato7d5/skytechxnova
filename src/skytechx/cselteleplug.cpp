@@ -148,6 +148,8 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
     if (server == nullptr)
         return;
 
+    telescopes_.clear();
+
     /*for (int i = 0; i < list.count(); i++)
     {
         QFileInfo fi = list.at(i);
@@ -163,7 +165,14 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
     if (ui->listWidget->count() > 0)
         ui->listWidget->setCurrentRow(0);*/
 
-    QListWidgetItem *item = new QListWidgetItem(QString("Server %1:%2").arg(server->Address().toString()).arg(server->Port()));
-    item->setData(Qt::UserRole, QString("%1:%2").arg(server->Address().toString()).arg(server->Port()));
-    ui_->listWidget->addItem(item);
+    auto telescopes = server->GetDevices(AlpacaDeviceType::Telescope);
+
+    for (const auto &telescope : telescopes) {
+        QListWidgetItem *item = new QListWidgetItem(telescope->GetDeviceAsString());
+        item->setData(Qt::UserRole, telescope->DeviceUniqueId());
+
+        ui_->listWidget->addItem(item);
+    }
+
+     telescopes_.append(telescopes);
 }

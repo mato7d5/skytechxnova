@@ -23,4 +23,10 @@ License text: COPYING (in the source tree),
               <https://www.gnu.org/licenses/gpl-3.0.html>
 ************************************************************************/
 
-#include "Alpaca/AlpacaTelescope.h"
+#include "Alpaca/AlpacaTelescopeController.h"
+
+AlpacaTelescopeController::AlpacaTelescopeController(const QUrl& device_url)
+    : AlpacaController(device_url) 
+{
+  
+}

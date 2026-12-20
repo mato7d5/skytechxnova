@@ -25,6 +25,8 @@ License text: COPYING (in the source tree),
 
 #include "Alpaca/AlpacaDevice.h"
 #include "Alpaca/AlpacaServer.h"
+#include "Alpaca/AlpacaController.h"
+#include "Alpaca/AlpacaTelescopeController.h"
 
 AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, const QString &device_name, const QString &device_unique_id, int device_number)
     : server_(server),
@@ -32,8 +34,26 @@ AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, const QStr
       device_unique_id_(device_unique_id),
       device_number_(device_number)
 {
-    if (device_name_.contains("Telescope", Qt::CaseInsensitive))
+    if (device_name_.contains("Telescope", Qt::CaseInsensitive)) {
         device_type_ = AlpacaDeviceType::Telescope;
-    else
+        controller_ = QSharedPointer<AlpacaTelescopeController>::create(GetDeviceUrl(server_->Address(), device_name_, device_number_));
+    }
+    else {
         device_type_ = AlpacaDeviceType::Other;
+        controller_ = nullptr;
+    }
+}
+
+QString AlpacaDevice::GetDeviceAsString() const {
+    return QString("%1 - %2 (%3)").arg(server_->Address().toString()).arg(device_name_).arg(device_number_);
+}
+
+QUrl AlpacaDevice::GetDeviceUrl(const QHostAddress& address, const QString& device_name, int device_number) {
+    QUrl url;
+
+    url.setScheme("http");
+    url.setHost(address.toString());
+    url.setPath(QString("/api/v1/%1/%2").arg(device_name).arg(device_number));
+
+    return url;
 }

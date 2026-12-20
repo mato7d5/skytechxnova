@@ -35,6 +35,7 @@ License text: COPYING (in the source tree),
 #include "skcore.h"
 #include "cteleplug.h"
 #include "Alpaca/ASCOMAlpaca.h"
+#include "Alpaca/AlpacaDevice.h"
 
 #define TP_OBS_LOC_MODE_NONE           0
 #define TP_OBS_LOC_MODE_TO             1
@@ -67,6 +68,7 @@ private slots:
 
 private:
     Ui::CSelTelePlug *ui_ {nullptr};
+    QList<QSharedPointer<AlpacaDevice>> telescopes_ {};
     std::unique_ptr<ASCOMAlpaca> alpaca_ {};
 };
 

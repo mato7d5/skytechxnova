@@ -47,6 +47,8 @@ public:
 
     void AddDevice(QSharedPointer<AlpacaDevice> device);
 
+    QList<QSharedPointer<AlpacaDevice>> GetDevices(AlpacaDeviceType type) const;
+
     friend bool operator==(const AlpacaServer &lhs, const AlpacaServer &rhs) noexcept {
         return lhs.address_ == rhs.address_ && lhs.port_ == rhs.port_;
     }

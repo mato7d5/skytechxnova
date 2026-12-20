@@ -23,23 +23,24 @@ License text: COPYING (in the source tree),
               <https://www.gnu.org/licenses/gpl-3.0.html>
 ************************************************************************/
 
-#ifndef __ALPACA_TELESCOPE_H__
-#define __ALPACA_TELESCOPE_H__
+#ifndef __ALPACA_TELESCOPE_CONTROLLER_H__
+#define __ALPACA_TELESCOPE_CONTROLLER_H__
 
 #include "Alpaca/AlpacaDevice.h"
+#include "Alpaca/AlpacaController.h"
 
-class AlpacaTelescope : public AlpacaDevice {
+class AlpacaTelescopeController : public AlpacaController {
 public:
-    explicit AlpacaTelescope(const AlpacaServer &server, const QString &device_name, int device_number);
-    virtual ~AlpacaTelescope() noexcept = default;
+    explicit AlpacaTelescopeController(const QUrl& device_url);
+    virtual ~AlpacaTelescopeController() noexcept = default;
 
-    AlpacaTelescope(const AlpacaTelescope&) = default;
-    AlpacaTelescope(AlpacaTelescope&&) noexcept = default;
-    AlpacaTelescope& operator=(const AlpacaTelescope&) = default;
-    AlpacaTelescope& operator=(AlpacaTelescope&&) noexcept = default;
-    
+    AlpacaTelescopeController(const AlpacaTelescopeController&) = default;
+    AlpacaTelescopeController(AlpacaTelescopeController&&) noexcept = default;
+    AlpacaTelescopeController& operator=(const AlpacaTelescopeController&) = default;
+    AlpacaTelescopeController& operator=(AlpacaTelescopeController&&) noexcept = default;
+
 private:
-
+   
 };
 
-#endif // __ALPACA_TELESCOPE_H__
+#endif // __ALPACA_TELESCOPE_CONTROLLER_H__
