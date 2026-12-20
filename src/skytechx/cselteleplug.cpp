@@ -51,17 +51,19 @@ CSelTelePlug::CSelTelePlug(QWidget *parent) :
     switch (g_telePlugObsLocMode)
     {
     case TP_OBS_LOC_MODE_NONE:
-        ui_->radioButton_3->setChecked(true);
+        ui_->observerOptionNoneRadioButton->setChecked(true);
         break;
 
     case TP_OBS_LOC_MODE_TO:
-        ui_->radioButton->setChecked(true);
+        ui_->observerLocationToTelescopeRadioButton->setChecked(true);
         break;
 
     case TP_OBS_LOC_MODE_FROM:
-        ui_->radioButton_2->setChecked(true);
+        ui_->observerLocationFromTelescopeRadioButton->setChecked(true);
         break;
     }
+
+    ui_->okBtn->setEnabled(false);
 
    /* QDir dir("./data/plugins/telescope/", "*.dll");
     dir.setFilter(QDir::Files);
@@ -105,43 +107,43 @@ void CSelTelePlug::changeEvent(QEvent *e)
 }
 
 // on OK /////////////////////////////////
-void CSelTelePlug::on_pushButton_clicked()
+void CSelTelePlug::onOk()
 //////////////////////////////////////////
 {
-    QListWidgetItem *item = ui_->listWidget->currentItem();
+    QListWidgetItem *item = ui_->telescopeList->currentItem();
 
     if (item == NULL)
         return;
 
-    m_libName = item->data(Qt::UserRole).toString();
+   // m_libName = item->data(Qt::UserRole).toString();
 
-    if (ui_->radioButton_3->isChecked())
+    if (ui_->observerOptionNoneRadioButton->isChecked())
         g_telePlugObsLocMode = TP_OBS_LOC_MODE_NONE;
-    else if (ui_->radioButton->isChecked())
+    else if (ui_->observerLocationToTelescopeRadioButton->isChecked())
         g_telePlugObsLocMode = TP_OBS_LOC_MODE_TO;
-    if (ui_->radioButton_2->isChecked())
+    if (ui_->observerLocationFromTelescopeRadioButton->isChecked())
         g_telePlugObsLocMode = TP_OBS_LOC_MODE_FROM;
 
     QSettings set;
 
     set.setValue("tp_obs_loc_mode", g_telePlugObsLocMode);  
 
-    done(DL_OK);
+    QDialog::accept();
 }
 
 // on Cancel ///////////////////////////////
-void CSelTelePlug::on_pushButton_2_clicked()
+void CSelTelePlug::onCancel()
 ////////////////////////////////////////////
 {
-    m_libName = "";
-    done(DL_CANCEL);
+    QDialog::reject();
 }
 
 ///////////////////////////////////////////////////////////////////
-void CSelTelePlug::on_listWidget_doubleClicked(const QModelIndex &)
+void CSelTelePlug::onTelescopeListsDoubleClicked(const QModelIndex& index)
 ///////////////////////////////////////////////////////////////////
 {
-    on_pushButton_clicked();
+    ui_->okBtn->setEnabled(true);
+    onOk();
 }
 
 void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> server) {
@@ -171,8 +173,13 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
         QListWidgetItem *item = new QListWidgetItem(telescope->GetDeviceAsString());
         item->setData(Qt::UserRole, telescope->DeviceUniqueId());
 
-        ui_->listWidget->addItem(item);
+        ui_->telescopeList->addItem(item);
     }
 
-     telescopes_.append(telescopes);
+    if (ui_->telescopeList->count() > 0) {
+        ui_->telescopeList->setCurrentRow(0);
+        ui_->okBtn->setEnabled(true);
+    }
+
+    telescopes_.append(telescopes);
 }

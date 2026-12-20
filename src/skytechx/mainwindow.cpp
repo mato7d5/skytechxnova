@@ -2817,7 +2817,7 @@ void MainWindow::on_actionConnect_device_triggered()
 
     if (dlg.exec() == DL_OK)
     {
-        qDebug("sel = %s", qPrintable(dlg.m_libName));
+  //      qDebug("sel = %s", qPrintable(dlg.m_libName));
 
 /*        if (tpLoadDriver(this, dlg.m_libName))
         {

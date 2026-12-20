@@ -52,22 +52,20 @@ class CSelTelePlug : public QDialog
     Q_OBJECT
   
 public:
-    explicit CSelTelePlug(QWidget *parent = 0);
+    explicit CSelTelePlug(QWidget *parent = nullptr);
     ~CSelTelePlug();
-
-    QString m_libName;
   
 protected:
     void changeEvent(QEvent *e);
   
 private slots:
-    void on_pushButton_clicked();
-    void on_pushButton_2_clicked();
-    void on_listWidget_doubleClicked(const QModelIndex &index);
+    void onOk();
+    void onCancel();
+    void onTelescopeListsDoubleClicked(const QModelIndex& index);
     void OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> server);
 
 private:
-    Ui::CSelTelePlug *ui_ {nullptr};
+    Ui::CSelTelePlug* ui_ {nullptr};
     QList<QSharedPointer<AlpacaDevice>> telescopes_ {};
     std::unique_ptr<ASCOMAlpaca> alpaca_ {};
 };
