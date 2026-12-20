@@ -29,8 +29,10 @@ License text: COPYING (in the source tree),
 
 #include "cselteleplug.h"
 #include "ui_cselteleplug.h"
+#include "Global.h"
+#include "Alpaca/AlpacaController.h"
 
-int g_telePlugObsLocMode;
+#include <algorithm>
 
 /////////////////////////////////////////////
 CSelTelePlug::CSelTelePlug(QWidget *parent) :
@@ -41,15 +43,15 @@ CSelTelePlug::CSelTelePlug(QWidget *parent) :
     ui_->setupUi(this);
 
     QSettings set;
+    auto app_telescope = GetApplicationTelescope();
 
     alpaca_ = std::make_unique<ASCOMAlpaca>(this);
     connect(alpaca_.get(), &ASCOMAlpaca::AlpacaServerLoaded, this, &CSelTelePlug::OnLoadedAlpacaServer);
     alpaca_->StartDiscovery(5000);
 
-    g_telePlugObsLocMode = set.value("tp_obs_loc_mode", TP_OBS_LOC_MODE_NONE).toInt();
+    app_telescope->tele_observer_location_mode_ = set.value("tp_obs_loc_mode", TP_OBS_LOC_MODE_NONE).toInt();
 
-    switch (g_telePlugObsLocMode)
-    {
+    switch (app_telescope->tele_observer_location_mode_) {
     case TP_OBS_LOC_MODE_NONE:
         ui_->observerOptionNoneRadioButton->setChecked(true);
         break;
@@ -65,24 +67,8 @@ CSelTelePlug::CSelTelePlug(QWidget *parent) :
 
     ui_->okBtn->setEnabled(false);
 
-   /* QDir dir("./data/plugins/telescope/", "*.dll");
-    dir.setFilter(QDir::Files);
-    QFileInfoList list = dir.entryInfoList();
-
-    for (int i = 0; i < list.count(); i++)
-    {
-        QFileInfo fi = list.at(i);
-        QString name = tpGetDriverName(fi.filePath());
-
-        if (!name.isEmpty())
-        {
-            QListWidgetItem *item = new QListWidgetItem(name);
-            item->setData(Qt::UserRole, fi.filePath());
-            ui->listWidget->addItem(item);
-        }
-    }
-    if (ui->listWidget->count() > 0)
-        ui->listWidget->setCurrentRow(0);*/
+    connect(ui_->okBtn, &QPushButton::clicked, this, &CSelTelePlug::onOk);
+    connect(ui_->cancelBtn, &QPushButton::clicked, this, &CSelTelePlug::onCancel);
 }
 
 /////////////////////////////
@@ -112,21 +98,34 @@ void CSelTelePlug::onOk()
 {
     QListWidgetItem *item = ui_->telescopeList->currentItem();
 
-    if (item == NULL)
+    if (item == nullptr)
         return;
 
-   // m_libName = item->data(Qt::UserRole).toString();
+    auto telescope_id = item->data(Qt::UserRole).toString();
+    auto telescope = std::find_if(telescopes_.cbegin(), telescopes_.cend(), [&telescope_id] (const auto& t) {
+        if (t->DeviceUniqueId() == telescope_id)
+            return true;
+
+        return false;
+    });
+
+    if (telescope == telescopes_.cend())
+        return;
+
+    auto app_telescope = GetApplicationTelescope();
+    app_telescope->device_ = *telescope;
+    
+    app_telescope->device_->Controller()->Setup();
 
     if (ui_->observerOptionNoneRadioButton->isChecked())
-        g_telePlugObsLocMode = TP_OBS_LOC_MODE_NONE;
+        app_telescope->tele_observer_location_mode_ = TP_OBS_LOC_MODE_NONE;
     else if (ui_->observerLocationToTelescopeRadioButton->isChecked())
-        g_telePlugObsLocMode = TP_OBS_LOC_MODE_TO;
+        app_telescope->tele_observer_location_mode_ = TP_OBS_LOC_MODE_TO;
     if (ui_->observerLocationFromTelescopeRadioButton->isChecked())
-        g_telePlugObsLocMode = TP_OBS_LOC_MODE_FROM;
+        app_telescope->tele_observer_location_mode_ = TP_OBS_LOC_MODE_FROM;
 
     QSettings set;
-
-    set.setValue("tp_obs_loc_mode", g_telePlugObsLocMode);  
+    set.setValue("tp_obs_loc_mode", app_telescope->tele_observer_location_mode_);  
 
     QDialog::accept();
 }
@@ -151,21 +150,6 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
         return;
 
     telescopes_.clear();
-
-    /*for (int i = 0; i < list.count(); i++)
-    {
-        QFileInfo fi = list.at(i);
-        QString name = tpGetDriverName(fi.filePath());
-
-        if (!name.isEmpty())
-        {
-            QListWidgetItem *item = new QListWidgetItem(name);
-            item->setData(Qt::UserRole, fi.filePath());
-            ui->listWidget->addItem(item);
-        }
-    }
-    if (ui->listWidget->count() > 0)
-        ui->listWidget->setCurrentRow(0);*/
 
     auto telescopes = server->GetDevices(AlpacaDeviceType::Telescope);
 

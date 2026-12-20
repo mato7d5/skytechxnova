@@ -36,7 +36,9 @@ AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, const QStr
 {
     if (device_name_.contains("Telescope", Qt::CaseInsensitive)) {
         device_type_ = AlpacaDeviceType::Telescope;
-        controller_ = QSharedPointer<AlpacaTelescopeController>::create(GetDeviceUrl(server_->Address(), device_name_, device_number_));
+        controller_ = QSharedPointer<AlpacaTelescopeController>::create(GetDeviceUrl(server_->Address(),
+                                                                 server_->Port(),
+                                                                 "telescope", device_number_));
     }
     else {
         device_type_ = AlpacaDeviceType::Other;
@@ -48,12 +50,17 @@ QString AlpacaDevice::GetDeviceAsString() const {
     return QString("%1 - %2 (%3)").arg(server_->Address().toString()).arg(device_name_).arg(device_number_);
 }
 
-QUrl AlpacaDevice::GetDeviceUrl(const QHostAddress& address, const QString& device_name, int device_number) {
+int AlpacaDevice::GetDevicePort() const {
+    return server_->Port();
+}
+
+QUrl AlpacaDevice::GetDeviceUrl(const QHostAddress& address, int port, const QString& device_type, int device_number) {
     QUrl url;
 
     url.setScheme("http");
     url.setHost(address.toString());
-    url.setPath(QString("/api/v1/%1/%2").arg(device_name).arg(device_number));
+    url.setPath(QString("/api/v1/%1/%2").arg(device_type).arg(device_number));
+    url.setPort(port);
 
     return url;
 }

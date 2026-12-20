@@ -134,6 +134,7 @@ License text: COPYING (in the source tree),
 #include "lunarphase.h"
 #include "cdssopendialog.h"
 #include "shortcutdialog.h"
+#include "Global.h"
 
 #include <QPrintPreviewDialog>
 #include <QPrinter>

@@ -26,11 +26,28 @@ License text: COPYING (in the source tree),
 #ifndef __ALPACA_CONTROLLER_H__
 #define __ALPACA_CONTROLLER_H__
 
+#include <QObject>
 #include <QUrl>
+#include <QNetworkRequest>
+#include <QNetworkReply>
+#include <QNetworkAccessManager>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QDebug>
 
-class AlpacaController {
+enum class AlpacaAPIVersion {
+    Unknown,
+    V2,
+    V3,
+    V4
+};
+
+class AlpacaController : public QObject {
+    Q_OBJECT
+
 public:
-    explicit AlpacaController(const QUrl& device_url) : device_url_(device_url) {}
+    explicit AlpacaController(const QUrl& device_url) : QObject(), device_url_(device_url) {}
     virtual ~AlpacaController() noexcept = default;
 
     AlpacaController(const AlpacaController&) = default;
@@ -38,8 +55,19 @@ public:
     AlpacaController& operator=(const AlpacaController&) = default;
     AlpacaController& operator=(AlpacaController&&) noexcept = default;
 
+    virtual void Setup() = 0;
+
+signals:
+    void ErrorOccurred(const QString& error_message);
+    void SetupCompleted();
+
+public slots:
+    void OnSetupCompleted();
+
 protected:
+    QNetworkAccessManager network_manager_;
     QUrl device_url_;
+    AlpacaAPIVersion api_version_ {AlpacaAPIVersion::Unknown};
 };
 
 #endif // __ALPACA_CONTROLLER_H__

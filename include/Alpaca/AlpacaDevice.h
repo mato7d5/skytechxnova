@@ -55,6 +55,9 @@ public:
     AlpacaDeviceType DeviceType() const { return device_type_; }
 
     QString GetDeviceAsString() const;
+    int GetDevicePort() const;
+
+    QSharedPointer<AlpacaController> Controller() const noexcept { return controller_; }
 
 protected:
     QSharedPointer<AlpacaServer> server_ {nullptr};
@@ -65,7 +68,7 @@ protected:
     AlpacaDeviceType device_type_;
 
 private:
-    static QUrl GetDeviceUrl(const QHostAddress& address, const QString& device_name, int device_number);
+    static QUrl GetDeviceUrl(const QHostAddress& address, int port, const QString& device_type, int device_number);
 };
 
 #endif // __ALPACA_DEVICE_H__

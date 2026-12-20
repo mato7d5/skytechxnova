@@ -39,6 +39,10 @@ public:
     AlpacaTelescopeController& operator=(const AlpacaTelescopeController&) = default;
     AlpacaTelescopeController& operator=(AlpacaTelescopeController&&) noexcept = default;
 
+    virtual void Setup() override;
+
+    void Connect();
+
 private:
    
 };

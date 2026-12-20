@@ -28,5 +28,65 @@ License text: COPYING (in the source tree),
 AlpacaTelescopeController::AlpacaTelescopeController(const QUrl& device_url)
     : AlpacaController(device_url) 
 {
-  
+
+}
+
+void AlpacaTelescopeController::Setup() {
+    if (device_url_.isEmpty())
+        return;
+
+    QUrl url(device_url_.toString() + "/interfaceversion");
+    url.setPort(device_url_.port());
+
+    QNetworkRequest request(url);
+    request.setTransferTimeout(5000);
+
+    QNetworkReply* reply = network_manager_.get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply] () {
+        reply->deleteLater();
+
+        if (reply->error() != QNetworkReply::NoError) {
+            emit ErrorOccurred(reply->errorString());
+            return;
+        }
+
+        QJsonParseError parse_error;
+        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parse_error);
+        
+        if (parse_error.error != QJsonParseError::NoError) {
+            emit ErrorOccurred(parse_error.errorString());
+            return;
+        }
+
+        if (!doc.isObject()) {
+            emit ErrorOccurred("Invalid JSON response");
+            return;
+        }
+
+        int version = doc.object().value("Value").toInt();
+        switch (version) {
+            case 2:
+                api_version_ = AlpacaAPIVersion::V2;
+                break;
+            case 3:
+                api_version_ = AlpacaAPIVersion::V3;
+                break;
+            case 4:
+                api_version_ = AlpacaAPIVersion::V4;
+                break;
+            default:
+                api_version_ = AlpacaAPIVersion::Unknown;
+                emit ErrorOccurred("Unsupported API version");
+                break;
+        }
+        
+        emit SetupCompleted();
+    });
+}
+
+void AlpacaTelescopeController::Connect() {
+    if (device_url_.isEmpty())
+        return;
+    
+    
 }

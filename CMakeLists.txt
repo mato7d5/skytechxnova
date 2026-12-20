@@ -47,6 +47,7 @@ set(SKYTECH_TOP_SOURCES
     ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaServer.cpp
     ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaDevice.cpp
     ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaTelescopeController.cpp
+    ${PROJECT_SOURCE_DIR}/src/Global.cpp
 )
 target_sources(skytechx_nova PRIVATE
     ${SKYTECH_TOP_SOURCES}
@@ -56,6 +57,7 @@ target_sources(skytechx_nova PRIVATE
     ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaDevice.h
     ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaServer.h
     ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaTelescopeController.h
+    ${PROJECT_SOURCE_DIR}/include/Alpaca/AlpacaController.h
 )
 target_include_directories(skytechx_nova PRIVATE
     ${PROJECT_SOURCE_DIR}/include

@@ -37,12 +37,6 @@ License text: COPYING (in the source tree),
 #include "Alpaca/ASCOMAlpaca.h"
 #include "Alpaca/AlpacaDevice.h"
 
-#define TP_OBS_LOC_MODE_NONE           0
-#define TP_OBS_LOC_MODE_TO             1
-#define TP_OBS_LOC_MODE_FROM           2
-
-extern int g_telePlugObsLocMode;
-
 namespace Ui {
 class CSelTelePlug;
 }
@@ -63,6 +57,9 @@ private slots:
     void onCancel();
     void onTelescopeListsDoubleClicked(const QModelIndex& index);
     void OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> server);
+
+signals:
+    void TelescopeConnected();
 
 private:
     Ui::CSelTelePlug* ui_ {nullptr};
