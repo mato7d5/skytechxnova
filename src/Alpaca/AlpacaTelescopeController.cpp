@@ -32,11 +32,11 @@ AlpacaTelescopeController::AlpacaTelescopeController(const QUrl& device_url)
 }
 
 void AlpacaTelescopeController::Setup() {
-    if (device_url_.isEmpty())
+    QUrl url = BuildDeviceUrlForCommand("interfaceversion");
+    if (url.isEmpty())
         return;
 
-    QUrl url(device_url_.toString() + "/interfaceversion");
-    url.setPort(device_url_.port());
+    connect(this, &AlpacaTelescopeController::SetupCompleted, this, &AlpacaTelescopeController::OnSetupCompleted);
 
     QNetworkRequest request(url);
     request.setTransferTimeout(5000);
@@ -79,14 +79,47 @@ void AlpacaTelescopeController::Setup() {
                 emit ErrorOccurred("Unsupported API version");
                 break;
         }
-        
+
         emit SetupCompleted();
     });
 }
 
 void AlpacaTelescopeController::Connect() {
-    if (device_url_.isEmpty())
+    QUrl url = BuildDeviceUrlForCommand("connect");
+    if (url.isEmpty())
         return;
     
-    
+    QNetworkRequest request(url);
+    request.setTransferTimeout(5000);
+
+    QNetworkReply* reply = network_manager_.get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply] () {
+        reply->deleteLater();
+
+        if (reply->error() != QNetworkReply::NoError) {
+            emit ErrorOccurred(reply->errorString());
+            return;
+        }
+
+        QJsonParseError parse_error;
+        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parse_error);
+        
+        if (parse_error.error != QJsonParseError::NoError) {
+            emit ErrorOccurred(parse_error.errorString());
+            return;
+        }
+
+        if (!doc.isObject()) {
+            emit ErrorOccurred("Invalid JSON response");
+            return;
+        }
+
+        int version = doc.object().value("Value").toInt();
+    });
+}
+
+// slots
+void AlpacaTelescopeController::OnSetupCompleted() {
+    if (api_version_ == AlpacaAPIVersion::V4)
+        Connect();
 }

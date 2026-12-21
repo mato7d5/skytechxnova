@@ -61,10 +61,9 @@ signals:
     void ErrorOccurred(const QString& error_message);
     void SetupCompleted();
 
-public slots:
-    void OnSetupCompleted();
-
 protected:
+    virtual QUrl BuildDeviceUrlForCommand(const QString& command) const;
+
     QNetworkAccessManager network_manager_;
     QUrl device_url_;
     AlpacaAPIVersion api_version_ {AlpacaAPIVersion::Unknown};

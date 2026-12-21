@@ -46,6 +46,7 @@ set(SKYTECH_TOP_SOURCES
     ${PROJECT_SOURCE_DIR}/src/Alpaca/ASCOMAlpaca.cpp
     ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaServer.cpp
     ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaDevice.cpp
+    ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaController.cpp
     ${PROJECT_SOURCE_DIR}/src/Alpaca/AlpacaTelescopeController.cpp
     ${PROJECT_SOURCE_DIR}/src/Global.cpp
 )

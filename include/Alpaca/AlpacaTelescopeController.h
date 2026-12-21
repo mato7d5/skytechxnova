@@ -43,6 +43,9 @@ public:
 
     void Connect();
 
+public slots:
+    void OnSetupCompleted();
+
 private:
    
 };
