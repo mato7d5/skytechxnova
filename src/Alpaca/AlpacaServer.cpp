@@ -25,9 +25,12 @@ License text: COPYING (in the source tree),
 
 #include "Alpaca/AlpacaServer.h"
 
+#include <QRandomGenerator>
+
 AlpacaServer::AlpacaServer(const QHostAddress &address, int port) :
     address_(address),
-    port_(port) 
+    port_(port),
+    client_id_(QRandomGenerator::global()->generate())
 {
 
 }

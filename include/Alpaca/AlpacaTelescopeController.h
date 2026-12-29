@@ -31,7 +31,7 @@ License text: COPYING (in the source tree),
 
 class AlpacaTelescopeController : public AlpacaController {
 public:
-    explicit AlpacaTelescopeController(const QUrl& device_url);
+    explicit AlpacaTelescopeController(const QUrl& device_url, int client_id);
     virtual ~AlpacaTelescopeController() noexcept = default;
 
     AlpacaTelescopeController(const AlpacaTelescopeController&) = default;
@@ -47,7 +47,8 @@ public slots:
     void OnSetupCompleted();
 
 private:
-   
+    void ConnectV4();
+    void ConnectV3();
 };
 
 #endif // __ALPACA_TELESCOPE_CONTROLLER_H__

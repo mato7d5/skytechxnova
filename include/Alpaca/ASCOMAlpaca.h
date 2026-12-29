@@ -56,7 +56,7 @@ private slots:
     void OnLoadDevicesOnServer(QSharedPointer<AlpacaServer> server);
 
 private:
-    static const int discovery_port_ = 32227;
+    static constexpr int discovery_port_ = 32227;
 
     QNetworkAccessManager network_manager_;
     QList<QSharedPointer<AlpacaServer>> servers_;

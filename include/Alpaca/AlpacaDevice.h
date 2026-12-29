@@ -30,6 +30,8 @@ License text: COPYING (in the source tree),
 #include <QSharedPointer>
 #include <QUrl>
 
+#include <cstdint>
+
 class AlpacaServer;
 class AlpacaController;
 class QHostAddress;
@@ -41,7 +43,11 @@ enum class AlpacaDeviceType {
 
 class AlpacaDevice final  {
 public:
-    AlpacaDevice(QSharedPointer<AlpacaServer> server, const QString &device_name, const QString &device_unique_id, int device_number);
+    AlpacaDevice(QSharedPointer<AlpacaServer> server, 
+        const QString &device_name, 
+        const QString &device_unique_id, 
+        std::int32_t device_number);
+        
     ~AlpacaDevice() noexcept = default;
 
     AlpacaDevice(const AlpacaDevice&) = default;
@@ -51,11 +57,11 @@ public:
 
     QString DeviceName() const { return device_name_; }
     QString DeviceUniqueId() const { return device_unique_id_; }
-    int DeviceNumber() const { return device_number_; }
+    std::int32_t DeviceNumber() const { return device_number_; }
     AlpacaDeviceType DeviceType() const { return device_type_; }
 
     QString GetDeviceAsString() const;
-    int GetDevicePort() const;
+    std::int32_t GetDevicePort() const;
 
     QSharedPointer<AlpacaController> Controller() const noexcept { return controller_; }
 
@@ -64,11 +70,11 @@ protected:
     QSharedPointer<AlpacaController> controller_ {nullptr};
     QString device_name_;
     QString device_unique_id_;
-    int device_number_;
+    std::int32_t device_number_;
     AlpacaDeviceType device_type_;
 
 private:
-    static QUrl GetDeviceUrl(const QHostAddress& address, int port, const QString& device_type, int device_number);
+    static QUrl GetDeviceUrl(const QHostAddress& address, std::int32_t port, const QString& device_type, std::int32_t device_number);
 };
 
 #endif // __ALPACA_DEVICE_H__

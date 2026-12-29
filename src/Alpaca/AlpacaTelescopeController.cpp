@@ -25,18 +25,18 @@ License text: COPYING (in the source tree),
 
 #include "Alpaca/AlpacaTelescopeController.h"
 
-AlpacaTelescopeController::AlpacaTelescopeController(const QUrl& device_url)
-    : AlpacaController(device_url) 
-{
+#include <QUrlQuery>
 
+AlpacaTelescopeController::AlpacaTelescopeController(const QUrl& device_url, int client_id)
+    : AlpacaController(device_url, client_id) 
+{
+    connect(this, &AlpacaTelescopeController::SetupCompleted, this, &AlpacaTelescopeController::OnSetupCompleted);
 }
 
 void AlpacaTelescopeController::Setup() {
     QUrl url = BuildDeviceUrlForCommand("interfaceversion");
     if (url.isEmpty())
         return;
-
-    connect(this, &AlpacaTelescopeController::SetupCompleted, this, &AlpacaTelescopeController::OnSetupCompleted);
 
     QNetworkRequest request(url);
     request.setTransferTimeout(5000);
@@ -77,7 +77,8 @@ void AlpacaTelescopeController::Setup() {
             default:
                 api_version_ = AlpacaAPIVersion::Unknown;
                 emit ErrorOccurred("Unsupported API version");
-                break;
+
+                return;
         }
 
         emit SetupCompleted();
@@ -91,12 +92,22 @@ void AlpacaTelescopeController::Connect() {
     
     QNetworkRequest request(url);
     request.setTransferTimeout(5000);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
 
-    QNetworkReply* reply = network_manager_.get(request);
+    QUrlQuery params;
+    params.addQueryItem("ClientID", QString::number(client_id_));
+    params.addQueryItem("ClientTransactionID", QString::number(transaction_id_++));
+
+    QNetworkReply* reply = network_manager_.put(request, params.query(QUrl::FullyEncoded).toUtf8());
     connect(reply, &QNetworkReply::finished, this, [this, reply] () {
         reply->deleteLater();
 
         if (reply->error() != QNetworkReply::NoError) {
+            auto http_code = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+            if (http_code == 400) {
+
+            }
+            
             emit ErrorOccurred(reply->errorString());
             return;
         }

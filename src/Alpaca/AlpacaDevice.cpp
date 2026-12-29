@@ -28,7 +28,10 @@ License text: COPYING (in the source tree),
 #include "Alpaca/AlpacaController.h"
 #include "Alpaca/AlpacaTelescopeController.h"
 
-AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, const QString &device_name, const QString &device_unique_id, int device_number)
+AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, 
+    const QString &device_name, 
+    const QString &device_unique_id, 
+    std::int32_t device_number)
     : server_(server),
       device_name_(device_name),
       device_unique_id_(device_unique_id),
@@ -38,7 +41,7 @@ AlpacaDevice::AlpacaDevice(const QSharedPointer<AlpacaServer> server, const QStr
         device_type_ = AlpacaDeviceType::Telescope;
         controller_ = QSharedPointer<AlpacaTelescopeController>::create(GetDeviceUrl(server_->Address(),
                                                                  server_->Port(),
-                                                                 "telescope", device_number_));
+                                                                 "telescope", device_number_), server_->ClientId());
     }
     else {
         device_type_ = AlpacaDeviceType::Other;
@@ -50,11 +53,11 @@ QString AlpacaDevice::GetDeviceAsString() const {
     return QString("%1 - %2 (%3)").arg(server_->Address().toString()).arg(device_name_).arg(device_number_);
 }
 
-int AlpacaDevice::GetDevicePort() const {
+std::int32_t AlpacaDevice::GetDevicePort() const {
     return server_->Port();
 }
 
-QUrl AlpacaDevice::GetDeviceUrl(const QHostAddress& address, int port, const QString& device_type, int device_number) {
+QUrl AlpacaDevice::GetDeviceUrl(const QHostAddress& address, std::int32_t port, const QString& device_type, std::int32_t device_number) {
     QUrl url;
 
     url.setScheme("http");

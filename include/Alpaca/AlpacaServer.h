@@ -44,6 +44,7 @@ public:
 
     const QHostAddress& Address() const noexcept { return address_; }
     int Port() const noexcept { return port_; }
+    int ClientId() const noexcept { return client_id_; }
 
     void AddDevice(QSharedPointer<AlpacaDevice> device);
 
@@ -65,6 +66,7 @@ private:
     QHostAddress address_;
     QList<QSharedPointer<AlpacaDevice>> devices_;
     int port_;
+    const int client_id_;
 };
 
 #endif // __ALPACA_SERVER_H__

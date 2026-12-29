@@ -47,7 +47,7 @@ class AlpacaController : public QObject {
     Q_OBJECT
 
 public:
-    explicit AlpacaController(const QUrl& device_url) : QObject(), device_url_(device_url) {}
+    explicit AlpacaController(const QUrl& device_url, int client_id) : QObject(), device_url_(device_url), client_id_(client_id) {}
     virtual ~AlpacaController() noexcept = default;
 
     AlpacaController(const AlpacaController&) = default;
@@ -66,7 +66,9 @@ protected:
 
     QNetworkAccessManager network_manager_;
     QUrl device_url_;
-    AlpacaAPIVersion api_version_ {AlpacaAPIVersion::Unknown};
+    unsigned int transaction_id_ { 1 };
+    int client_id_ { 0 };
+    AlpacaAPIVersion api_version_ { AlpacaAPIVersion::Unknown };
 };
 
 #endif // __ALPACA_CONTROLLER_H__
