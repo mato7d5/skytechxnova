@@ -30,7 +30,7 @@ License text: COPYING (in the source tree),
 AlpacaServer::AlpacaServer(const QHostAddress &address, int port) :
     address_(address),
     port_(port),
-    client_id_(QRandomGenerator::global()->generate())
+    client_id_(QRandomGenerator::global()->bounded(1, 65536))
 {
 
 }

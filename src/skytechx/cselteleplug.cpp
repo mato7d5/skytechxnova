@@ -120,7 +120,10 @@ void CSelTelePlug::onOk()
     auto app_telescope = GetApplicationTelescope();
     app_telescope->device_ = *telescope;
     
-    app_telescope->device_->Controller()->Setup();
+    auto controller = app_telescope->device_->Controller();
+    
+    connect(controller.get(), &AlpacaController::Connected, this, &CSelTelePlug::OnTelescopeConnected);
+    controller->Setup();
 
     if (ui_->observerOptionNoneRadioButton->isChecked())
         app_telescope->tele_observer_location_mode_ = TP_OBS_LOC_MODE_NONE;
@@ -132,7 +135,8 @@ void CSelTelePlug::onOk()
     QSettings set;
     set.setValue("tp_obs_loc_mode", app_telescope->tele_observer_location_mode_);  
 
-    QDialog::accept();
+    ui_->statusLabel->setStyleSheet("color: green;");
+    ui_->statusLabel->setText(tr("Telescope is connecting."));
 }
 
 // on Cancel ///////////////////////////////
@@ -174,4 +178,11 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
 void CSelTelePlug::OnAlpacaTimeout() {
     ui_->statusLabel->setStyleSheet("color: black;");
     ui_->statusLabel->clear();
+}
+
+void CSelTelePlug::OnTelescopeConnected() {
+    ui_->statusLabel->setStyleSheet("color: green;");
+    ui_->statusLabel->setText(tr("Telescope connected."));
+
+    QDialog::accept();
 }

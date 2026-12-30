@@ -88,6 +88,5 @@ void AlpacaTelescopeController::Setup() {
 
 // slots
 void AlpacaTelescopeController::OnSetupCompleted() {
-    if (api_version_ == AlpacaAPIVersion::V4)
-        Connect();
+    Connect();
 }

@@ -6272,6 +6272,16 @@ Do you wish show this dialog window next time?</source>
         <source>Discovering Alpaca servers...</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location line="+84"/>
+        <source>Telescope is connecting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Telescope connected.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>CSetHorizon</name>

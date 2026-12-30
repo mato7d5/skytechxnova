@@ -6458,7 +6458,17 @@ Chcete toto dialógové okno zobraziť aj nabudúce?</translation>
     <message>
         <location filename="../src/skytechx/cselteleplug.cpp" line="+55"/>
         <source>Discovering Alpaca servers...</source>
-        <translation type="unfinished">Hľadanie Alpaca serverov ...</translation>
+        <translation>Hľadanie Alpaca serverov ...</translation>
+    </message>
+    <message>
+        <location line="+84"/>
+        <source>Telescope is connecting.</source>
+        <translation>Pripájanie ďalekohľadu.</translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>Telescope connected.</source>
+        <translation>Ďalekohľad je pripojený.</translation>
     </message>
 </context>
 <context>
