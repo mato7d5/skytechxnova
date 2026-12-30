@@ -45,7 +45,8 @@ enum class AlpacaAPIVersion {
 };
 
 enum class AlpacaControllerProperty {
-    CanSlew
+    CanSlew,
+    Connected
 };
 
 class AlpacaController : public QObject {
@@ -64,6 +65,8 @@ public:
     virtual void Disconnect();
 
     virtual void ExecutePropertyQuery(AlpacaControllerProperty property);
+
+    virtual bool IsConnected() const noexcept final { return connected_; }
 
 signals:
     void ErrorOccurred(const QString& error_message);

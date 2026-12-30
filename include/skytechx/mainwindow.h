@@ -158,6 +158,9 @@ protected:
 
 private:
     void CheckCanSlew();
+    void CheckConnection();
+
+    void UpdateTelescopeUIControls(bool connected);
 
 private slots:
     void slotTelePlugTimer();
@@ -173,33 +176,19 @@ private slots:
     void on_actionDec_dso_mag_triggered();
     void on_action_zoom_1_triggered();
     void on_action_zoom_5_triggered();
-
     void on_action_zoom_10_triggered();
-
     void on_action_zoom_20_triggered();
-
     void on_action_zoom_45_triggered();
-
     void on_action_zoom_90_triggered();
-
     void on_actionExport_map_to_image_triggered();
-
     void on_actionPrint_triggered();
-
     void on_actionCopy_map_to_clipboard_triggered();
-
     void on_actionAtlas_mode_Pole_Up_triggered();
-
     void on_actionHorizon_mode_Zenith_up_triggered();
-
     void on_actionSet_JD_triggered();
-
     void on_actionSet_local_time_triggered();
-
     void on_actionSet_UTC_time_triggered();
-
     void on_actionSet_current_time_triggered();
-
     void on_actionDeltaT_triggered();
 
     void on_actionShow_sidebar_toggled(bool arg1);
@@ -263,15 +252,10 @@ private slots:
     void on_actionAutomatic_grid_triggered();
 
     void on_actionRealtime_triggered(bool checked);
-
     void on_actionDay_Night_triggered();
-
     void on_actionSOHO_Sun_images_triggered();
-
     void on_actionPlanet_visibility_triggered();
-
     void on_actionMoon_calendary_triggered();
-
     void on_actionSetting_triggered();
 
     void on_pushButton_2_clicked();
@@ -279,9 +263,7 @@ private slots:
     void on_actionConnect_device_triggered();
 
     void on_actionSelect_world_location_triggered();
-
     void on_actionDisconnect_triggered();
-
     void on_actionFind_telescope_triggered();
 
     void on_actionTelescope_triggered();
@@ -335,12 +317,8 @@ private slots:
     void on_actionShow_all_triggered();
 
     void on_actionStar_in_Tycho_catalogue_triggered();
-
-
     void on_actionAntialiasing_triggered(bool checked);
-
     void on_actionSymbol_Real_planet_rendering_triggered(bool checked);
-
     void on_actionComets_triggered();
 
     void on_actionComet_triggered();
@@ -629,6 +607,7 @@ private slots:
     void on_actionHiPS_Adjustment_triggered(bool checked);
     void on_actionShortcut_settings_triggered();
     void OnAlpacaPropertyQueryCompleted(AlpacaControllerProperty property, bool value);
+    void OnTelescopeDisconnected();
 
 private:
     Ui::MainWindow *ui;

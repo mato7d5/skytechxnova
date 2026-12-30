@@ -114,16 +114,21 @@ void AlpacaController::PollConneting(bool connected) {
         }
 
         bool status = doc.object().value("Value").toBool();
-        if (status) {
-            if (connected) {
-                this->connected_ = true;
-                emit Connected();
-            } 
-            else {
-                this->connected_ = false;
-                emit Disconnected();
-            }
+       
+        if (connected) {
+            this->connected_ = status;
 
+            if (status)
+                emit Connected();
+
+            return;
+        } 
+        else {
+            this->connected_ = status;
+
+            if (!status)
+                emit Disconnected();
+            
             return;
         }
     });
@@ -187,6 +192,9 @@ void AlpacaController::ExecutePropertyQuery(AlpacaControllerProperty property) {
     switch (property) {
         case AlpacaControllerProperty::CanSlew:
             property_str = "canslew";
+            break;
+        case AlpacaControllerProperty::Connected:
+            property_str = "connected";
             break;
         default:
             emit ErrorOccurred("Unsupported property");

@@ -1501,7 +1501,9 @@ void MainWindow::fillQuickInfo(ofiItem_t *item, bool update)
     ui->checkBox_5->setEnabled(true);
     ui->cb_extInfo->setEnabled(true);
     ui->action_Last_search_object->setEnabled(true);
+
     CheckCanSlew();
+    CheckConnection();
 }
 
 ////////////////////////////////////////
@@ -2829,8 +2831,11 @@ void MainWindow::on_actionConnect_device_triggered()
         
         disconnect(controller.get(), &AlpacaController::AlpacaPropertyQueryCompleted, this, nullptr);
         connect(controller.get(), &AlpacaController::AlpacaPropertyQueryCompleted, this, &MainWindow::OnAlpacaPropertyQueryCompleted);
+        connect(controller.get(), &AlpacaController::Disconnected, this, &MainWindow::OnTelescopeDisconnected);
         
+        CheckConnection();
         CheckCanSlew();
+
        /* connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), this, SLOT(checkSlewButton()));
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionDisconnect, SLOT(setEnabled(bool)));
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionTPStop, SLOT(setEnabled(bool)));
@@ -2963,9 +2968,9 @@ void MainWindow::on_actionSelect_world_location_triggered()
 void MainWindow::on_actionDisconnect_triggered()
 ////////////////////////////////////////////////
 {
-    QSettings set;
+    QSettings settings;
 
-    if (set.value("show_disconnect_msg", true).toBool())
+    if (settings.value("show_disconnect_msg", true).toBool())
     {
         QCheckBox *cb = new QCheckBox(tr("Don't show this message again"));
         QMessageBox msg(QObject::tr("Question"),
@@ -2976,7 +2981,7 @@ void MainWindow::on_actionDisconnect_triggered()
 
         int rtv = msg.exec();
 
-        set.setValue("show_disconnect_msg", !msg.checkBox()->isChecked());
+        settings.setValue("show_disconnect_msg", !msg.checkBox()->isChecked());
 
         if (rtv == QMessageBox::No)
         {
@@ -2985,6 +2990,15 @@ void MainWindow::on_actionDisconnect_triggered()
     }
 
 //    tpUnloadDriver(this);
+
+    auto telescope = GetApplicationTelescope();
+    if (telescope && telescope->device_) {
+        auto controller = telescope->device_->Controller();
+
+        if (controller->IsConnected())
+            controller->Disconnect();
+    }
+
     ui->widget->repaintMap();
 }
 
@@ -5425,11 +5439,14 @@ void MainWindow::on_actionShortcut_settings_triggered()
 
 void MainWindow::OnAlpacaPropertyQueryCompleted(AlpacaControllerProperty property, bool value) {
    switch (property) {
-       case AlpacaControllerProperty::CanSlew:
-           ui->moveToObjectBtn->setEnabled(value);
-           break;
-       default:
-           break;
+        case AlpacaControllerProperty::CanSlew:
+            ui->moveToObjectBtn->setEnabled(value);
+            break;
+        case AlpacaControllerProperty::Connected:
+            UpdateTelescopeUIControls(value);
+            break;
+        default:
+            break;
    }
 }
 
@@ -5441,4 +5458,40 @@ void MainWindow::CheckCanSlew() {
         if (controller)
             controller->ExecutePropertyQuery(AlpacaControllerProperty::CanSlew);
     }
+}
+
+void MainWindow::CheckConnection() {
+    auto telescope = GetApplicationTelescope();
+
+    if (telescope && telescope->device_) {
+        auto controller = telescope->device_->Controller();
+        if (controller)
+            controller->ExecutePropertyQuery(AlpacaControllerProperty::Connected);
+    }
+}
+
+void MainWindow::UpdateTelescopeUIControls(bool connected) {
+    ui->actionDisconnect->setEnabled(connected);
+    ui->actionTPStop->setEnabled(connected);
+    ui->actionFind_telescope->setEnabled(connected);
+    ui->actionSlew_telescope_to_screen_center->setEnabled(connected);
+    ui->actionTelescope->setEnabled(connected);
+    ui->actionVery_fast_100ms->setEnabled(connected);
+    ui->actionFast_250ms->setEnabled(connected);
+    ui->actionVery_slow_1000ms->setEnabled(connected);
+    ui->actionSlow_500ms->setEnabled(connected);
+    ui->pb_tc_down->setEnabled(connected);
+    ui->pb_tc_up->setEnabled(connected);
+    ui->pb_tc_left->setEnabled(connected);
+    ui->pb_tc_right->setEnabled(connected);
+    ui->pb_tp_stop->setEnabled(connected);
+    ui->pb_tc_find->setEnabled(connected);
+
+    ui->widget->repaintMap();
+}
+
+void MainWindow::OnTelescopeDisconnected() {
+    UpdateTelescopeUIControls(false);
+
+    ui->widget->repaintMap();
 }
