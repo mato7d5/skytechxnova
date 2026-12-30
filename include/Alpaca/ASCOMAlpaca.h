@@ -46,7 +46,7 @@ public:
 
 signals:
     void ErrorOccurred(const QString &error);
-    void TimedFinished(int server_count);
+    void Timeout();
     void LoadDevicesOnServer(QSharedPointer<AlpacaServer> server);
     void AlpacaServerLoaded(const QSharedPointer<AlpacaServer> server);
 

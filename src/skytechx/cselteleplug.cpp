@@ -47,7 +47,12 @@ CSelTelePlug::CSelTelePlug(QWidget *parent) :
 
     alpaca_ = std::make_unique<ASCOMAlpaca>(this);
     connect(alpaca_.get(), &ASCOMAlpaca::AlpacaServerLoaded, this, &CSelTelePlug::OnLoadedAlpacaServer);
+    connect(alpaca_.get(), &ASCOMAlpaca::Timeout, this, &CSelTelePlug::OnAlpacaTimeout);
+    
     alpaca_->StartDiscovery(5000);
+
+    ui_->statusLabel->setStyleSheet("color: green;");
+    ui_->statusLabel->setText(tr("Discovering Alpaca servers..."));
 
     app_telescope->tele_observer_location_mode_ = set.value("tp_obs_loc_mode", TP_OBS_LOC_MODE_NONE).toInt();
 
@@ -164,4 +169,9 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
     }
 
     telescopes_.append(telescopes);
+}
+
+void CSelTelePlug::OnAlpacaTimeout() {
+    ui_->statusLabel->setStyleSheet("color: black;");
+    ui_->statusLabel->clear();
 }

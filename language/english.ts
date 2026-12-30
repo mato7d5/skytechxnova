@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="en">
+<TS version="2.1" language="en_US">
 <context>
     <name>AstComDownTypeDlg</name>
     <message>
@@ -221,7 +221,7 @@ Zoom by mouse wheel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/c3dsolar.cpp" line="+62"/>
+        <location filename="../src/skytechx/c3dsolar.cpp" line="+62"/>
         <source>Black</source>
         <translation type="unfinished"></translation>
     </message>
@@ -307,7 +307,7 @@ Zoom by mouse wheel</source>
 <context>
     <name>C3DSolarWidget</name>
     <message>
-        <location filename="../src/c3dsolarwidget.cpp" line="+361"/>
+        <location filename="../src/skytechx/c3dsolarwidget.cpp" line="+361"/>
         <source>Sun</source>
         <translation type="unfinished"></translation>
     </message>
@@ -386,7 +386,7 @@ Zoom by mouse wheel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cabout.cpp" line="+134"/>
+        <location filename="../src/skytechx/cabout.cpp" line="+134"/>
         <source>&lt;b&gt;Main DSO catalogue&lt;/b&gt;&lt;br&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -410,7 +410,7 @@ Zoom by mouse wheel</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/caddcustomobject.cpp" line="+51"/>
+        <location filename="../src/skytechx/caddcustomobject.cpp" line="+51"/>
         <source>Custom catalogue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -445,7 +445,7 @@ Zoom by mouse wheel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/caddcustomobject.cpp" line="+57"/>
+        <location filename="../src/skytechx/caddcustomobject.cpp" line="+57"/>
         <source>Create new catalogue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -554,7 +554,7 @@ Zoom by mouse wheel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cadvsearch.cpp" line="+153"/>
+        <location filename="../src/skytechx/cadvsearch.cpp" line="+153"/>
         <source>Not found!!!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -577,7 +577,7 @@ Zoom by mouse wheel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/castcomsearch.cpp" line="+44"/>
+        <location filename="../src/skytechx/castcomsearch.cpp" line="+44"/>
         <source>Search a asteroid</source>
         <translation type="unfinished"></translation>
     </message>
@@ -655,7 +655,7 @@ Zoom by mouse wheel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/casterdlg.cpp" line="+532"/>
+        <location filename="../src/skytechx/casterdlg.cpp" line="+532"/>
         <source>Save current catalogue to disc?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -797,7 +797,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/casteredit.cpp" line="+41"/>
+        <location filename="../src/skytechx/casteredit.cpp" line="+41"/>
         <source>Unnamed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -815,7 +815,7 @@ Do you wish show this dialog window next time?</source>
 <context>
     <name>CAstro</name>
     <message>
-        <location filename="../src/castro.cpp" line="+1677"/>
+        <location filename="../src/skytechx/castro.cpp" line="+1677"/>
         <source>New</source>
         <translation type="unfinished"></translation>
     </message>
@@ -974,7 +974,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cbinocularedit.cpp" line="+42"/>
+        <location filename="../src/skytechx/cbinocularedit.cpp" line="+42"/>
         <source>Unnamed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -992,7 +992,7 @@ Do you wish show this dialog window next time?</source>
 <context>
     <name>CBkImages</name>
     <message>
-        <location filename="../src/cbkimages.cpp" line="+242"/>
+        <location filename="../src/skytechx/cbkimages.cpp" line="+242"/>
         <source>Please wait...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1049,7 +1049,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cchartdialog.cpp" line="+127"/>
+        <location filename="../src/skytechx/cchartdialog.cpp" line="+127"/>
         <source>Date</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1127,7 +1127,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ccomdlg.cpp" line="+798"/>
+        <location filename="../src/skytechx/ccomdlg.cpp" line="+798"/>
         <source>Save current catalogue to disc?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1264,7 +1264,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ccomedit.cpp" line="+41"/>
+        <location filename="../src/skytechx/ccomedit.cpp" line="+41"/>
         <source>Unnamed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1283,7 +1283,7 @@ The new comets : %2</source>
     <name>CDSOCatalogue</name>
     <message>
         <location filename="../ui/cdsocatalogue.ui" line="+14"/>
-        <location filename="../src/cdsocatalogue.cpp" line="+449"/>
+        <location filename="../src/skytechx/cdsocatalogue.cpp" line="+449"/>
         <source>DSO Catalogue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1341,7 +1341,7 @@ The new comets : %2</source>
     </message>
     <message>
         <location line="-17"/>
-        <location filename="../src/cdsocatalogue.cpp" line="+99"/>
+        <location filename="../src/skytechx/cdsocatalogue.cpp" line="+99"/>
         <source>Show ext. filter</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1446,7 +1446,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdsocatalogue.cpp" line="-495"/>
+        <location filename="../src/skytechx/cdsocatalogue.cpp" line="-495"/>
         <source>Main DSO catalogue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1599,7 +1599,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdsocomnamesearch.cpp" line="+111"/>
+        <location filename="../src/skytechx/cdsocomnamesearch.cpp" line="+111"/>
         <source>Object not found!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1633,7 +1633,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdsogalerylist.cpp" line="+47"/>
+        <location filename="../src/skytechx/cdsogalerylist.cpp" line="+47"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1736,7 +1736,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdssdlg.cpp" line="+679"/>
+        <location filename="../src/skytechx/cdssdlg.cpp" line="+679"/>
         <source>Save DSS File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1777,7 +1777,7 @@ The new comets : %2</source>
 <context>
     <name>CDSSOpenDialog</name>
     <message>
-        <location filename="../src/cdssopendialog.cpp" line="+53"/>
+        <location filename="../src/skytechx/cdssopendialog.cpp" line="+53"/>
         <source>Rescale to</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1835,7 +1835,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdailyev.cpp" line="+69"/>
+        <location filename="../src/skytechx/cdailyev.cpp" line="+69"/>
         <location line="+211"/>
         <location line="+4"/>
         <source>Events for </source>
@@ -2013,7 +2013,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdbstarsdlg.cpp" line="+47"/>
+        <location filename="../src/skytechx/cdbstarsdlg.cpp" line="+47"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2051,7 +2051,7 @@ The new comets : %2</source>
 <context>
     <name>CDecSpinBox</name>
     <message>
-        <location filename="../src/CRADecSpinBox.cpp" line="+106"/>
+        <location filename="../src/skytechx/CRADecSpinBox.cpp" line="+106"/>
         <source>°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2109,7 +2109,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdeltat.cpp" line="+85"/>
+        <location filename="../src/skytechx/cdeltat.cpp" line="+85"/>
         <source>Use another DeltaT. Current value is %1 sec.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2135,7 +2135,7 @@ The new comets : %2</source>
 <context>
     <name>CDownload</name>
     <message>
-        <location filename="../src/cdownload.cpp" line="+159"/>
+        <location filename="../src/skytechx/cdownload.cpp" line="+159"/>
         <source>Cannot create file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2163,7 +2163,7 @@ The new comets : %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdownloadfile.cpp" line="+96"/>
+        <location filename="../src/skytechx/cdownloadfile.cpp" line="+96"/>
         <source>Save TLE File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2214,7 +2214,7 @@ The new comets : %2</source>
 <context>
     <name>CDrawing</name>
     <message>
-        <location filename="../src/cdrawing.cpp" line="+488"/>
+        <location filename="../src/skytechx/cdrawing.cpp" line="+488"/>
         <location line="+5"/>
         <source>Move object by mouse.
 </source>
@@ -2269,7 +2269,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdrawinglist.cpp" line="+46"/>
+        <location filename="../src/skytechx/cdrawinglist.cpp" line="+46"/>
         <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2318,7 +2318,7 @@ ESC : Cancel
 <context>
     <name>CDso</name>
     <message>
-        <location filename="../src/cdso.cpp" line="+310"/>
+        <location filename="../src/skytechx/cdso.cpp" line="+310"/>
         <source>Unknown object</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2422,7 +2422,7 @@ ESC : Cancel
 <context>
     <name>CEditSearch</name>
     <message>
-        <location filename="../src/ceditsearch.cpp" line="+48"/>
+        <location filename="../src/skytechx/ceditsearch.cpp" line="+48"/>
         <source>Find next</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2547,7 +2547,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cephlist.cpp" line="+117"/>
+        <location filename="../src/skytechx/cephlist.cpp" line="+117"/>
         <source>Minute(s)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2758,7 +2758,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cephtable.cpp" line="+44"/>
+        <location filename="../src/skytechx/cephtable.cpp" line="+44"/>
         <source>Ephemerides of </source>
         <oldsource>Ephemerids of </oldsource>
         <translation type="unfinished"></translation>
@@ -2827,7 +2827,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cfinderedit.cpp" line="+42"/>
+        <location filename="../src/skytechx/cfinderedit.cpp" line="+42"/>
         <source>Unnamed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2937,7 +2937,7 @@ ESC : Cancel
 <context>
     <name>CGalLoader</name>
     <message>
-        <location filename="../src/cgalery.cpp" line="+211"/>
+        <location filename="../src/skytechx/cgalery.cpp" line="+211"/>
         <source>Image was not found!!!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2965,7 +2965,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cgalery.cpp" line="-156"/>
+        <location filename="../src/skytechx/cgalery.cpp" line="-156"/>
         <source>Galery of </source>
         <translation>Gallery of </translation>
     </message>
@@ -3003,7 +3003,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cgetprofile.cpp" line="+56"/>
+        <location filename="../src/skytechx/cgetprofile.cpp" line="+56"/>
         <source>Black &amp; white</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3178,7 +3178,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/chorizoneditor.cpp" line="+56"/>
+        <location filename="../src/skytechx/chorizoneditor.cpp" line="+56"/>
         <location line="+44"/>
         <source>Open a File</source>
         <translation type="unfinished"></translation>
@@ -3202,7 +3202,7 @@ ESC : Cancel
 <context>
     <name>CImageView</name>
     <message>
-        <location filename="../src/cimageview.cpp" line="+54"/>
+        <location filename="../src/skytechx/cimageview.cpp" line="+54"/>
         <source>Rescale to screen size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3404,7 +3404,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cinsertfrmfield.cpp" line="+57"/>
+        <location filename="../src/skytechx/cinsertfrmfield.cpp" line="+57"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3496,7 +3496,7 @@ ESC : Cancel
 <context>
     <name>CLunarFeatures</name>
     <message>
-        <location filename="../src/clunarfeatures.cpp" line="+497"/>
+        <location filename="../src/skytechx/clunarfeatures.cpp" line="+497"/>
         <source>Diameter : %1 km</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3564,7 +3564,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/clunarfeaturessearch.cpp" line="+49"/>
+        <location filename="../src/skytechx/clunarfeaturessearch.cpp" line="+49"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3607,7 +3607,7 @@ ESC : Cancel
 <context>
     <name>CLvQInfo</name>
     <message>
-        <location filename="../src/clvqinfo.cpp" line="+82"/>
+        <location filename="../src/skytechx/clvqinfo.cpp" line="+82"/>
         <source>Quick information : </source>
         <translation type="unfinished"></translation>
     </message>
@@ -3620,7 +3620,7 @@ ESC : Cancel
 <context>
     <name>CMapView</name>
     <message>
-        <location filename="../src/cmapview.cpp" line="+1904"/>
+        <location filename="../src/skytechx/cmapview.cpp" line="+1904"/>
         <source>R.A. : %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3827,7 +3827,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cmooncal.cpp" line="+70"/>
+        <location filename="../src/skytechx/cmooncal.cpp" line="+70"/>
         <source>Moon</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3928,7 +3928,7 @@ ESC : Cancel
 <context>
     <name>CNameMagView</name>
     <message>
-        <location filename="../src/cnamemagview.cpp" line="+45"/>
+        <location filename="../src/skytechx/cnamemagview.cpp" line="+45"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3941,7 +3941,7 @@ ESC : Cancel
 <context>
     <name>CObjFillInfo</name>
     <message>
-        <location filename="../src/cobjfillinfo.cpp" line="+206"/>
+        <location filename="../src/skytechx/cobjfillinfo.cpp" line="+206"/>
         <source>Atlases</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5144,7 +5144,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cobjinfo.cpp" line="+140"/>
+        <location filename="../src/skytechx/cobjinfo.cpp" line="+140"/>
         <source>Equator radius</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5273,7 +5273,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cobjtracking.cpp" line="+328"/>
+        <location filename="../src/skytechx/cobjtracking.cpp" line="+328"/>
         <source>Track of </source>
         <translation type="unfinished"></translation>
     </message>
@@ -5312,7 +5312,7 @@ ESC : Cancel
     <name>CPlanetAltitude</name>
     <message>
         <location filename="../ui/cplanetaltitude.ui" line="+20"/>
-        <location filename="../src/cplanetaltitude.cpp" line="+122"/>
+        <location filename="../src/skytechx/cplanetaltitude.cpp" line="+122"/>
         <location line="+44"/>
         <source>Planet altitude</source>
         <translation type="unfinished"></translation>
@@ -5388,7 +5388,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cplanetaltitude.cpp" line="+5"/>
+        <location filename="../src/skytechx/cplanetaltitude.cpp" line="+5"/>
         <source>Time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5452,7 +5452,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cplanetsize.cpp" line="+190"/>
+        <location filename="../src/skytechx/cplanetsize.cpp" line="+190"/>
         <source>Diameter : </source>
         <translation type="unfinished"></translation>
     </message>
@@ -5545,7 +5545,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cplanetvis.cpp" line="+179"/>
+        <location filename="../src/skytechx/cplanetvis.cpp" line="+179"/>
         <source>Planet visibility at </source>
         <translation type="unfinished"></translation>
     </message>
@@ -5616,7 +5616,7 @@ ESC : Cancel
 <context>
     <name>CPushColorButton</name>
     <message>
-        <location filename="../src/cpushcolorbutton.cpp" line="+59"/>
+        <location filename="../src/skytechx/cpushcolorbutton.cpp" line="+59"/>
         <source>Set color...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5624,7 +5624,7 @@ ESC : Cancel
 <context>
     <name>CRASpinBox</name>
     <message>
-        <location filename="../src/CRADecSpinBox.cpp" line="-69"/>
+        <location filename="../src/skytechx/CRADecSpinBox.cpp" line="-69"/>
         <source>h</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5680,7 +5680,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/crestoretm.cpp" line="+129"/>
+        <location filename="../src/skytechx/crestoretm.cpp" line="+129"/>
         <location line="+2"/>
         <source>N/A</source>
         <translation type="unfinished"></translation>
@@ -5729,7 +5729,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csatevents.cpp" line="+79"/>
+        <location filename="../src/skytechx/csatevents.cpp" line="+79"/>
         <source>Events for %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5798,7 +5798,7 @@ ESC : Cancel
 <context>
     <name>CSatelliteChartWidget</name>
     <message>
-        <location filename="../src/csatelliteevent.cpp" line="+226"/>
+        <location filename="../src/skytechx/csatelliteevent.cpp" line="+226"/>
         <source>N/A</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5861,7 +5861,7 @@ ESC : Cancel
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csatellitedlg.cpp" line="+48"/>
+        <location filename="../src/skytechx/csatellitedlg.cpp" line="+48"/>
         <source>Save current catalogue to disc?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5984,7 +5984,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csaveimage.cpp" line="+162"/>
+        <location filename="../src/skytechx/csaveimage.cpp" line="+162"/>
         <source>JPG Quality : %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6094,7 +6094,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csellanguage.cpp" line="+111"/>
+        <location filename="../src/skytechx/csellanguage.cpp" line="+111"/>
         <source>Information</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6238,7 +6238,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+18"/>
         <source>Observer options</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6267,6 +6267,11 @@ Do you wish show this dialog window next time?</source>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/skytechx/cselteleplug.cpp" line="+55"/>
+        <source>Discovering Alpaca servers...</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>CSetHorizon</name>
@@ -6291,7 +6296,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csethorizon.cpp" line="+54"/>
+        <location filename="../src/skytechx/csethorizon.cpp" line="+54"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6477,7 +6482,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csetposition.cpp" line="+125"/>
+        <location filename="../src/skytechx/csetposition.cpp" line="+125"/>
         <source>FOV : </source>
         <translation type="unfinished"></translation>
     </message>
@@ -6546,7 +6551,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csettime.cpp" line="+45"/>
+        <location filename="../src/skytechx/csettime.cpp" line="+45"/>
         <source>Set local time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6629,7 +6634,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5639"/>
+        <location line="+5646"/>
         <source>Park the telescope before disconnection</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6656,7 +6661,22 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+342"/>
+        <location line="+18"/>
+        <source>Ascom Alpaca Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>ASCOM Remote Server:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>ASCOM Remote Server Port:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+341"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6677,7 +6697,7 @@ Do you wish show this dialog window next time?</source>
     </message>
     <message>
         <location line="+15"/>
-        <location filename="../src/csetting.cpp" line="+782"/>
+        <location filename="../src/skytechx/csetting.cpp" line="+792"/>
         <source>Server is running</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6717,7 +6737,7 @@ Do you wish show this dialog window next time?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-6211"/>
+        <location line="-6257"/>
         <source>Map profile</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7194,7 +7214,7 @@ Do you wish show this dialog window next time?</source>
         <location line="+105"/>
         <location line="+421"/>
         <location line="+134"/>
-        <location filename="../src/csetting.cpp" line="-300"/>
+        <location filename="../src/skytechx/csetting.cpp" line="-300"/>
         <source>Color</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7205,12 +7225,12 @@ Do you wish show this dialog window next time?</source>
     </message>
     <message>
         <location line="+27"/>
-        <location line="+2929"/>
+        <location line="+2975"/>
         <source>Comets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2893"/>
+        <location line="-2939"/>
         <location line="+115"/>
         <source>Symbol radius</source>
         <translation type="unfinished"></translation>
@@ -7223,12 +7243,12 @@ Do you wish show this dialog window next time?</source>
     </message>
     <message>
         <location line="-56"/>
-        <location line="+2863"/>
+        <location line="+2909"/>
         <source>Asteroids</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2671"/>
+        <location line="-2717"/>
         <source>Yearly drift</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7271,7 +7291,7 @@ Do you wish show this dialog window next time?</source>
         <location line="+118"/>
         <location line="+118"/>
         <location line="+118"/>
-        <location filename="../src/csetting.cpp" line="+750"/>
+        <location filename="../src/skytechx/csetting.cpp" line="+756"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7320,12 +7340,12 @@ Do you wish show this dialog window next time?</source>
     </message>
     <message>
         <location line="+26"/>
-        <location line="+2900"/>
+        <location line="+2946"/>
         <source>Satellites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2864"/>
+        <location line="-2910"/>
         <source>Symbol multiplier</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7375,7 +7395,7 @@ Do you wish show this dialog window next time?</source>
         <location line="+118"/>
         <location line="+118"/>
         <location line="+118"/>
-        <location filename="../src/csetting.cpp" line="-804"/>
+        <location filename="../src/skytechx/csetting.cpp" line="-810"/>
         <source>Show</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7509,7 +7529,7 @@ Do you wish show this dialog window next time?</source>
         <location line="+154"/>
         <location line="+6"/>
         <location line="+10"/>
-        <location filename="../src/csetting.cpp" line="-109"/>
+        <location filename="../src/skytechx/csetting.cpp" line="-109"/>
         <location line="+155"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
@@ -7692,7 +7712,7 @@ Do you wish show this dialog window next time?</source>
     </message>
     <message>
         <location line="+75"/>
-        <location filename="../src/csetting.cpp" line="-170"/>
+        <location filename="../src/skytechx/csetting.cpp" line="-170"/>
         <source>Meteor showers</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7783,12 +7803,12 @@ Do you wish show this dialog window next time?</source>
     </message>
     <message>
         <location line="+28"/>
-        <location line="+1122"/>
+        <location line="+1168"/>
         <source>HiPS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1114"/>
+        <location line="-1160"/>
         <source>Memory cash size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8031,7 +8051,7 @@ then PLAN404 or VSOP87 is used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="+153"/>
         <source>Online data</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8061,7 +8081,7 @@ then PLAN404 or VSOP87 is used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csetting.cpp" line="-187"/>
+        <location filename="../src/skytechx/csetting.cpp" line="-194"/>
         <source>24x24 (Default size)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8078,12 +8098,12 @@ then PLAN404 or VSOP87 is used</source>
     <message>
         <location line="+5"/>
         <location line="+1"/>
-        <location line="+2516"/>
+        <location line="+2529"/>
         <source>Used : %1 MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2402"/>
+        <location line="-2408"/>
         <source>At startup only</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8173,13 +8193,13 @@ then PLAN404 or VSOP87 is used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ui/csetting.ui" line="-2299"/>
-        <location filename="../src/csetting.cpp" line="+1"/>
+        <location filename="../ui/csetting.ui" line="-2345"/>
+        <location filename="../src/skytechx/csetting.cpp" line="+1"/>
         <source>Tracking</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csetting.cpp" line="+1"/>
+        <location filename="../src/skytechx/csetting.cpp" line="+1"/>
         <source>PPMXL Catalogue</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8220,12 +8240,12 @@ then PLAN404 or VSOP87 is used</source>
     </message>
     <message>
         <location filename="../ui/csetting.ui" line="-1532"/>
-        <location filename="../src/csetting.cpp" line="+111"/>
+        <location filename="../src/skytechx/csetting.cpp" line="+111"/>
         <source>Show all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csetting.cpp" line="+2"/>
+        <location filename="../src/skytechx/csetting.cpp" line="+2"/>
         <source>If checkbox is unchecked show only object
 with magnitude information</source>
         <translation type="unfinished"></translation>
@@ -8311,12 +8331,12 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+280"/>
+        <location line="+282"/>
         <source>UCAC4 must be in writable folder!!!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+579"/>
+        <location line="+583"/>
         <source>Load this profile?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8643,7 +8663,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/csolarsystem.cpp" line="+46"/>
+        <location filename="../src/skytechx/csolarsystem.cpp" line="+46"/>
         <source>Inner Solar system</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8661,7 +8681,7 @@ with magnitude information</source>
 <context>
     <name>CStatusBar</name>
     <message>
-        <location filename="../src/cstatusbar.cpp" line="+257"/>
+        <location filename="../src/skytechx/cstatusbar.cpp" line="+257"/>
         <source>Constellation under cursor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8780,7 +8800,7 @@ with magnitude information</source>
     </message>
     <message>
         <location line="-7"/>
-        <location filename="../src/cteleeditdlg.cpp" line="+50"/>
+        <location filename="../src/skytechx/cteleeditdlg.cpp" line="+50"/>
         <source>Focal distance</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8795,7 +8815,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cteleeditdlg.cpp" line="+1"/>
+        <location filename="../src/skytechx/cteleeditdlg.cpp" line="+1"/>
         <source>Field of view</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8843,7 +8863,7 @@ with magnitude information</source>
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../src/ctimedialog.cpp" line="+142"/>
+        <location filename="../src/skytechx/ctimedialog.cpp" line="+142"/>
         <source>UTC Time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8879,7 +8899,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ctimedialog.cpp" line="-94"/>
+        <location filename="../src/skytechx/ctimedialog.cpp" line="-94"/>
         <source>January (I)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8982,7 +9002,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ctimelapsepref.cpp" line="+45"/>
+        <location filename="../src/skytechx/ctimelapsepref.cpp" line="+45"/>
         <source>Seconds</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9050,7 +9070,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ctimewidget.cpp" line="+78"/>
+        <location filename="../src/skytechx/ctimewidget.cpp" line="+78"/>
         <source> sec.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9083,7 +9103,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ctipofday.cpp" line="+87"/>
+        <location filename="../src/skytechx/ctipofday.cpp" line="+87"/>
         <source>During object search on toolbar press Enter + Shift to locate the object with current field of view.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9173,7 +9193,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ctracklist.cpp" line="+45"/>
+        <location filename="../src/skytechx/ctracklist.cpp" line="+45"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9196,7 +9216,7 @@ with magnitude information</source>
 <context>
     <name>CTycho</name>
     <message>
-        <location filename="../src/tycho.cpp" line="+340"/>
+        <location filename="../src/skytechx/tycho.cpp" line="+340"/>
         <source>Please wait...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9255,7 +9275,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ctychosearch.cpp" line="+114"/>
+        <location filename="../src/skytechx/ctychosearch.cpp" line="+114"/>
         <source>Star not found!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9294,7 +9314,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cversioncheck.cpp" line="+56"/>
+        <location filename="../src/skytechx/cversioncheck.cpp" line="+56"/>
         <source>SkytechX Nova is up to date.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9322,7 +9342,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cwposmap.cpp" line="+86"/>
+        <location filename="../src/skytechx/cwposmap.cpp" line="+86"/>
         <source>No location selected!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9562,7 +9582,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cwpossel.cpp" line="+211"/>
+        <location filename="../src/skytechx/cwpossel.cpp" line="+211"/>
         <location line="+350"/>
         <source>Location of </source>
         <translation type="unfinished"></translation>
@@ -9631,7 +9651,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cweather.cpp" line="+146"/>
+        <location filename="../src/skytechx/cweather.cpp" line="+146"/>
         <source>Temperature : </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9687,7 +9707,7 @@ with magnitude information</source>
 <context>
     <name>GCVS</name>
     <message>
-        <location filename="../src/gcvs.cpp" line="+49"/>
+        <location filename="../src/skytechx/gcvs.cpp" line="+49"/>
         <location line="+27"/>
         <source>Eruptive</source>
         <translation type="unfinished"></translation>
@@ -9758,7 +9778,7 @@ with magnitude information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/lunarphase.cpp" line="+42"/>
+        <location filename="../src/skytechx/lunarphase.cpp" line="+42"/>
         <source>Date</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9801,7 +9821,7 @@ with magnitude information</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/mainwindow.cpp" line="+981"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+982"/>
         <source>Version check is not available.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9819,7 +9839,7 @@ with magnitude information</source>
     <message>
         <location line="-4122"/>
         <location line="+3711"/>
-        <location filename="../src/mainwindow.cpp" line="+2100"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+2101"/>
         <source>Telescope</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9943,7 +9963,7 @@ with magnitude information</source>
     <message>
         <location line="+585"/>
         <location line="+644"/>
-        <location filename="../src/mainwindow.cpp" line="-2495"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="-2496"/>
         <source>Time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10286,7 +10306,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="+85"/>
         <location line="+633"/>
-        <location filename="../src/mainwindow.cpp" line="-193"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="-193"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10414,7 +10434,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+541"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+541"/>
         <source>1°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10425,7 +10445,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>5°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10436,7 +10456,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>10°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10447,7 +10467,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>20°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10458,7 +10478,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>45°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10469,7 +10489,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>90°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10590,7 +10610,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+3"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+3"/>
         <source>Y+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10601,7 +10621,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>Y-</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10613,7 +10633,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="+5"/>
         <location line="+76"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>M+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10625,7 +10645,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="+5"/>
         <location line="+76"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>M-</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10636,7 +10656,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>D+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10647,7 +10667,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>D-</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10668,7 +10688,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+2"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+2"/>
         <source>SD+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10679,7 +10699,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>SD-</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10690,7 +10710,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+2"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+2"/>
         <source>H+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10701,7 +10721,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>H-</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10722,7 +10742,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+3"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+3"/>
         <source>S+</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10733,7 +10753,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>S-</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10769,7 +10789,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="-30"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="-30"/>
         <source>N</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10785,7 +10805,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>S</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10801,7 +10821,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>E</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10818,7 +10838,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="+5"/>
         <location line="+1553"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>W</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10834,7 +10854,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+1"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+1"/>
         <source>Z</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11418,7 +11438,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/mainwindow.cpp" line="+9"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+9"/>
         <source>180°</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11538,7 +11558,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="+12"/>
         <location line="+3"/>
-        <location filename="../src/mainwindow.cpp" line="-102"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="-102"/>
         <source>HiPS Adjustment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11571,7 +11591,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location line="-312"/>
         <location line="+317"/>
-        <location filename="../src/mainwindow.cpp" line="+94"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="+94"/>
         <source>M</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11988,7 +12008,7 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="-618"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="-618"/>
         <source>Sidebar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12159,7 +12179,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+145"/>
+        <location line="+146"/>
         <source>Don&apos;t show this message again</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12209,12 +12229,12 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+360"/>
+        <location line="+362"/>
         <source>Clear all object tracking?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5018"/>
+        <location line="-5021"/>
         <location line="+615"/>
         <source>None</source>
         <translation type="unfinished"></translation>
@@ -12255,7 +12275,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2969"/>
+        <location line="+2970"/>
         <source>Maximal diameter : %1 Km</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12337,7 +12357,7 @@ The color setting will be may be incorrect.</source>
 <context>
     <name>PlanetReport</name>
     <message>
-        <location filename="../src/planetreport.cpp" line="+47"/>
+        <location filename="../src/skytechx/planetreport.cpp" line="+47"/>
         <source>Planet report on %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12360,71 +12380,71 @@ The color setting will be may be incorrect.</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/skymap.cpp" line="+1386"/>
-        <location filename="../src/background.cpp" line="+565"/>
+        <location filename="../src/skytechx/skymap.cpp" line="+1386"/>
+        <location filename="../src/skytechx/background.cpp" line="+565"/>
         <location filename="../core/skutils.cpp" line="+570"/>
         <source>N</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <source>NE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/skymap.cpp" line="+1"/>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/skymap.cpp" line="+1"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <location filename="../core/skutils.cpp" line="-18"/>
         <source>E</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <source>SE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/skymap.cpp" line="-2"/>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/skymap.cpp" line="-2"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <location filename="../core/skutils.cpp" line="+18"/>
         <source>S</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <source>SW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/skymap.cpp" line="+3"/>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/skymap.cpp" line="+3"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <location filename="../core/skutils.cpp" line="-18"/>
         <source>W</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/background.cpp" line="+0"/>
+        <location filename="../src/skytechx/background.cpp" line="+0"/>
         <source>NW</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/casterdlg.cpp" line="-258"/>
-        <location filename="../src/ccomdlg.cpp" line="-469"/>
-        <location filename="../src/csetting.cpp" line="-983"/>
+        <location filename="../src/skytechx/casterdlg.cpp" line="-258"/>
+        <location filename="../src/skytechx/ccomdlg.cpp" line="-469"/>
+        <location filename="../src/skytechx/csetting.cpp" line="-983"/>
         <source>Save a File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+47"/>
-        <location filename="../src/ccomdlg.cpp" line="+47"/>
-        <location filename="../src/csatellitedlg.cpp" line="-140"/>
-        <location filename="../src/dssheaderdialog.cpp" line="+45"/>
-        <location filename="../src/variablestarsdialog.cpp" line="+64"/>
+        <location filename="../src/skytechx/ccomdlg.cpp" line="+47"/>
+        <location filename="../src/skytechx/csatellitedlg.cpp" line="-140"/>
+        <location filename="../src/skytechx/dssheaderdialog.cpp" line="+45"/>
+        <location filename="../src/skytechx/variablestarsdialog.cpp" line="+64"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/castro.cpp" line="-271"/>
+        <location filename="../src/skytechx/castro.cpp" line="-271"/>
         <source>Sun</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12469,20 +12489,20 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mapobj.cpp" line="+488"/>
-        <location filename="../src/castro.cpp" line="+6"/>
+        <location filename="../src/skytechx/mapobj.cpp" line="+488"/>
+        <location filename="../src/skytechx/castro.cpp" line="+6"/>
         <source>Earth shadow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdailyev.cpp" line="-161"/>
+        <location filename="../src/skytechx/cdailyev.cpp" line="-161"/>
         <source>Time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/crestoretm.cpp" line="-53"/>
-        <location filename="../src/cdailyev.cpp" line="+1"/>
-        <location filename="../src/variablestarsdialog.cpp" line="+2"/>
+        <location filename="../src/skytechx/crestoretm.cpp" line="-53"/>
+        <location filename="../src/skytechx/cdailyev.cpp" line="+1"/>
+        <location filename="../src/skytechx/variablestarsdialog.cpp" line="+2"/>
         <source>Desc.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12505,7 +12525,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mainwindow.cpp" line="-1445"/>
+        <location filename="../src/skytechx/mainwindow.cpp" line="-1445"/>
         <location filename="../core/skutils.cpp" line="-12"/>
         <source>Question</source>
         <translation type="unfinished"></translation>
@@ -12528,7 +12548,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/crestoretm.cpp" line="-1"/>
+        <location filename="../src/skytechx/crestoretm.cpp" line="-1"/>
         <source>Date/Time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12543,7 +12563,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/mapobj.cpp" line="-148"/>
+        <location filename="../src/skytechx/mapobj.cpp" line="-148"/>
         <source>  Hold object </source>
         <translation type="unfinished"></translation>
     </message>
@@ -12644,7 +12664,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/smap.cpp" line="+48"/>
+        <location filename="../src/skytechx/smap.cpp" line="+48"/>
         <location line="+7"/>
         <location line="+8"/>
         <location line="+8"/>
@@ -12664,7 +12684,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/skymap.cpp" line="-241"/>
+        <location filename="../src/skytechx/skymap.cpp" line="-241"/>
         <source>Gal</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12724,7 +12744,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cdssmanager.cpp" line="+49"/>
+        <location filename="../src/skytechx/cdssmanager.cpp" line="+49"/>
         <source>File name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12754,12 +12774,12 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/dssheaderdialog.cpp" line="+1"/>
+        <location filename="../src/skytechx/dssheaderdialog.cpp" line="+1"/>
         <source>Value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/variablestarsdialog.cpp" line="-1"/>
+        <location filename="../src/skytechx/variablestarsdialog.cpp" line="-1"/>
         <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12804,7 +12824,7 @@ The color setting will be may be incorrect.</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/shortcutdialog.cpp" line="+140"/>
+        <location filename="../src/skytechx/shortcutdialog.cpp" line="+140"/>
         <source>Shortcut</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12834,7 +12854,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/shortcutdialog.cpp" line="-2"/>
+        <location filename="../src/skytechx/shortcutdialog.cpp" line="-2"/>
         <source>Item</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12858,7 +12878,7 @@ The color setting will be may be incorrect.</source>
 <context>
     <name>SkServer</name>
     <message>
-        <location filename="../src/skserver.cpp" line="+73"/>
+        <location filename="../src/skytechx/skserver.cpp" line="+73"/>
         <source>SkytechX Nova Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12882,7 +12902,7 @@ The color setting will be may be incorrect.</source>
     </message>
     <message>
         <location line="+10"/>
-        <location filename="../src/skstopwatchctrl.cpp" line="+58"/>
+        <location filename="../src/skytechx/skstopwatchctrl.cpp" line="+58"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12897,7 +12917,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/skstopwatchctrl.cpp" line="+6"/>
+        <location filename="../src/skytechx/skstopwatchctrl.cpp" line="+6"/>
         <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12940,7 +12960,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/sunspotsdialog.cpp" line="+51"/>
+        <location filename="../src/skytechx/sunspotsdialog.cpp" line="+51"/>
         <source>Daily total sunspot number [1/1/1818 - now]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13088,7 +13108,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/twilightdialog.cpp" line="+82"/>
+        <location filename="../src/skytechx/twilightdialog.cpp" line="+82"/>
         <source>Twilight</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13096,7 +13116,7 @@ The color setting will be may be incorrect.</source>
 <context>
     <name>VOCatalog</name>
     <message>
-        <location filename="../src/vocatalog.cpp" line="+92"/>
+        <location filename="../src/skytechx/vocatalog.cpp" line="+92"/>
         <source>No data!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13149,7 +13169,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/vocatalogmanagerdialog.cpp" line="+51"/>
+        <location filename="../src/skytechx/vocatalogmanagerdialog.cpp" line="+51"/>
         <source>Catalog</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13344,12 +13364,12 @@ The color setting will be may be incorrect.</source>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/votdataeditor.cpp" line="+526"/>
+        <location filename="../src/skytechx/votdataeditor.cpp" line="+526"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/votdataeditor.cpp" line="-450"/>
+        <location filename="../src/skytechx/votdataeditor.cpp" line="-450"/>
         <source> J2000</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13437,7 +13457,7 @@ The color setting will be may be incorrect.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/votdataheaderlist.cpp" line="+102"/>
+        <location filename="../src/skytechx/votdataheaderlist.cpp" line="+102"/>
         <source>Error download file!!!
 </source>
         <translation type="unfinished"></translation>
@@ -13463,7 +13483,7 @@ No eqt. position information!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/votdataselectorwidget.cpp" line="+46"/>
+        <location filename="../src/skytechx/votdataselectorwidget.cpp" line="+46"/>
         <source>Count : </source>
         <translation type="unfinished"></translation>
     </message>
@@ -13521,7 +13541,7 @@ No eqt. position information!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/votheaderlist.cpp" line="+49"/>
+        <location filename="../src/skytechx/votheaderlist.cpp" line="+49"/>
         <source>ID</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13662,7 +13682,7 @@ No eqt. position information!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/variablestarsdialog.cpp" line="+5"/>
+        <location filename="../src/skytechx/variablestarsdialog.cpp" line="+5"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13680,7 +13700,7 @@ No eqt. position information!</source>
 <context>
     <name>loadDSOPlugin</name>
     <message>
-        <location filename="../src/dsoplug.cpp" line="+48"/>
+        <location filename="../src/skytechx/dsoplug.cpp" line="+48"/>
         <source>Plugin load failure!
 </source>
         <translation type="unfinished"></translation>

@@ -57,6 +57,7 @@ private slots:
     void onCancel();
     void onTelescopeListsDoubleClicked(const QModelIndex& index);
     void OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> server);
+    void OnAlpacaTimeout();
 
 signals:
     void TelescopeConnected();

@@ -20,6 +20,13 @@
       <widget class="QListWidget" name="telescopeList"/>
      </item>
      <item>
+      <widget class="QLabel" name="statusLabel">
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QGroupBox" name="groupBox">
        <property name="title">
         <string>Observer options</string>

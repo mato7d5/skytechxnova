@@ -90,7 +90,7 @@ void ASCOMAlpaca::StartDiscovery(int timeout_ms) {
 
 void ASCOMAlpaca::OnTimeout() {
     udp_socket_.close();
-    emit TimedFinished(static_cast<int>(servers_.size()));
+    emit Timeout();
 }
 
 void ASCOMAlpaca::OnReadyRead() {
