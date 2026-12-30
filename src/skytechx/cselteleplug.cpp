@@ -149,8 +149,6 @@ void CSelTelePlug::OnLoadedAlpacaServer(const QSharedPointer<AlpacaServer> serve
     if (server == nullptr)
         return;
 
-    telescopes_.clear();
-
     auto telescopes = server->GetDevices(AlpacaDeviceType::Telescope);
 
     for (const auto &telescope : telescopes) {
