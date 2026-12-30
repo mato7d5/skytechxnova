@@ -41,14 +41,8 @@ public:
 
     virtual void Setup() override;
 
-    void Connect();
-
 public slots:
     void OnSetupCompleted();
-
-private:
-    void ConnectV4();
-    void ConnectV3();
 };
 
 #endif // __ALPACA_TELESCOPE_CONTROLLER_H__

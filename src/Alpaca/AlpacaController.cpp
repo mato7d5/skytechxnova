@@ -25,6 +25,16 @@ License text: COPYING (in the source tree),
 
 #include "Alpaca/AlpacaController.h"
 
+#include <QUrlQuery>
+#include <QTimer>
+
+AlpacaController::AlpacaController(const QUrl& device_url, int client_id)
+    : QObject(), device_url_(device_url), client_id_(client_id)
+{
+    connect(this, &AlpacaController::ConnectionInProgress, this, &AlpacaController::OnConnectionInProgress);
+    connect(this, &AlpacaController::DisconnectionInProgress, this, &AlpacaController::OnDisconnectionInProgress);
+}
+
 QUrl AlpacaController::BuildDeviceUrlForCommand(const QString& command) const {
     if (device_url_.isEmpty())
         return QUrl();
@@ -33,4 +43,140 @@ QUrl AlpacaController::BuildDeviceUrlForCommand(const QString& command) const {
     url.setPort(device_url_.port());
 
     return url;
+}
+
+void AlpacaController::Connect() {
+    ChangeConnetionStatus(true);
+}
+
+void AlpacaController::Disconnect() {
+    ChangeConnetionStatus(false);
+}
+
+void AlpacaController::OnConnectionInProgress(int client_id, unsigned int transaction_id) {
+    connecting_timer_.setRemainingTime(5000);
+    PollConneting(true);
+}
+
+void AlpacaController::OnDisconnectionInProgress(int client_id, unsigned int transaction_id) {
+    connecting_timer_.setRemainingTime(5000);
+    PollConneting(false);
+}
+
+void AlpacaController::PollConneting(bool connected) {
+    if (connecting_timer_.hasExpired()) {
+        emit ErrorOccurred("Connection timed out");
+        return;
+    }
+
+    QUrl url = BuildDeviceUrlForCommand("connected");
+    if (url.isEmpty()) {
+        emit ErrorOccurred("Invalid device URL");
+        return;
+    }
+
+    QUrlQuery params;
+    params.addQueryItem("ClientID", QString::number(client_id_));
+    params.addQueryItem("ClientTransactionID", QString::number(transaction_id_++));
+
+    url.setQuery(params.query(QUrl::FullyEncoded).toUtf8());
+
+    QNetworkRequest request(url);
+    request.setTransferTimeout(5000);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
+
+    QNetworkReply* reply = network_manager_.get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, connected] () {
+        reply->deleteLater();
+
+        if (reply->error() != QNetworkReply::NoError) {
+            emit ErrorOccurred(reply->errorString());
+            return;
+        }
+
+        QJsonParseError parse_error;
+        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parse_error);
+
+        if (parse_error.error != QJsonParseError::NoError) {
+            emit ErrorOccurred(parse_error.errorString());
+            return;
+        }
+
+        if (!doc.isObject()) {
+            emit ErrorOccurred("Invalid JSON response");
+            return;
+        }
+
+        int error_code = doc.object().value("ErrorNumber").toInt();
+        if (error_code != 0) {
+            emit ErrorOccurred(doc.object().value("ErrorMessage").toString());
+            return;
+        }
+
+        bool status = doc.object().value("Value").toBool();
+        if (status) {
+            if (connected) {
+                this->connected_ = true;
+                emit Connected();
+            } 
+            else {
+                this->connected_ = false;
+                emit Disconnected();
+            }
+
+            return;
+        }
+    });
+
+    QTimer::singleShot(200, this, [this, connected] () { PollConneting(connected); });
+}
+
+void AlpacaController::ChangeConnetionStatus(bool status) {
+    QUrl url = BuildDeviceUrlForCommand("connected");
+    if (url.isEmpty())
+        return;
+    
+    QNetworkRequest request(url);
+    request.setTransferTimeout(5000);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/x-www-form-urlencoded");
+
+    QUrlQuery params;
+    params.addQueryItem("ClientID", QString::number(client_id_));
+    params.addQueryItem("ClientTransactionID", QString::number(transaction_id_++));
+    params.addQueryItem("Connected", status ? "True" : "False");
+
+    QNetworkReply* reply = network_manager_.put(request, params.query(QUrl::FullyEncoded).toUtf8());
+    connect(reply, &QNetworkReply::finished, this, [this, reply, status] () {
+        reply->deleteLater();
+
+        if (reply->error() != QNetworkReply::NoError) {
+            emit ErrorOccurred(reply->errorString());
+            return;
+        }
+
+        QJsonParseError parse_error;
+        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parse_error);
+        
+        if (parse_error.error != QJsonParseError::NoError) {
+            emit ErrorOccurred(parse_error.errorString());
+            return;
+        }
+
+        if (!doc.isObject()) {
+            emit ErrorOccurred("Invalid JSON response");
+            return;
+        }
+
+        int error_code = doc.object().value("ErrorNumber").toInt();
+        if (error_code != 0) {
+            emit ErrorOccurred(doc.object().value("ErrorMessage").toString());
+            return;
+        }
+
+        if (status) {
+            emit ConnectionInProgress(client_id_, transaction_id_++);
+        } else {
+            emit DisconnectionInProgress(client_id_, transaction_id_++);
+        }
+    });
 }

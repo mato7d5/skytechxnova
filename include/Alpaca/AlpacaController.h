@@ -34,6 +34,7 @@ License text: COPYING (in the source tree),
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QDeadlineTimer>
 #include <QDebug>
 
 enum class AlpacaAPIVersion {
@@ -47,8 +48,7 @@ class AlpacaController : public QObject {
     Q_OBJECT
 
 public:
-    explicit AlpacaController(const QUrl& device_url, int client_id) : QObject(), device_url_(device_url), client_id_(client_id) {}
-    virtual ~AlpacaController() noexcept = default;
+    explicit AlpacaController(const QUrl& device_url, int client_id);
 
     AlpacaController(const AlpacaController&) = default;
     AlpacaController(AlpacaController&&) noexcept = default;
@@ -56,19 +56,35 @@ public:
     AlpacaController& operator=(AlpacaController&&) noexcept = default;
 
     virtual void Setup() = 0;
+    virtual void Connect();
+    virtual void Disconnect();
 
 signals:
     void ErrorOccurred(const QString& error_message);
     void SetupCompleted();
+    void ConnectionInProgress(int client_id, unsigned int transaction_id);
+    void DisconnectionInProgress(int client_id, unsigned int transaction_id);
+    void Connected();
+    void Disconnected();
+
+public slots:
+    void OnConnectionInProgress(int client_id, unsigned int transaction_id);
+    void OnDisconnectionInProgress(int client_id, unsigned int transaction_id);
 
 protected:
     virtual QUrl BuildDeviceUrlForCommand(const QString& command) const;
 
     QNetworkAccessManager network_manager_;
     QUrl device_url_;
+    QDeadlineTimer connecting_timer_;
     unsigned int transaction_id_ { 1 };
     int client_id_ { 0 };
     AlpacaAPIVersion api_version_ { AlpacaAPIVersion::Unknown };
+    bool connected_ { false };
+
+private:
+    void ChangeConnetionStatus(bool connect);
+    void PollConneting(bool connected);
 };
 
 #endif // __ALPACA_CONTROLLER_H__
