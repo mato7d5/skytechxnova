@@ -2989,8 +2989,6 @@ void MainWindow::on_actionDisconnect_triggered()
         }
     }
 
-//    tpUnloadDriver(this);
-
     auto telescope = GetApplicationTelescope();
     if (telescope && telescope->device_) {
         auto controller = telescope->device_->Controller();
@@ -5486,6 +5484,9 @@ void MainWindow::UpdateTelescopeUIControls(bool connected) {
     ui->pb_tc_right->setEnabled(connected);
     ui->pb_tp_stop->setEnabled(connected);
     ui->pb_tc_find->setEnabled(connected);
+
+    if (!connected)
+        ui->moveToObjectBtn->setEnabled(connected);
 
     ui->widget->repaintMap();
 }
