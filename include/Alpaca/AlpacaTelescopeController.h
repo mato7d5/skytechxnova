@@ -41,6 +41,8 @@ public:
 
     virtual void Setup() override;
 
+    void CanSlew();
+
 public slots:
     void OnSetupCompleted();
 };

@@ -44,6 +44,8 @@ License text: COPYING (in the source tree),
 #include "cdsocatalogue.h"
 #include "chipsadjustment.h"
 
+#include "Alpaca/AlpacaController.h"
+
 #include <QNetworkReply>
 #include <QNetworkAccessManager>
 
@@ -62,7 +64,6 @@ public:
 namespace Ui {
 class MainWindow;
 }
-
 
 class MainWindow : public QMainWindow
 {
@@ -110,7 +111,6 @@ public:
     CMapView *getView();
 
 protected:
-
     void changeEvent(QEvent *e);
     void resizeEvent(QResizeEvent *);
     void keyPressEvent(QKeyEvent *);
@@ -156,32 +156,22 @@ protected:
 
     QTextBrowser *m_webView;
 
+private:
+    void CheckCanSlew();
+
 private slots:
     void slotTelePlugTimer();
-
     void slotVersionFinished(QNetworkReply *reply);
-
     void on_action_Exit_2_triggered();
-
     void on_action_About_triggered();
-
     void on_inc_star_mag_triggered();
-
     void on_dec_star_mag_triggered();
-
     void on_actionStar_mag_lock_toggled(bool arg1);
-
-
     void on_actionFlipX_toggled(bool arg1);
-
     void on_actionFlipY_toggled(bool arg1);
-
     void on_actionInc_dso_mag_triggered();
-
     void on_actionDec_dso_mag_triggered();
-
     void on_action_zoom_1_triggered();
-
     void on_action_zoom_5_triggered();
 
     void on_action_zoom_10_triggered();
@@ -430,23 +420,16 @@ private slots:
     void on_actionKeyboard_reference_triggered();
 
     void on_checkBox_5_clicked(bool checked);
-
     void on_actionChange_language_triggered();
 
     void on_actionReset_magnitude_triggered();
 
     void on_actionTime_Lapse_prefs_triggered();
-
     void on_actionShow_help_triggered();
-
     void on_pushButton_12_clicked();
-
     void on_pushButton_11_clicked();
-
     void on_actionNight_mode_triggered(bool checked);
-
     void on_lv_quickInfo_customContextMenuRequested(const QPoint &pos);
-
     void on_pushButton_8_clicked();
 
     void on_checkBox_lfDiam_toggled(bool checked);
@@ -510,16 +493,10 @@ private slots:
     void on_actionCheck_new_version_triggered();
 
     void on_pushButton_17_clicked();
-
     void on_actionHorizon_triggered(bool checked);
-
     void on_actionSatellite_chart_triggered();
-
     void on_actionRelease_notes_triggered();
-
     void on_actionShow_Hide_shading_planet_triggered(bool checked);
-
-
     void on_actionText_2_triggered();
 
     void on_actionDSS_Manager_triggered();
@@ -635,40 +612,23 @@ private slots:
     void on_actionHEALPix_grid_toggled(bool arg1);
 
     void on_actionHIPS_billinear_toggled(bool arg1);
-
     void on_actionHIPS_properties_triggered();
-
     void on_actionVO_Catalogue_triggered();
-
     void on_actionShow_Hide_VO_Catalogue_triggered(bool checked);
-
     void on_actionSunspots_triggered();
-
     void on_actionVariable_stars_triggered();
-
     void on_actionTelescope_frame_triggered();
-
     void on_actionTwilight_2_triggered();
-
     void on_actionLunar_phase_triggered();
-
     void on_toolButton_2_clicked();
-
     void on_actionClear_all_tracking_paths_triggered();
-
     void on_pushButton_37_clicked();
-
-    void checkSlewButton();
-
     void on_cb_lf_labels_toggled(bool checked);
-
     void on_actionRendering_triggered();
-
     void on_actionAsterism_triggered(bool checked);
-
     void on_actionHiPS_Adjustment_triggered(bool checked);
-
     void on_actionShortcut_settings_triggered();
+    void OnAlpacaPropertyQueryCompleted(AlpacaControllerProperty property, bool value);
 
 private:
     Ui::MainWindow *ui;

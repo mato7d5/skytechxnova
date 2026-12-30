@@ -180,3 +180,60 @@ void AlpacaController::ChangeConnetionStatus(bool status) {
         }
     });
 }
+
+void AlpacaController::ExecutePropertyQuery(AlpacaControllerProperty property) {
+    QString property_str;
+
+    switch (property) {
+        case AlpacaControllerProperty::CanSlew:
+            property_str = "canslew";
+            break;
+        default:
+            emit ErrorOccurred("Unsupported property");
+            return;
+    }
+    
+    QUrl url = BuildDeviceUrlForCommand(property_str);
+    if (url.isEmpty())
+        return;
+
+    QNetworkRequest request(url);
+    request.setTransferTimeout(5000);
+
+    QUrlQuery params;
+    params.addQueryItem("ClientID", QString::number(client_id_));
+    params.addQueryItem("ClientTransactionID", QString::number(transaction_id_++));
+
+    QNetworkReply* reply = network_manager_.get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply, property] () {
+        reply->deleteLater();
+
+        if (reply->error() != QNetworkReply::NoError) {
+            emit ErrorOccurred(reply->errorString());
+            return;
+        }
+
+        QJsonParseError parse_error;
+        const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll(), &parse_error);
+
+        if (parse_error.error != QJsonParseError::NoError) {
+            emit ErrorOccurred(parse_error.errorString());
+            return;
+        }
+
+        if (!doc.isObject()) {
+            emit ErrorOccurred("Invalid JSON response");
+            return;
+        }
+
+        int error_code = doc.object().value("ErrorNumber").toInt();
+        if (error_code != 0) {
+            emit ErrorOccurred(doc.object().value("ErrorMessage").toString());
+            return;
+        }
+
+        bool value = doc.object().value("Value").toBool();
+
+        emit AlpacaPropertyQueryCompleted(property, value);
+    });
+}

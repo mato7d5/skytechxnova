@@ -44,6 +44,10 @@ enum class AlpacaAPIVersion {
     V4
 };
 
+enum class AlpacaControllerProperty {
+    CanSlew
+};
+
 class AlpacaController : public QObject {
     Q_OBJECT
 
@@ -59,6 +63,8 @@ public:
     virtual void Connect();
     virtual void Disconnect();
 
+    virtual void ExecutePropertyQuery(AlpacaControllerProperty property);
+
 signals:
     void ErrorOccurred(const QString& error_message);
     void SetupCompleted();
@@ -66,6 +72,7 @@ signals:
     void DisconnectionInProgress(int client_id, unsigned int transaction_id);
     void Connected();
     void Disconnected();
+    void AlpacaPropertyQueryCompleted(AlpacaControllerProperty property, bool value);
 
 public slots:
     void OnConnectionInProgress(int client_id, unsigned int transaction_id);

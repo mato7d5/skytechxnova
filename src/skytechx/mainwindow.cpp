@@ -1501,7 +1501,7 @@ void MainWindow::fillQuickInfo(ofiItem_t *item, bool update)
     ui->checkBox_5->setEnabled(true);
     ui->cb_extInfo->setEnabled(true);
     ui->action_Last_search_object->setEnabled(true);
-    checkSlewButton();
+    CheckCanSlew();
 }
 
 ////////////////////////////////////////
@@ -2178,7 +2178,7 @@ void MainWindow::removeQuickInfo(int type)
         ui->pushButton->setEnabled(false);
         ui->pushButton_4->setEnabled(false);
         ui->pushButton_16->setEnabled(false);
-        ui->pushButton_37->setEnabled(false);
+        ui->moveToObjectBtn->setEnabled(false);
         ui->pushButton_17->setEnabled(false);
         ui->pushButton_19->setEnabled(false);
         ui->pushButton_20->setEnabled(false);
@@ -2818,6 +2818,41 @@ void MainWindow::on_actionConnect_device_triggered()
 
     if (dlg.exec() == DL_OK)
     {
+        auto telescope = GetApplicationTelescope();
+
+        if (telescope == nullptr || telescope->device_ == nullptr)
+            return;
+
+        auto controller = telescope->device_->Controller();
+        if (!controller)
+            return;
+        
+        disconnect(controller.get(), &AlpacaController::AlpacaPropertyQueryCompleted, this, nullptr);
+        connect(controller.get(), &AlpacaController::AlpacaPropertyQueryCompleted, this, &MainWindow::OnAlpacaPropertyQueryCompleted);
+        
+        CheckCanSlew();
+       /* connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), this, SLOT(checkSlewButton()));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionDisconnect, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionTPStop, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionFind_telescope, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionSlew_telescope_to_screen_center, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionTelescope, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionVery_fast_100ms, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionFast_250ms, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionVery_slow_1000ms, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionSlow_500ms, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigUpdate(double,double)), ui->widget, SLOT(slotTelePlugChange(double,double)));
+
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_down, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_up, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_left, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_right, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tp_stop, SLOT(setEnabled(bool)));
+        connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_find, SLOT(setEnabled(bool)));*/
+
+
+
+        
   //      qDebug("sel = %s", qPrintable(dlg.m_libName));
 
 /*        if (tpLoadDriver(this, dlg.m_libName))
@@ -5349,20 +5384,6 @@ void MainWindow::on_pushButton_37_clicked()
     }
 }
 
-void MainWindow::checkSlewButton()
-{
-    if (g_pTelePlugin && getQuickInfo())
-    {
-        if (g_pTelePlugin->getAttributes() & TPI_CAN_SLEW)
-        {
-            ui->pushButton_37->setEnabled(true);
-            return;
-        }
-    }
-
-    ui->pushButton_37->setEnabled(false);
-}
-
 void MainWindow::on_cb_lf_labels_toggled(bool)
 {
     ui->widget->repaintMap();
@@ -5400,4 +5421,24 @@ void MainWindow::on_actionShortcut_settings_triggered()
     ShortcutDialog dlg(this, ui->menuBar);
 
     dlg.exec();
+}
+
+void MainWindow::OnAlpacaPropertyQueryCompleted(AlpacaControllerProperty property, bool value) {
+   switch (property) {
+       case AlpacaControllerProperty::CanSlew:
+           ui->moveToObjectBtn->setEnabled(value);
+           break;
+       default:
+           break;
+   }
+}
+
+void MainWindow::CheckCanSlew() {
+    auto telescope = GetApplicationTelescope();
+
+    if (telescope && telescope->device_) {
+        auto controller = telescope->device_->Controller();
+        if (controller)
+            controller->ExecutePropertyQuery(AlpacaControllerProperty::CanSlew);
+    }
 }

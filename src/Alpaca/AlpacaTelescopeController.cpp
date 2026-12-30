@@ -85,6 +85,12 @@ void AlpacaTelescopeController::Setup() {
     });
 }
 
+void AlpacaTelescopeController::CanSlew() {
+    if (!connected_)
+        return;
+
+    ExecutePropertyQuery(AlpacaControllerProperty::CanSlew);
+}
 
 // slots
 void AlpacaTelescopeController::OnSetupCompleted() {
