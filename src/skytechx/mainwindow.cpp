@@ -288,7 +288,7 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(&m_realTimer, SIGNAL(timeout()), this, SLOT(slotRealTime()));
     connect(&m_realTimerLapse, SIGNAL(timeout()), this, SLOT(slotRealTimeLapse()));//, Qt::QueuedConnection);
 
-    setCentralWidget(ui->widget);
+    setCentralWidget(ui->mapView);
     setFocus();
 
     setMinimumWidth(256);
@@ -320,15 +320,15 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->actionShow_Hide_lunar_features->setChecked(settings.value("lunarFeatures", true).toBool());
     ui->checkBox_4->setChecked(ui->actionShow_Hide_lunar_features->isChecked());
 
-    connect(this, SIGNAL(sigMagLock(bool)), ui->widget, SLOT(slotCheckedMagLevLock(bool)));
+    connect(this, SIGNAL(sigMagLock(bool)), ui->mapView, SLOT(slotCheckedMagLevLock(bool)));
     ui->actionStar_mag_lock->setChecked(false);
     emit sigMagLock(false);
 
-    connect(this, SIGNAL(sigFlipX(bool)), ui->widget, SLOT(slotCheckedFlipX(bool)));
+    connect(this, SIGNAL(sigFlipX(bool)), ui->mapView, SLOT(slotCheckedFlipX(bool)));
     ui->actionFlipX->setChecked(false);
     emit sigFlipX(false);  
 
-    connect(this, SIGNAL(sigFlipY(bool)), ui->widget, SLOT(slotCheckedFlipY(bool)));
+    connect(this, SIGNAL(sigFlipY(bool)), ui->mapView, SLOT(slotCheckedFlipY(bool)));
     ui->actionFlipY->setChecked(false);
     emit sigFlipY(false);
 
@@ -457,7 +457,7 @@ MainWindow::MainWindow(QWidget *parent) :
     bool bi = settings.value("use_bi", false).toBool();
     g_bilinearInt = bi;
 
-    ui->widget->m_zoom->setVisible(g_showZoomBar);
+    ui->mapView->m_zoom->setVisible(g_showZoomBar);
 
     scanRender.enableBillinearInt(bi);
     ui->actionBilinear_interpolation->setChecked(bi);
@@ -619,7 +619,7 @@ MainWindow::MainWindow(QWidget *parent) :
     g_sunOnlineDaemon.start();
     connect(&g_sunOnlineDaemon, SIGNAL(repaint()), this, SLOT(repaintMap()));
 
-    ui->widget->setFocus();
+    ui->mapView->setFocus();
 
 #if DEBUG
     QTimer::singleShot(100, this, SLOT(slotPluginError()));
@@ -676,7 +676,7 @@ MainWindow::MainWindow(QWidget *parent) :
         mode = settings.value("sel_map/mode", 0).toInt();
     }
 
-    ui->widget->m_mapView.coordType = mode;
+    ui->mapView->m_mapView.coordType = mode;
 
     m_noRecalculateView = true;
 
@@ -698,7 +698,7 @@ MainWindow::MainWindow(QWidget *parent) :
     m_noRecalculateView = false;
 
 
-    ui->actionEpoch_J2000_0->setChecked(ui->widget->m_mapView.epochJ2000);
+    ui->actionEpoch_J2000_0->setChecked(ui->mapView->m_mapView.epochJ2000);
 
     g_boldStatusBar = settings.value("bold_status_bar", true).toBool();
 
@@ -996,16 +996,16 @@ void MainWindow::setTitle()
 {
     QString tzName;
 
-    if (ui->widget->m_mapView.geo.tz == 0)
+    if (ui->mapView->m_mapView.geo.tz == 0)
     {
         tzName = " UTC";
     }
     else
     {
-        tzName = " UTC" + QString("%1").arg(ui->widget->m_mapView.geo.tz >= 0 ? "+" : "") + QString::number(24 * ui->widget->m_mapView.geo.tz, 'f', 1);
+        tzName = " UTC" + QString("%1").arg(ui->mapView->m_mapView.geo.tz >= 0 ? "+" : "") + QString::number(24 * ui->mapView->m_mapView.geo.tz, 'f', 1);
     }
 
-    setWindowTitle(QString(SK_APP_NAME " ") + SK_VERSION + QString(tr("   Location : ")) + ui->widget->m_mapView.geo.name + " " + tzName + " (" + QString(tr("Profile : ")) + g_setName + ")");
+    setWindowTitle(QString(SK_APP_NAME " ") + SK_VERSION + QString(tr("   Location : ")) + ui->mapView->m_mapView.geo.name + " " + tzName + " (" + QString(tr("Profile : ")) + g_setName + ")");
 }
 
 void MainWindow::slotOpenWebHelp()
@@ -1164,7 +1164,7 @@ void MainWindow::slotTimeSliderUpdate()
 
     QEasingCurve curve(QEasingCurve::InQuint);
     double val = (ui->horizontalSlider->value() > 0 ? +1 : -1) * curve.valueForProgress(qAbs(ui->horizontalSlider->value()) / 100.0) * 0.025 * mul;
-    ui->widget->m_mapView.jd += val;
+    ui->mapView->m_mapView.jd += val;
 
     repaintMap();
 }
@@ -1260,20 +1260,20 @@ void MainWindow::keyPressEvent(QKeyEvent *e)
         return;
     }
 
-    if (!ui->widget->hasFocus())
+    if (!ui->mapView->hasFocus())
         return;
 
-    ui->widget->keyEvent(e->key(), e->modifiers());
+    ui->mapView->keyEvent(e->key(), e->modifiers());
 }
 
 //////////////////////////////////////////////
 void MainWindow::keyReleaseEvent(QKeyEvent *e)
 ///////////////////////////////////////////////
 {
-    if (!ui->widget->hasFocus())
+    if (!ui->mapView->hasFocus())
         return;
 
-    ui->widget->keyReleaseEvent(e->key(), e->modifiers());
+    ui->mapView->keyReleaseEvent(e->key(), e->modifiers());
 }
 
 ///////////////////////////////
@@ -1383,15 +1383,15 @@ void MainWindow::saveAndExit()
 
     if (g_autoSave.mapPosition)
     {
-        settings.setValue("map/mode", ui->widget->m_mapView.coordType);
+        settings.setValue("map/mode", ui->mapView->m_mapView.coordType);
 
-        if (ui->widget->m_mapView.epochJ2000 && ui->widget->m_mapView.coordType == SMCT_RA_DEC)
+        if (ui->mapView->m_mapView.epochJ2000 && ui->mapView->m_mapView.coordType == SMCT_RA_DEC)
         {
-            precess(&ui->widget->m_mapView.x, &ui->widget->m_mapView.y, JD2000, ui->widget->m_mapView.jd);
+            precess(&ui->mapView->m_mapView.x, &ui->mapView->m_mapView.y, JD2000, ui->mapView->m_mapView.jd);
         }
     }
 
-    ui->widget->saveSetting();
+    ui->mapView->saveSetting();
 
     setSave(g_setName);
 
@@ -1528,8 +1528,8 @@ ofiItem_t *MainWindow::getQuickInfo(void)
 void MainWindow::repaintMap()
 /////////////////////////////
 {
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////
@@ -1618,16 +1618,16 @@ void MainWindow::on_action_About_triggered()
 void MainWindow::on_inc_star_mag_triggered()
 ////////////////////////////////////////////
 {
-    ui->widget->addStarMag(1);
-    ui->widget->repaintMap();
+    ui->mapView->addStarMag(1);
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
 void MainWindow::on_dec_star_mag_triggered()
 ////////////////////////////////////////////
 {
-    ui->widget->addStarMag(-1);
-    ui->widget->repaintMap();
+    ui->mapView->addStarMag(-1);
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////////////////
@@ -1656,72 +1656,72 @@ void MainWindow::on_actionFlipY_toggled(bool arg1)
 void MainWindow::on_actionInc_dso_mag_triggered()
 /////////////////////////////////////////////////
 {
-    ui->widget->addDsoMag(1);
-    ui->widget->repaintMap();
+    ui->mapView->addDsoMag(1);
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////////
 void MainWindow::on_actionDec_dso_mag_triggered()
 /////////////////////////////////////////////////
 {
-    ui->widget->addDsoMag(-1);
-    ui->widget->repaintMap();
+    ui->mapView->addDsoMag(-1);
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////
 void MainWindow::on_action_zoom_1_triggered()
 /////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(1), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(1), true);
 }
 
 /////////////////////////////////////////////
 void MainWindow::on_action_zoom_5_triggered()
 /////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(5), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(5), true);
 }
 
 //////////////////////////////////////////////
 void MainWindow::on_action_zoom_10_triggered()
 //////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(10), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(10), true);
 }
 
 //////////////////////////////////////////////
 void MainWindow::on_action_zoom_20_triggered()
 //////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(20), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(20), true);
 }
 
 //////////////////////////////////////////////
 void MainWindow::on_action_zoom_45_triggered()
 //////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(45), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(45), true);
 }
 
 //////////////////////////////////////////////
 void MainWindow::on_action_zoom_90_triggered()
 //////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(90), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(90), true);
 }
 
 ///////////////////////////////////////////////
 void MainWindow::on_action_zoom_100_triggered()
 ///////////////////////////////////////////////
 {
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, D2R(180), true);
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, D2R(180), true);
 }
 
 /////////////////////////////////////////////////////////
 void MainWindow::on_actionExport_map_to_image_triggered()
 /////////////////////////////////////////////////////////
 {
-    QImage *img = ui->widget->getImage();
+    QImage *img = ui->mapView->getImage();
     int w, h, q;
 
     CSaveImage save(this);
@@ -1753,14 +1753,14 @@ void MainWindow::on_actionExport_map_to_image_triggered()
 void MainWindow::on_actionPrint_triggered()
 ///////////////////////////////////////////
 {
-    ui->widget->printMap();
+    ui->mapView->printMap();
 }
 
 ///////////////////////////////////////////////////////////
 void MainWindow::on_actionCopy_map_to_clipboard_triggered()
 ///////////////////////////////////////////////////////////
 {
-    QApplication::clipboard()->setImage(*ui->widget->getImage(), QClipboard::Clipboard);
+    QApplication::clipboard()->setImage(*ui->mapView->getImage(), QClipboard::Clipboard);
 }
 
 
@@ -1770,7 +1770,7 @@ void MainWindow::on_actionAtlas_mode_Pole_Up_triggered()
 {
     if (!m_noRecalculateView)
     {
-        ui->widget->changeMapView(SMCT_RA_DEC);
+        ui->mapView->changeMapView(SMCT_RA_DEC);
     }
 
     ui->actionAtlas_mode_Pole_Up->setChecked(true);
@@ -1786,7 +1786,7 @@ void MainWindow::on_actionHorizon_mode_Zenith_up_triggered()
 {
     if (!m_noRecalculateView)
     {
-        ui->widget->changeMapView(SMCT_ALT_AZM);
+        ui->mapView->changeMapView(SMCT_ALT_AZM);
     }
 
     ui->actionAtlas_mode_Pole_Up->setChecked(false);
@@ -1803,7 +1803,7 @@ void MainWindow::on_actionEcliptic_triggered()
 {
     if (!m_noRecalculateView)
     {
-        ui->widget->changeMapView(SMCT_ECL);
+        ui->mapView->changeMapView(SMCT_ECL);
     }
 
     ui->actionAtlas_mode_Pole_Up->setChecked(false);
@@ -1819,7 +1819,7 @@ void MainWindow::on_actionGalactic_coordinates_triggered()
 {
     if (!m_noRecalculateView)
     {
-        ui->widget->changeMapView(SMCT_GAL);
+        ui->mapView->changeMapView(SMCT_GAL);
     }
 
     ui->actionAtlas_mode_Pole_Up->setChecked(false);
@@ -1834,13 +1834,13 @@ void MainWindow::on_actionGalactic_coordinates_triggered()
 void MainWindow::on_actionSet_JD_triggered()
 ////////////////////////////////////////////
 {
-    CSetJD dlg(this, ui->widget->m_mapView.jd);
+    CSetJD dlg(this, ui->mapView->m_mapView.jd);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_jd;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = dlg.m_jd;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
 }
 
@@ -1848,13 +1848,13 @@ void MainWindow::on_actionSet_JD_triggered()
 void MainWindow::on_actionSet_local_time_triggered()
 ////////////////////////////////////////////////////
 {
-    CSetTime dlg(this, ui->widget->m_mapView.jd, false, ui->widget->m_mapView.geo.tz);
+    CSetTime dlg(this, ui->mapView->m_mapView.jd, false, ui->mapView->m_mapView.geo.tz);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_jd;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = dlg.m_jd;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
 }
 
@@ -1862,13 +1862,13 @@ void MainWindow::on_actionSet_local_time_triggered()
 void MainWindow::on_actionSet_UTC_time_triggered()
 //////////////////////////////////////////////////
 {
-    CSetTime dlg(this, ui->widget->m_mapView.jd, true, 0);
+    CSetTime dlg(this, ui->mapView->m_mapView.jd, true, 0);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_jd;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = dlg.m_jd;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
 }
 
@@ -1876,9 +1876,9 @@ void MainWindow::on_actionSet_UTC_time_triggered()
 void MainWindow::on_actionSet_current_time_triggered()
 //////////////////////////////////////////////////////
 {
-    ui->widget->m_mapView.jd = jdGetCurrentJD();
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.jd = jdGetCurrentJD();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
 }
 
 
@@ -1886,15 +1886,15 @@ void MainWindow::on_actionSet_current_time_triggered()
 void MainWindow::on_actionDeltaT_triggered()
 ////////////////////////////////////////////
 {
-    CDeltaT dlg(this, &ui->widget->m_mapView);
+    CDeltaT dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
         g_forcedRecalculate = true;
         g_quickInfoForced = true;
-        ui->widget->m_mapView.deltaT = dlg.m_delta;
-        ui->widget->m_mapView.deltaTAlg = dlg.m_delta_alg;
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.deltaT = dlg.m_delta;
+        ui->mapView->m_mapView.deltaTAlg = dlg.m_delta_alg;
+        ui->mapView->repaintMap();
     }
 }
 
@@ -1958,7 +1958,7 @@ void MainWindow::slotSearchDone()
 
     if (str.length() == 0)
     {
-        ui->widget->setFocus();
+        ui->mapView->setFocus();
         return;
     }
 
@@ -1970,9 +1970,9 @@ void MainWindow::slotSearchDone()
     setCursor(Qt::WaitCursor);
     QApplication::processEvents();
 
-    if (CSearch::search(&ui->widget->m_mapView, "'**'" + str, ra, dec, fov, obj))
+    if (CSearch::search(&ui->mapView->m_mapView, "'**'" + str, ra, dec, fov, obj))
     {
-        ui->widget->centerMap(ra, dec, noZoom ? CM_UNDEF : fov);
+        ui->mapView->centerMap(ra, dec, noZoom ? CM_UNDEF : fov);
         m_search->addWord(str);
         unsetCursor();
 
@@ -1981,7 +1981,7 @@ void MainWindow::slotSearchDone()
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &obj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &obj, &item);
             fillQuickInfo(&item);
         }
     }
@@ -1992,7 +1992,7 @@ void MainWindow::slotSearchDone()
     }
 
     m_search->setText("");
-    ui->widget->setFocus();
+    ui->mapView->setFocus();
 }
 
 
@@ -2026,23 +2026,23 @@ void MainWindow::centerSearchBox(bool bCenter)
         orbit_t  pl;
         orbit_t  s;
 
-        cAstro.setParam(&ui->widget->m_mapView);
+        cAstro.setParam(&ui->mapView->m_mapView);
         cAstro.calcPlanet(info->par1, &pl);
         cAstro.calcPlanet(PT_EARTH, &s, true, true, false);
-        planSat.solve(ui->widget->m_mapView.jd - pl.light, info->par1, &sats, &pl, &s);
-        //cSatXYZ.solve(ui->widget->m_mapView.jd, info->par1, &pl, &s, &sat);
+        planSat.solve(ui->mapView->m_mapView.jd - pl.light, info->par1, &sats, &pl, &s);
+        //cSatXYZ.solve(ui->mapView->m_mapView.jd, info->par1, &pl, &s, &sat);
 
         ra2 = ra = sats.sats[info->par2].lRD.Ra;
         dec2 = dec = sats.sats[info->par2].lRD.Dec;
 
-        //precess(&ra2, &dec2, JD2000, ui->widget->m_mapView.jd);
-        precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
+        //precess(&ra2, &dec2, JD2000, ui->mapView->m_mapView.jd);
+        precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
 
         info->radec.Ra = ra2;
         info->radec.Dec = dec2;
 
         if (bCenter)
-            ui->widget->centerMap(ra, dec, info->zoomFov);
+            ui->mapView->centerMap(ra, dec, info->zoomFov);
     }
     else
     if (info->type == MO_ASTER)
@@ -2051,19 +2051,19 @@ void MainWindow::centerSearchBox(bool bCenter)
         double ra2, dec2;
         asteroid_t *a = (asteroid_t *)info->par2;
 
-        cAstro.setParam(&ui->widget->m_mapView);
-        astSolve(a, ui->widget->m_mapView.jd);
+        cAstro.setParam(&ui->mapView->m_mapView);
+        astSolve(a, ui->mapView->m_mapView.jd);
 
         ra2 = ra = a->orbit.lRD.Ra;
         dec2 = dec = a->orbit.lRD.Dec;
 
-        precess(&ra2, &dec2, ui->widget->m_mapView.jd, JD2000);
+        precess(&ra2, &dec2, ui->mapView->m_mapView.jd, JD2000);
 
         info->radec.Ra = ra2;
         info->radec.Dec = dec2;
 
         if (bCenter)
-            ui->widget->centerMap(ra, dec, info->zoomFov);
+            ui->mapView->centerMap(ra, dec, info->zoomFov);
     }
     else
     if (info->type == MO_COMET)
@@ -2072,19 +2072,19 @@ void MainWindow::centerSearchBox(bool bCenter)
         double ra2, dec2;
         comet_t *a = (comet_t *)info->par2;
 
-        cAstro.setParam(&ui->widget->m_mapView);
-        comSolve(a, ui->widget->m_mapView.jd);
+        cAstro.setParam(&ui->mapView->m_mapView);
+        comSolve(a, ui->mapView->m_mapView.jd);
 
         ra2 = ra = a->orbit.lRD.Ra;
         dec2 = dec = a->orbit.lRD.Dec;
 
-        precess(&ra2, &dec2, ui->widget->m_mapView.jd, JD2000);
+        precess(&ra2, &dec2, ui->mapView->m_mapView.jd, JD2000);
 
         info->radec.Ra = ra2;
         info->radec.Dec = dec2;
 
         if (bCenter)
-            ui->widget->centerMap(ra, dec, info->zoomFov);
+            ui->mapView->centerMap(ra, dec, info->zoomFov);
     }
     else
     if (info->type == MO_PLANET)
@@ -2093,19 +2093,19 @@ void MainWindow::centerSearchBox(bool bCenter)
         double ra2, dec2;
         orbit_t o;
 
-        cAstro.setParam(&ui->widget->m_mapView);
+        cAstro.setParam(&ui->mapView->m_mapView);
         cAstro.calcPlanet(info->par1, &o);
 
         ra2 = ra = o.lRD.Ra;
         dec2 = dec = o.lRD.Dec;
 
-        precess(&ra2, &dec2, ui->widget->m_mapView.jd, JD2000);
+        precess(&ra2, &dec2, ui->mapView->m_mapView.jd, JD2000);
 
         info->radec.Ra = ra2;
         info->radec.Dec = dec2;
 
         if (bCenter)
-            ui->widget->centerMap(ra, dec, info->zoomFov);
+            ui->mapView->centerMap(ra, dec, info->zoomFov);
     }
     else
     if (info->type == MO_EARTH_SHD)
@@ -2114,20 +2114,20 @@ void MainWindow::centerSearchBox(bool bCenter)
         double ra2, dec2;
         orbit_t m, o;
 
-        cAstro.setParam(&ui->widget->m_mapView);
+        cAstro.setParam(&ui->mapView->m_mapView);
         cAstro.calcPlanet(PT_MOON, &m);
         cAstro.calcEarthShadow(&o, &m);
 
         ra2 = ra = o.lRD.Ra;
         dec2 = dec = o.lRD.Dec;
 
-        precess(&ra2, &dec2, ui->widget->m_mapView.jd, JD2000);
+        precess(&ra2, &dec2, ui->mapView->m_mapView.jd, JD2000);
 
         info->radec.Ra = ra2;
         info->radec.Dec = dec2;
 
         if (bCenter)
-            ui->widget->centerMap(ra, dec, info->zoomFov);
+            ui->mapView->centerMap(ra, dec, info->zoomFov);
     }
     else
     if (info->type == MO_SATELLITE)
@@ -2136,20 +2136,20 @@ void MainWindow::centerSearchBox(bool bCenter)
         double ra2000, dec2000;
         satellite_t s;
 
-        sgp4.solve(info->par1, &ui->widget->m_mapView, &s);
-        cAstro.setParam(&ui->widget->m_mapView);
+        sgp4.solve(info->par1, &ui->mapView->m_mapView, &s);
+        cAstro.setParam(&ui->mapView->m_mapView);
         cAstro.convAA2RDRef(s.azimuth, s.elevation, &rd.Ra, &rd.Dec);
 
         ra2000 = rd.Ra;
         dec2000 = rd.Dec;
 
-        precess(&ra2000, &dec2000, ui->widget->m_mapView.jd, JD2000);
+        precess(&ra2000, &dec2000, ui->mapView->m_mapView.jd, JD2000);
 
         info->radec.Ra = ra2000;
         info->radec.Dec = dec2000;
 
         if (bCenter)
-            ui->widget->centerMap(rd.Ra, rd.Dec, info->zoomFov);
+            ui->mapView->centerMap(rd.Ra, rd.Dec, info->zoomFov);
     }
     else
     {
@@ -2158,10 +2158,10 @@ void MainWindow::centerSearchBox(bool bCenter)
         ra = info->radec.Ra;
         dec = info->radec.Dec;
 
-        precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
+        precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
 
         if (bCenter)
-            ui->widget->centerMap(ra, dec, info->zoomFov);
+            ui->mapView->centerMap(ra, dec, info->zoomFov);
     }
 }
 
@@ -2206,14 +2206,14 @@ void MainWindow::on_action_Last_search_object_triggered()
 void MainWindow::on_pushButton_clicked()
 ////////////////////////////////////////
 {
-    CObjInfo dlg(ui->widget);
+    CObjInfo dlg(ui->mapView);
     mapObj_t tmp;
 
     tmp.type = ui->lv_quickInfo->m_info.type;
     tmp.par1 = ui->lv_quickInfo->m_info.par1;
     tmp.par2 = ui->lv_quickInfo->m_info.par2;
 
-    dlg.init(ui->widget, &ui->widget->m_mapView, &tmp);
+    dlg.init(ui->mapView, &ui->mapView->m_mapView, &tmp);
     dlg.exec();
 }
 
@@ -2223,13 +2223,13 @@ void MainWindow::on_actionYPlus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addYears(1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -2238,13 +2238,13 @@ void MainWindow::on_actionYMinus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addYears(-1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////
@@ -2253,13 +2253,13 @@ void MainWindow::on_actionMPlus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addMonths(1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -2268,13 +2268,13 @@ void MainWindow::on_actionMMinus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addMonths(-1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////
@@ -2283,13 +2283,13 @@ void MainWindow::on_actionDPlus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addDays(1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -2298,13 +2298,13 @@ void MainWindow::on_actionDMinus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addDays(-1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -2312,27 +2312,27 @@ void MainWindow::on_actionDMinus_triggered()
 void MainWindow::on_actionCurLocTime_triggered()
 ////////////////////////////////////////////////
 {
-    ui->widget->m_mapView.jd = jdGetCurrentJD();
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.jd = jdGetCurrentJD();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
 void MainWindow::on_actionSDPlus_triggered()
 ////////////////////////////////////////////
 {
-    ui->widget->m_mapView.jd += SID_DAY * m_timeMul->value();
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.jd += SID_DAY * m_timeMul->value();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////
 void MainWindow::on_actionSDMinus_triggered()
 /////////////////////////////////////////////
 {
-    ui->widget->m_mapView.jd -= SID_DAY * m_timeMul->value();
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.jd -= SID_DAY * m_timeMul->value();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
 }
 
 
@@ -2342,13 +2342,13 @@ void MainWindow::on_actionHPlus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addSecs(3600 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -2357,13 +2357,13 @@ void MainWindow::on_actionHMinus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addSecs(-3600 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -2372,13 +2372,13 @@ void MainWindow::on_actionMinPlus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addSecs(60 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -2387,13 +2387,13 @@ void MainWindow::on_actionMinMinus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addSecs(-60 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////
@@ -2402,17 +2402,17 @@ void MainWindow::on_actionSPlus_triggered()
 {
     QDateTime dt;
 
-    //qDebug() << qSetRealNumberPrecision(10) << ui->widget->m_mapView.jd;
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    //qDebug() << qSetRealNumberPrecision(10) << ui->mapView->m_mapView.jd;
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     //qDebug() << dt;
     dt = dt.addSecs(1 * m_timeMul->value());
     //qDebug() << dt;
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
-    //qDebug() << qSetRealNumberPrecision(10) << ui->widget->m_mapView.jd;
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    //qDebug() << qSetRealNumberPrecision(10) << ui->mapView->m_mapView.jd;
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////
@@ -2421,41 +2421,41 @@ void MainWindow::on_actionSMinus_triggered()
 {
     QDateTime dt;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd, &dt);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd, &dt);
     dt = dt.addSecs(-1 * m_timeMul->value());
-    ui->widget->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
+    ui->mapView->m_mapView.jd = jdGetJDFrom_DateTime(&dt);
 
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////////////////
 void MainWindow::on_actionStar_by_proper_name_triggered()
 /////////////////////////////////////////////////////////
 {
-    CDlgSrchStarName dlg(this, &ui->widget->m_mapView);
+    CDlgSrchStarName dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec())
     {
         radec_t rd;
-        cTYC.getStarPos(rd, dlg.m_tycho, jdGetYearFromJD(ui->widget->m_mapView.mapEpoch) - 2000);
+        cTYC.getStarPos(rd, dlg.m_tycho, jdGetYearFromJD(ui->mapView->m_mapView.mapEpoch) - 2000);
 
         double ra = rd.Ra;
         double dec = rd.Dec;
 
-        precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
+        precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
 
         if (dlg.m_mapObj.type != MO_EMPTY)
         {
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(ra, dec, D2R(10));
+        ui->mapView->centerMap(ra, dec, D2R(10));
     }
 }
 
@@ -2463,22 +2463,22 @@ void MainWindow::on_actionStar_by_proper_name_triggered()
 void MainWindow::on_actionDOS_by_common_name_triggered()
 ////////////////////////////////////////////////////////
 {
-    CDSOComNameSearch dlg(this, &ui->widget->m_mapView);
+    CDSOComNameSearch dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec())
     {
-        precess(&dlg.m_ra, &dlg.m_dec, JD2000, ui->widget->m_mapView.jd);
+        precess(&dlg.m_ra, &dlg.m_dec, JD2000, ui->mapView->m_mapView.jd);
 
         if (dlg.m_mapObj.type != MO_EMPTY)
         {
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
     }
 }
 
@@ -2496,23 +2496,23 @@ void MainWindow::on_actionPosition_triggered()
     CSetPosition dlg(this);
     double ra, dec;
 
-    trfConvScrPtToXY(ui->widget->width() / 2.0, ui->widget->height() / 2.0, ra, dec);
+    trfConvScrPtToXY(ui->mapView->width() / 2.0, ui->mapView->height() / 2.0, ra, dec);
 
-    if (ui->widget->m_mapView.epochJ2000 && ui->widget->m_mapView.coordType == SMCT_RA_DEC)
+    if (ui->mapView->m_mapView.epochJ2000 && ui->mapView->m_mapView.coordType == SMCT_RA_DEC)
     {
-        precess(&ra, &dec, ui->widget->m_mapView.jd, JD2000);
+        precess(&ra, &dec, ui->mapView->m_mapView.jd, JD2000);
     }
 
-    dlg.init(ra, dec, ui->widget->m_mapView.fov, ui->widget->m_mapView.roll);
+    dlg.init(ra, dec, ui->mapView->m_mapView.fov, ui->mapView->m_mapView.roll);
 
     if (dlg.exec() == DL_OK)
     {
-        if (ui->widget->m_mapView.epochJ2000 && ui->widget->m_mapView.coordType == SMCT_RA_DEC)
+        if (ui->mapView->m_mapView.epochJ2000 && ui->mapView->m_mapView.coordType == SMCT_RA_DEC)
         {
-            precess(&dlg.m_x, &dlg.m_y, JD2000, ui->widget->m_mapView.jd);
+            precess(&dlg.m_x, &dlg.m_y, JD2000, ui->mapView->m_mapView.jd);
         }
-        ui->widget->m_mapView.roll = dlg.m_roll;
-        ui->widget->centerMap(dlg.m_x, dlg.m_y, dlg.m_fov);
+        ui->mapView->m_mapView.roll = dlg.m_roll;
+        ui->mapView->centerMap(dlg.m_x, dlg.m_y, dlg.m_fov);
     }
 }
 
@@ -2521,7 +2521,7 @@ void MainWindow::on_actionMeridian_triggered()
     double ra, dec;
 
     cAstro.convAA2RDRef(R180, D2R(20), &ra, &dec);  
-    ui->widget->centerMap(ra, dec, CM_UNDEF);
+    ui->mapView->centerMap(ra, dec, CM_UNDEF);
 }
 
 ///////////////////////////////////////////
@@ -2531,7 +2531,7 @@ void MainWindow::on_actionNorth_triggered()
     double ra, dec;
 
     cAstro.convAA2RDRef(0, D2R(20), &ra, &dec);
-    ui->widget->centerMap(ra, dec, D2R(60));
+    ui->mapView->centerMap(ra, dec, D2R(60));
 }
 
 ///////////////////////////////////////////
@@ -2541,7 +2541,7 @@ void MainWindow::on_actionSouth_triggered()
     double ra, dec;
 
     cAstro.convAA2RDRef(D2R(180), D2R(20), &ra, &dec);
-    ui->widget->centerMap(ra, dec, D2R(60));
+    ui->mapView->centerMap(ra, dec, D2R(60));
 }
 
 //////////////////////////////////////////
@@ -2551,7 +2551,7 @@ void MainWindow::on_actionEast_triggered()
     double ra, dec;
 
     cAstro.convAA2RDRef(D2R(90), D2R(20), &ra, &dec);
-    ui->widget->centerMap(ra, dec, D2R(60));
+    ui->mapView->centerMap(ra, dec, D2R(60));
 }
 
 //////////////////////////////////////////
@@ -2561,7 +2561,7 @@ void MainWindow::on_actionWest_triggered()
     double ra, dec;
 
     cAstro.convAA2RDRef(D2R(270), D2R(20), &ra, &dec);
-    ui->widget->centerMap(ra, dec, D2R(60));
+    ui->mapView->centerMap(ra, dec, D2R(60));
 }
 
 ////////////////////////////////////////////
@@ -2571,7 +2571,7 @@ void MainWindow::on_actionZenith_triggered()
     double ra, dec;
 
     cAstro.convAA2RDRef(D2R(0), D2R(90), &ra, &dec);
-    ui->widget->centerMap(ra, dec, D2R(60));
+    ui->mapView->centerMap(ra, dec, D2R(60));
 }
 
 
@@ -2580,7 +2580,7 @@ void MainWindow::slotGrid1(void)
 ////////////////////////////////
 {
     g_skSet.map.grid[SMCT_RA_DEC].type = btGrid1->getState();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -2589,7 +2589,7 @@ void MainWindow::slotGrid2(void)
 ////////////////////////////////
 {
     g_skSet.map.grid[SMCT_ALT_AZM].type = btGrid2->getState();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////
@@ -2597,7 +2597,7 @@ void MainWindow::slotGrid3(void)
 ////////////////////////////////
 {
     g_skSet.map.grid[SMCT_ECL].type = btGrid3->getState();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -2605,18 +2605,18 @@ void MainWindow::slotGrid3(void)
 void MainWindow::slotRealTime()
 ///////////////////////////////
 {  
-    ui->widget->m_mapView.jd = jdGetCurrentJD();
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.jd = jdGetCurrentJD();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////
 void MainWindow::slotRealTimeLapse()
 ////////////////////////////////////
 {
-    ui->widget->m_mapView.jd += JD1SEC * (m_realElapsedTimerLapse.elapsed() / 1000.0) * (double)m_timeLapseMul->value();
-    recenterHoldObject(ui->widget, false);
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.jd += JD1SEC * (m_realElapsedTimerLapse.elapsed() / 1000.0) * (double)m_timeLapseMul->value();
+    recenterHoldObject(ui->mapView, false);
+    ui->mapView->repaintMap();
     m_realElapsedTimerLapse.restart();
 }
 
@@ -2630,7 +2630,7 @@ void MainWindow::on_actionAutomatic_grid_triggered()
     btGrid2->setEnabled(!g_skSet.map.autoGrid);
     btGrid3->setEnabled(!g_skSet.map.autoGrid);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -2648,7 +2648,7 @@ void MainWindow::on_actionRealtime_triggered(bool checked)
     else
     {
         m_realTimer.stop();
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
     }
 
     ui->actionTime_lapse->setDisabled(checked);
@@ -2693,12 +2693,12 @@ void MainWindow::on_actionRealtime_triggered(bool checked)
 void MainWindow::on_actionDay_Night_triggered()
 ///////////////////////////////////////////////
 {
-    CDayNight dlg(this, &ui->widget->m_mapView);
+    CDayNight dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_jd;
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = dlg.m_jd;
+        ui->mapView->repaintMap();
     }
 }
 
@@ -2709,14 +2709,14 @@ void MainWindow::on_actionSOHO_Sun_images_triggered()
     CSohoImg dlg(this);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////////////////
 void MainWindow::on_actionPlanet_visibility_triggered()
 ///////////////////////////////////////////////////////
 {
-    CPlanetVis dlg(this, &ui->widget->m_mapView);
+    CPlanetVis dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -2725,7 +2725,7 @@ void MainWindow::on_actionPlanet_visibility_triggered()
 void MainWindow::on_actionMoon_calendary_triggered()
 ////////////////////////////////////////////////////
 {
-    CMoonCal dlg(this, &ui->widget->m_mapView);
+    CMoonCal dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -2745,8 +2745,8 @@ void MainWindow::on_actionSetting_triggered()
 
     g_quickInfoForced = true;
     g_forcedRecalculate = true;
-    ui->widget->repaintMap();
-    ui->widget->m_zoom->setVisible(g_showZoomBar);
+    ui->mapView->repaintMap();
+    ui->mapView->m_zoom->setVisible(g_showZoomBar);
     setToolbarIconSize();
     setTitle();
     fillHIPSSources();
@@ -2799,17 +2799,17 @@ void MainWindow::on_pushButton_2_clicked()
         {
             radec_t rd;
 
-            trfConvScrPtToXY(ui->widget->width() * 0.5,
-                             ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-            precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+            trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                             ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+            precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
 
-            bkImg.load(names[i], dlg.getSize(), rd, ui->widget->m_mapView.fov);
+            bkImg.load(names[i], dlg.getSize(), rd, ui->mapView->m_mapView.fov);
             progress.setValue(i);
             QApplication::processEvents();
         }
 
     }
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////////////
@@ -2846,7 +2846,7 @@ void MainWindow::on_actionConnect_device_triggered()
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionFast_250ms, SLOT(setEnabled(bool)));
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionVery_slow_1000ms, SLOT(setEnabled(bool)));
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionSlow_500ms, SLOT(setEnabled(bool)));
-        connect(g_pTelePlugin, SIGNAL(sigUpdate(double,double)), ui->widget, SLOT(slotTelePlugChange(double,double)));
+        connect(g_pTelePlugin, SIGNAL(sigUpdate(double,double)), ui->mapView, SLOT(slotTelePlugChange(double,double)));
 
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_down, SLOT(setEnabled(bool)));
         connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_up, SLOT(setEnabled(bool)));
@@ -2866,7 +2866,7 @@ void MainWindow::on_actionConnect_device_triggered()
             if (!g_pTelePlugin->setup(this))
             {
                 tpUnloadDriver(this);
-                ui->widget->repaintMap();
+                ui->mapView->repaintMap();
                 return;
             }
 
@@ -2880,7 +2880,7 @@ void MainWindow::on_actionConnect_device_triggered()
             connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionFast_250ms, SLOT(setEnabled(bool)));
             connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionVery_slow_1000ms, SLOT(setEnabled(bool)));
             connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->actionSlow_500ms, SLOT(setEnabled(bool)));
-            connect(g_pTelePlugin, SIGNAL(sigUpdate(double,double)), ui->widget, SLOT(slotTelePlugChange(double,double)));
+            connect(g_pTelePlugin, SIGNAL(sigUpdate(double,double)), ui->mapView, SLOT(slotTelePlugChange(double,double)));
 
             connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_down, SLOT(setEnabled(bool)));
             connect(g_pTelePlugin, SIGNAL(sigConnected(bool)), ui->pb_tc_up, SLOT(setEnabled(bool)));
@@ -2892,7 +2892,7 @@ void MainWindow::on_actionConnect_device_triggered()
             if (!g_pTelePlugin->connectDev(this))
             {
 //                tpUnloadDriver(this);
-                ui->widget->repaintMap();
+                ui->mapView->repaintMap();
                 return;
             }
 
@@ -2902,8 +2902,8 @@ void MainWindow::on_actionConnect_device_triggered()
         }
             qDebug() << g_pTelePlugin->getAttributes();
 
-            ui->widget->m_lastTeleRaDec.Ra = CM_UNDEF;
-            ui->widget->m_lastTeleRaDec.Dec = CM_UNDEF;
+            ui->mapView->m_lastTeleRaDec.Ra = CM_UNDEF;
+            ui->mapView->m_lastTeleRaDec.Dec = CM_UNDEF;
             g_soundManager.play(MC_CONNECT);
 
             g_pTelePlugin->getAxisRates(m_raRates, m_decRates);      
@@ -2913,26 +2913,26 @@ void MainWindow::on_actionConnect_device_triggered()
             switch (g_telePlugObsLocMode)
             {
             case TP_OBS_LOC_MODE_TO:
-                g_pTelePlugin->setObserverLocation(R2D(ui->widget->m_mapView.geo.lon),
-                                                   R2D(ui->widget->m_mapView.geo.lat),
-                                                   ui->widget->m_mapView.geo.alt);
+                g_pTelePlugin->setObserverLocation(R2D(ui->mapView->m_mapView.geo.lon),
+                                                   R2D(ui->mapView->m_mapView.geo.lat),
+                                                   ui->mapView->m_mapView.geo.alt);
                 break;
 
             case TP_OBS_LOC_MODE_FROM:
             {
                 double lon, lat, elev;
                 g_pTelePlugin->getObserverLocation(lon, lat, elev);
-                ui->widget->m_mapView.geo.name = "ASCOM Hand Pad";
-                ui->widget->m_mapView.geo.lon = D2R(lon);
-                ui->widget->m_mapView.geo.lat = D2R(lat);
-                ui->widget->m_mapView.geo.alt = elev;
-                ui->widget->m_mapView.geo.hash = CGeoHash::calculate(&ui->widget->m_mapView.geo);
+                ui->mapView->m_mapView.geo.name = "ASCOM Hand Pad";
+                ui->mapView->m_mapView.geo.lon = D2R(lon);
+                ui->mapView->m_mapView.geo.lat = D2R(lat);
+                ui->mapView->m_mapView.geo.alt = elev;
+                ui->mapView->m_mapView.geo.hash = CGeoHash::calculate(&ui->mapView->m_mapView.geo);
                 setTitle();
             }
             break;
             }
         }*/
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
         slotTimeUpdate();
     }
 }
@@ -2947,10 +2947,10 @@ void MainWindow::slotTelePlugTimer()
 void MainWindow::on_actionSelect_world_location_triggered()
 ///////////////////////////////////////////////////////////
 {
-    CWPosSel dlg(this, &ui->widget->m_mapView);
+    CWPosSel dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
-    recenterHoldObject(ui->widget, false);
+    recenterHoldObject(ui->mapView, false);
 
     if (ui->lv_quickInfo->m_bFilled)
     {
@@ -2959,7 +2959,7 @@ void MainWindow::on_actionSelect_world_location_triggered()
 
     g_forcedRecalculate = true;
     setTitle();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
     updateHomeLocation();
 }
 
@@ -2997,14 +2997,14 @@ void MainWindow::on_actionDisconnect_triggered()
             controller->Disconnect();
     }
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////////////
 void MainWindow::on_actionFind_telescope_triggered()
 ////////////////////////////////////////////////////
 {
-    ui->widget->centerMap(ui->widget->m_lastTeleRaDec.Ra, ui->widget->m_lastTeleRaDec.Dec, CM_UNDEF);
+    ui->mapView->centerMap(ui->mapView->m_lastTeleRaDec.Ra, ui->mapView->m_lastTeleRaDec.Dec, CM_UNDEF);
 }
 
 
@@ -3021,8 +3021,8 @@ void MainWindow::on_actionStandard_cross_triggered()
 {
     ui->actionSelect->setChecked(false);
     ui->actionStandard_cross->setChecked(true);
-    ui->widget->m_bCustomTeleType = 0;
-    ui->widget->repaintMap();
+    ui->mapView->m_bCustomTeleType = 0;
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -3035,12 +3035,12 @@ void MainWindow::on_actionSelect_triggered()
     {
         ui->actionSelect->setChecked(true);
         ui->actionStandard_cross->setChecked(false);
-        ui->widget->m_bCustomTeleType = 1;
-        ui->widget->m_customTeleRad = dlg.m_outFOV;
+        ui->mapView->m_bCustomTeleType = 1;
+        ui->mapView->m_customTeleRad = dlg.m_outFOV;
     }
     else
     {
-        if (ui->widget->m_bCustomTeleType > 0)
+        if (ui->mapView->m_bCustomTeleType > 0)
         {
             ui->actionSelect->setChecked(true);
             ui->actionStandard_cross->setChecked(false);
@@ -3051,7 +3051,7 @@ void MainWindow::on_actionSelect_triggered()
             ui->actionStandard_cross->setChecked(true);
         }
     }
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -3098,10 +3098,10 @@ void MainWindow::slotTimeUpdate()
 {
     CAstro ast;
 
-    m_timeWidget->timeUpdate(&ui->widget->m_mapView);
+    m_timeWidget->timeUpdate(&ui->mapView->m_mapView);
 
     double jd = jdGetCurrentJD();
-    mapView_t v = ui->widget->m_mapView;
+    mapView_t v = ui->mapView->m_mapView;
 
     v.jd = jd;
     ast.setParam(&v);
@@ -3115,12 +3115,12 @@ void MainWindow::slotTimeUpdate()
             ui->dockTele->setWindowTitle(tr("Telescope - ") + g_pTelePlugin->getTelescope());
             ui->dockTele->setEnabled(true);
 
-            ast.convRD2AARef(ui->widget->m_lastTeleRaDec.Ra,
-                             ui->widget->m_lastTeleRaDec.Dec,
+            ast.convRD2AARef(ui->mapView->m_lastTeleRaDec.Ra,
+                             ui->mapView->m_lastTeleRaDec.Dec,
                              &azm, &alt);
 
-            ui->label_tele1->setText(getStrRA(ui->widget->m_lastTeleRaDec.Ra));
-            ui->label_tele2->setText(getStrDeg(ui->widget->m_lastTeleRaDec.Dec));
+            ui->label_tele1->setText(getStrRA(ui->mapView->m_lastTeleRaDec.Ra));
+            ui->label_tele2->setText(getStrDeg(ui->mapView->m_lastTeleRaDec.Dec));
 
             ui->label_tele3->setText(getStrDeg(azm));
             ui->label_tele4->setText(getStrDeg(alt));
@@ -3138,12 +3138,12 @@ void MainWindow::slotTimeUpdate()
 
     if (g_pTelePlugin && tpLoader->isLoaded() && g_pTelePlugin->isRADecValid())
     {
-        double ra = ui->widget->m_lastTeleRaDec.Ra;
-        double dec = ui->widget->m_lastTeleRaDec.Dec;
+        double ra = ui->mapView->m_lastTeleRaDec.Ra;
+        double dec = ui->mapView->m_lastTeleRaDec.Dec;
 
         if (g_pTelePlugin->equatorialCoordinateType() == 2) // JD2000
         {
-            precess(&ra, &dec, ui->widget->m_mapView.jd, JD2000);
+            precess(&ra, &dec, ui->mapView->m_mapView.jd, JD2000);
         }
 
         ui->label_tp_ra->setText(tr("R.A. : ") + getStrRA(ra));
@@ -3160,7 +3160,7 @@ void MainWindow::slotTimeUpdate()
 void MainWindow::slotDataChange(const QModelIndex &, const QModelIndex &)
 /////////////////////////////////////////////////////////////////////////
 {
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////////
@@ -3169,7 +3169,7 @@ void MainWindow::on_checkBox_toggled(bool checked)
 {
     g_showDSOShapes = !checked;
     ui->actionDSO_Shapes->setChecked(!checked);
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////
@@ -3178,7 +3178,7 @@ void MainWindow::on_pushButton_3_clicked()
 {
     double ra, dec, fov;
 
-    ui->widget->getMapRaDec(ra, dec, fov);
+    ui->mapView->getMapRaDec(ra, dec, fov);
 
     bkImg.loadOnScreen(this, ra, dec, fov);
 }
@@ -3190,7 +3190,7 @@ void MainWindow::on_actionAsteroids_triggered()
     CAsterDlg dlg(this);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////
@@ -3198,7 +3198,7 @@ void MainWindow::on_actionAsteroids_triggered()
 void MainWindow::on_actionAsteroid_triggered()
 //////////////////////////////////////////////
 {
-    CAstComSearch dlg(this, ui->widget->m_mapView.jd, false);
+    CAstComSearch dlg(this, ui->mapView->m_mapView.jd, false);
 
     if (dlg.exec() == DL_OK)
     {
@@ -3207,11 +3207,11 @@ void MainWindow::on_actionAsteroid_triggered()
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
     }
 }
 
@@ -3223,12 +3223,12 @@ void MainWindow::on_actionSave_time_mark_triggered()
     radec_t rd;
     double ra, dec;
 
-    trfConvScrPtToXY(ui->widget->width() / 2.0, ui->widget->height() / 2.0, ra, dec);
+    trfConvScrPtToXY(ui->mapView->width() / 2.0, ui->mapView->height() / 2.0, ra, dec);
 
     rd.Ra = ra;
     rd.Dec = dec;
 
-    CSaveTM dlg(this, ui->widget->m_mapView.jd, rd);
+    CSaveTM dlg(this, ui->mapView->m_mapView.jd, rd);
 
     dlg.exec();
 }
@@ -3248,12 +3248,12 @@ void MainWindow::on_actionRestore_time_mark_triggered()
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_jd;
+        ui->mapView->m_mapView.jd = dlg.m_jd;
         if (dlg.m_ra > CM_UNDEF)
         {
-            ui->widget->centerMap(dlg.m_ra, dlg.m_dec);
+            ui->mapView->centerMap(dlg.m_ra, dlg.m_dec);
         }
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
     }
 }
 
@@ -3262,7 +3262,7 @@ void MainWindow::on_actionRestore_time_mark_triggered()
 void MainWindow::on_actionDay_event_triggered()
 ///////////////////////////////////////////////
 {
-    CDailyEv dlg(this, &ui->widget->m_mapView);
+    CDailyEv dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -3272,7 +3272,7 @@ void MainWindow::on_actionStars_triggered(bool checked)
 ///////////////////////////////////////////////////////
 {
     g_showStars = checked;  
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////////////////////////////
@@ -3280,7 +3280,7 @@ void MainWindow::on_actionConstellation_lines_triggered(bool checked)
 /////////////////////////////////////////////////////////////////////
 {
     g_showConstLines = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -3288,7 +3288,7 @@ void MainWindow::on_actionConstellation_boundaries_triggered(bool checked)
 //////////////////////////////////////////////////////////////////////////
 {
     g_showConstBnd = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////////////
@@ -3297,7 +3297,7 @@ void MainWindow::on_actionDSO_triggered(bool checked)
 {
     g_showDSO = checked;
     ui->actionDSO_Shapes->setEnabled(checked);
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////////////////
@@ -3305,7 +3305,7 @@ void MainWindow::on_actionMilkyway_triggered(bool checked)
 //////////////////////////////////////////////////////////
 {
     g_showMW = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////////////////////
@@ -3313,7 +3313,7 @@ void MainWindow::on_actionSolar_system_triggered(bool checked)
 //////////////////////////////////////////////////////////////
 {
     g_showSS = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////////////////////
@@ -3321,23 +3321,23 @@ void MainWindow::on_actionDSO_Shapes_triggered(bool checked)
 ////////////////////////////////////////////////////////////
 {
     g_showDSOShapes = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////////////////////
 void MainWindow::on_actionSatelitte_daily_events_triggered()
 ////////////////////////////////////////////////////////////
 {
-    CSatEvents dlg(this, &ui->widget->m_mapView);
+    CSatEvents dlg(this, &ui->mapView->m_mapView);
 
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_time;
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        ui->mapView->m_mapView.jd = dlg.m_time;
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
     }
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////////////////
@@ -3346,7 +3346,7 @@ void MainWindow::on_actionGrids_triggered(bool checked)
 {
     g_showGrids = checked;
     ui->tb_grid->setEnabled(checked);
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -3416,29 +3416,29 @@ void MainWindow::on_actionShow_all_triggered()
     ui->actionDSO_Shapes->setChecked(true);
     g_showDSOShapes = true;
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 /////////////////////////////////////////////////////////////
 void MainWindow::on_actionStar_in_Tycho_catalogue_triggered()
 /////////////////////////////////////////////////////////////
 {
-    CTychoSearch dlg(this, ui->widget->m_mapView.mapEpoch);
+    CTychoSearch dlg(this, ui->mapView->m_mapView.mapEpoch);
 
     if (dlg.exec() == DL_OK)
     {
-        precess(&dlg.m_rd.Ra, &dlg.m_rd.Dec, JD2000, ui->widget->m_mapView.jd);
+        precess(&dlg.m_rd.Ra, &dlg.m_rd.Dec, JD2000, ui->mapView->m_mapView.jd);
 
         if (dlg.m_mapObj.type != MO_EMPTY)
         {
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, D2R(5));
+        ui->mapView->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, D2R(5));
     }
 }
 
@@ -3448,7 +3448,7 @@ void MainWindow::on_actionAntialiasing_triggered(bool checked)
 //////////////////////////////////////////////////////////////
 {
     g_antialiasing = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -3457,7 +3457,7 @@ void MainWindow::on_actionSymbol_Real_planet_rendering_triggered(bool checked)
 //////////////////////////////////////////////////////////////////////////////
 {
     g_planetReal = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -3472,14 +3472,14 @@ void MainWindow::on_actionComets_triggered()
     CComDlg dlg(this);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////
 void MainWindow::on_actionComet_triggered()
 ///////////////////////////////////////////
 {
-    CAstComSearch dlg(this, ui->widget->m_mapView.jd, true);
+    CAstComSearch dlg(this, ui->mapView->m_mapView.jd, true);
 
     if (dlg.exec() == DL_OK)
     {
@@ -3488,11 +3488,11 @@ void MainWindow::on_actionComet_triggered()
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
     }
 }
 
@@ -3500,10 +3500,10 @@ void MainWindow::on_actionComet_triggered()
 void MainWindow::on_actionObject_tracking_triggered()
 /////////////////////////////////////////////////////
 {
-    CTrackList dlg(this, ui->widget->m_mapView.geo.tz);
+    CTrackList dlg(this, ui->mapView->m_mapView.geo.tz);
 
     dlg.exec();
-    ui->widget->repaintMap();  
+    ui->mapView->repaintMap();  
     updateTrackingMenu();
 }
 
@@ -3519,14 +3519,14 @@ void MainWindow::on_checkBox_4_toggled(bool checked)
     ui->pushButton_11->setEnabled(checked);
     ui->pushButton_12->setEnabled(checked);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////////////
 void MainWindow::on_hr_lf_detail_valueChanged(int)
 //////////////////////////////////////////////////
 {
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 //////////////////////////////////////////
@@ -3536,7 +3536,7 @@ void MainWindow::on_pushButton_5_clicked()
     orbit_t o;
     cAstro.calcPlanet(PT_MOON, &o);
 
-    ui->widget->centerMap(o.lRD.Ra, o.lRD.Dec, D2R(1));
+    ui->mapView->centerMap(o.lRD.Ra, o.lRD.Dec, D2R(1));
 }
 
 //////////////////////////////////////////////////////////
@@ -3544,7 +3544,7 @@ void MainWindow::on_hr_lf_detail_2_valueChanged(int value)
 //////////////////////////////////////////////////////////
 {
     ui->label_12->setText(tr("Maximal diameter : %1 Km").arg(value));
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ///////////////////////////////////////////////////
@@ -3557,53 +3557,53 @@ void MainWindow::on_actionTelescope_FOV_triggered()
     {
         radec_t rd;
 
-        trfConvScrPtToXY(ui->widget->width() * 0.5,
-                         ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-        precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+        trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                         ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+        precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
 
         g_cDrawing.insertTelescope(&rd, dlg.m_outFOV, dlg.m_name);
 
-        ui->widget->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_outFOV), R2D(dlg.m_outFOV)));
+        ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_outFOV), R2D(dlg.m_outFOV)));
     }
 }
 
 void MainWindow::on_actionLegends_triggered(bool checked)
 {
     g_showLegends = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionComets_2_triggered(bool checked)
 {
     g_showComets = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionDoube_star_triggered()
 {
-    CDbStarsDlg dlg(this, jdGetYearFromJD(ui->widget->m_mapView.mapEpoch) - 2000);
+    CDbStarsDlg dlg(this, jdGetYearFromJD(ui->mapView->m_mapView.mapEpoch) - 2000);
 
     if (dlg.exec() == DL_OK)
     {
-        precess(&dlg.m_rd.Ra, &dlg.m_rd.Dec, JD2000, ui->widget->m_mapView.jd);
+        precess(&dlg.m_rd.Ra, &dlg.m_rd.Dec, JD2000, ui->mapView->m_mapView.jd);
 
         if (dlg.m_mapObj.type != MO_EMPTY)
         {
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
     }
 }
 
 void MainWindow::on_action_Asteroids1_triggered(bool checked)
 {
     g_showAsteroids = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionPlanets_Sun_Moon_triggered()
@@ -3617,32 +3617,32 @@ void MainWindow::on_actionPlanets_Sun_Moon_triggered()
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
 
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
     }
 }
 
 void MainWindow::on_actionLabels_triggered(bool checked)
 {
     g_showLabels = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionTelrad_triggered()
 {
     radec_t rd;
 
-    trfConvScrPtToXY(ui->widget->width() * 0.5,
-                     ui->widget->height() * 0.5, rd.Ra, rd.Dec);
+    trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                     ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
 
-    precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+    precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
 
     g_cDrawing.insertTelrad(&rd);
 
-    ui->widget->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(4, 4));
+    ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(4, 4));
 }
 
 void MainWindow::on_actionText_triggered()
@@ -3653,12 +3653,12 @@ void MainWindow::on_actionText_triggered()
     {
         radec_t rd;
 
-        trfConvScrPtToXY(ui->widget->width() * 0.5,
-                         ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-        precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+        trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                         ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+        precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
         g_cDrawing.insertText(&rd, dlg.m_text, &dlg.m_font, dlg.m_align, dlg.m_bRect);
 
-        ui->widget->centerMap(CM_UNDEF, CM_UNDEF);
+        ui->mapView->centerMap(CM_UNDEF, CM_UNDEF);
     }
 }
 
@@ -3669,7 +3669,7 @@ void MainWindow::on_actionClear_map_triggered()
     if (msgBoxQuest(this, tr("Clear all drawing on map?")) == QMessageBox::Yes)
     {
         g_cDrawing.clearAll();
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
     }
 }
 
@@ -3739,7 +3739,7 @@ void MainWindow::on_actionHide_all_triggered()
     ui->actionDSO_Shapes->setChecked(false);
     g_showDSOShapes = false;
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -3753,12 +3753,12 @@ void MainWindow::on_actionFrame_field_triggered()
     {
         radec_t rd;
 
-        trfConvScrPtToXY(ui->widget->width() * 0.5,
-                         ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-        precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+        trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                         ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+        precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
         g_cDrawing.insertFrmField(&rd, dlg.m_x, dlg.m_y, dlg.m_name);
 
-        ui->widget->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_x), R2D(dlg.m_y)));
+        ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_x), R2D(dlg.m_y)));
     }
 }
 
@@ -3769,12 +3769,12 @@ void MainWindow::on_actionCenter_edited_object_triggered()
 {
     radec_t rd;
 
-    trfConvScrPtToXY(ui->widget->width() * 0.5,
-                     ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-    precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+    trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                     ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+    precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
     g_cDrawing.setEditedPos(&rd);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
@@ -3785,8 +3785,8 @@ void MainWindow::on_actionFind_edited_object_triggered()
     radec_t rd;
 
     g_cDrawing.getEditedPos(&rd);
-    precess(&rd.Ra, &rd.Dec, JD2000, ui->widget->m_mapView.jd);
-    ui->widget->centerMap(rd.Ra, rd.Dec, CM_UNDEF);
+    precess(&rd.Ra, &rd.Dec, JD2000, ui->mapView->m_mapView.jd);
+    ui->mapView->centerMap(rd.Ra, rd.Dec, CM_UNDEF);
 }
 
 /////////////////////////////////////////////////////////////
@@ -3800,7 +3800,7 @@ void MainWindow::on_actionTime_window_triggered(bool checked)
 void MainWindow::on_checkBox_shape_toggled(bool checked)
 ////////////////////////////////////////////////////////
 {
-    ui->widget->enableShapeEditor(checked);
+    ui->mapView->enableShapeEditor(checked);
     ui->pushButton_6->setEnabled(checked);
     ui->pushButton_7->setEnabled(checked);
     ui->label_20->setEnabled(checked);
@@ -3811,14 +3811,14 @@ void MainWindow::on_checkBox_shape_toggled(bool checked)
 void MainWindow::on_pushButton_7_clicked()
 //////////////////////////////////////////
 {
-    ui->widget->saveShape();
+    ui->mapView->saveShape();
 }
 
 //////////////////////////////////////////
 void MainWindow::on_pushButton_6_clicked()
 //////////////////////////////////////////
 {
-    ui->widget->loadShape();
+    ui->mapView->loadShape();
 }
 
 //////////////////////////////////////////////////////////////////
@@ -3850,7 +3850,7 @@ void MainWindow::on_actionChnage_style_triggered()
     CStyleSel dlg(this);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////
@@ -3876,7 +3876,7 @@ void MainWindow::slotDockBarFilter(bool /*vis*/)
 void MainWindow::on_actionMeasure_point_triggered()
 ///////////////////////////////////////////////////
 {
-    ui->widget->gotoMeasurePoint();
+    ui->mapView->gotoMeasurePoint();
 }
 
 //////////////////////////////////////////////////////////////////
@@ -3896,12 +3896,12 @@ void MainWindow::on_actionCircle_triggered()
     {
         radec_t rd;
 
-        trfConvScrPtToXY(ui->widget->width() * 0.5,
-                         ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-        precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+        trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                         ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+        precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
         g_cDrawing.insertTelescope(&rd, dlg.m_diam, dlg.m_text);
 
-        ui->widget->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_diam), R2D(dlg.m_diam)));
+        ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_diam), R2D(dlg.m_diam)));
     }
 }
 
@@ -3910,21 +3910,21 @@ void MainWindow::on_checkBox_shape_2_toggled(bool checked)
 //////////////////////////////////////////////////////////
 {
     // todo: vypnout shape editor
-    ui->widget->enableConstEditor(checked);
+    ui->mapView->enableConstEditor(checked);
     ui->pushButton_9->setEnabled(checked);
     ui->pushButton_8->setEnabled(checked);
     ui->label_25->setEnabled(checked);
-    ui->widget->setFocus();
+    ui->mapView->setFocus();
 }
 
 /////////////////////////////////////////////////////
 void MainWindow::on_actionEphemeride_list_triggered()
 /////////////////////////////////////////////////////
 {
-    CEphList dlg(this, &ui->widget->m_mapView);
+    CEphList dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -3933,12 +3933,12 @@ void MainWindow::on_actionBilinear_interpolation_triggered(bool checked)
 {
     scanRender.enableBillinearInt(checked);
     g_bilinearInt = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionPolaris_Hour_Angle_triggered()
 {
-    CPolarisHourAngle dlg(this, &ui->widget->m_mapView);
+    CPolarisHourAngle dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -3958,7 +3958,7 @@ void MainWindow::on_actionTime_lapse_toggled(bool arg1)
     else
     {
         m_realTimerLapse.stop();
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
     }
 }
 
@@ -3985,7 +3985,7 @@ void MainWindow::on_checkBox_5_clicked(bool checked)
 {
     if (checked)
     {
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
     }
 }
 
@@ -4002,9 +4002,9 @@ void MainWindow::on_actionChange_language_triggered()
 
 void MainWindow::on_actionReset_magnitude_triggered()
 {
-    ui->widget->m_mapView.dsoMagAdd = 0;
-    ui->widget->m_mapView.starMagAdd = 0;
-    ui->widget->repaintMap();
+    ui->mapView->m_mapView.dsoMagAdd = 0;
+    ui->mapView->m_mapView.starMagAdd = 0;
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionTime_Lapse_prefs_triggered()
@@ -4067,7 +4067,7 @@ void MainWindow::on_actionNight_mode_triggered(bool checked)
         restoreFromNightConfig();
     }
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_lv_quickInfo_customContextMenuRequested(const QPoint &pos)
@@ -4113,17 +4113,17 @@ void MainWindow::on_pushButton_8_clicked()
             f.read((char *)&tConstLines[i].cmd, sizeof(qint32));
         }
     }
-    ui->widget->repaintMap(true);
+    ui->mapView->repaintMap(true);
 }
 
 void MainWindow::on_checkBox_lfDiam_toggled(bool)
 {
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionSolar_system_2_triggered()
 {
-    CSolarSystem dlg(this, &ui->widget->m_mapView);
+    CSolarSystem dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -4137,9 +4137,9 @@ void MainWindow::on_action_Constellation_triggered()
         double ra = dlg.m_ra;
         double dec = dlg.m_dec;
 
-        precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
+        precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
 
-        ui->widget->centerMap(ra, dec);
+        ui->mapView->centerMap(ra, dec);
     }
 }
 
@@ -4152,7 +4152,7 @@ void MainWindow::timeDialogUpdate()
 {
     QDateTime tm;
 
-    jdConvertJDTo_DateTime(ui->widget->m_mapView.jd + ui->widget->m_mapView.geo.tz, &tm);
+    jdConvertJDTo_DateTime(ui->mapView->m_mapView.jd + ui->mapView->m_mapView.geo.tz, &tm);
 
     ui->calendarWidget->blockSignals(true);
     ui->calendarWidget->setSelectedTime(tm.time());
@@ -4165,7 +4165,7 @@ void MainWindow::timeDialogUpdate()
     ui->timeEdit->setTime(tm.time());
     ui->timeEdit->blockSignals(false);
 
-    m_timeDialog->updateTime(&ui->widget->m_mapView);
+    m_timeDialog->updateTime(&ui->mapView->m_mapView);
 }
 
 void MainWindow::on_actionList_of_drawings_triggered()
@@ -4177,10 +4177,10 @@ void MainWindow::on_actionList_of_drawings_triggered()
         double ra = dlg.m_ra;
         double dec = dlg.m_dec;
 
-        precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
-        ui->widget->centerMap(ra, dec, dlg.m_fov);
+        precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
+        ui->mapView->centerMap(ra, dec, dlg.m_fov);
     }
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionLock_FOV_toggled(bool arg1)
@@ -4191,19 +4191,19 @@ void MainWindow::on_actionLock_FOV_toggled(bool arg1)
 void MainWindow::on_cb_showDSS_FN_toggled(bool checked)
 {
     g_showDSSFrameName = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionPlanet_altitude_triggered()
 {
-    CPlanetAltitude dlg(this, &ui->widget->m_mapView);
+    CPlanetAltitude dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
 
 void MainWindow::on_actionActual_weather_triggered()
 {
-    CWeather dlg(this, &ui->widget->m_mapView);
+    CWeather dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -4212,13 +4212,13 @@ void MainWindow::on_actionGrid_label_triggered()
 {
     g_skSet.map.showGridLabels = ui->actionGrid_label->isChecked();
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionDrawings_triggered(bool checked)
 {
     g_showDrawings = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionTip_of_the_day_triggered()
@@ -4235,17 +4235,17 @@ void MainWindow::slotDsoCenter()
     double ra = dso->rd.Ra;
     double dec = dso->rd.Dec;
 
-    precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
+    precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
     double fov = getOptObjFov(dso->sx / 3600., dso->sy / 3600.);
 
-    ui->widget->centerMap(ra, dec, fov);
+    ui->mapView->centerMap(ra, dec, fov);
 }
 
 void MainWindow::on_actionDeep_Sky_Objects_triggered(bool checked)
 {
     if (checked)
     {
-        m_DSOCatalogueDlg = new CDSOCatalogue(NULL, &ui->widget->m_mapView);
+        m_DSOCatalogueDlg = new CDSOCatalogue(NULL, &ui->mapView->m_mapView);
 
         m_DSOCatalogueDlg->setWindowFlags(Qt::Window);
         m_DSOCatalogueDlg->setAttribute(Qt::WA_DeleteOnClose);
@@ -4287,7 +4287,7 @@ void MainWindow::on_actionPrint_preview_triggered()
 
 void MainWindow::slotPrintPreview(QPrinter *printer)
 {
-    ui->widget->printMapView(printer, m_dlgProfileName);
+    ui->mapView->printMapView(printer, m_dlgProfileName);
 }
 
 void MainWindow::on_pushButton_16_clicked()
@@ -4320,13 +4320,13 @@ void MainWindow::on_actionSunrise_triggered()
     rts_t rts;
     CRts  rtsObj;
 
-    rtsObj.calcOrbitRTS(&rts, PT_SUN, MO_PLANET, &ui->widget->m_mapView);
+    rtsObj.calcOrbitRTS(&rts, PT_SUN, MO_PLANET, &ui->mapView->m_mapView);
 
     if ((rts.rts & RTS_T_RISE) == RTS_T_RISE)
     {
-        ui->widget->m_mapView.jd = rts.rise;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = rts.rise;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
     else
     {
@@ -4339,13 +4339,13 @@ void MainWindow::on_actionSun_transit_triggered()
     rts_t rts;
     CRts  rtsObj;
 
-    rtsObj.calcOrbitRTS(&rts, PT_SUN, MO_PLANET, &ui->widget->m_mapView);
+    rtsObj.calcOrbitRTS(&rts, PT_SUN, MO_PLANET, &ui->mapView->m_mapView);
 
     if ((rts.rts & RTS_T_TRANSIT) == RTS_T_TRANSIT)
     {
-        ui->widget->m_mapView.jd = rts.transit;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = rts.transit;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
     else
     {
@@ -4358,13 +4358,13 @@ void MainWindow::on_actionSunset_triggered()
     rts_t rts;
     CRts  rtsObj;
 
-    rtsObj.calcOrbitRTS(&rts, PT_SUN, MO_PLANET, &ui->widget->m_mapView);
+    rtsObj.calcOrbitRTS(&rts, PT_SUN, MO_PLANET, &ui->mapView->m_mapView);
 
     if ((rts.rts & RTS_T_SET) == RTS_T_SET)
     {
-        ui->widget->m_mapView.jd = rts.set;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = rts.set;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
     else
     {
@@ -4377,13 +4377,13 @@ void MainWindow::on_actionMoonrise_triggered()
     rts_t rts;
     CRts  rtsObj;
 
-    rtsObj.calcOrbitRTS(&rts, PT_MOON, MO_PLANET, &ui->widget->m_mapView);
+    rtsObj.calcOrbitRTS(&rts, PT_MOON, MO_PLANET, &ui->mapView->m_mapView);
 
     if ((rts.rts & RTS_T_RISE) == RTS_T_RISE)
     {
-        ui->widget->m_mapView.jd = rts.rise;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = rts.rise;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
     else
     {
@@ -4396,13 +4396,13 @@ void MainWindow::on_actionMoon_transit_triggered()
     rts_t rts;
     CRts  rtsObj;
 
-    rtsObj.calcOrbitRTS(&rts, PT_MOON, MO_PLANET, &ui->widget->m_mapView);
+    rtsObj.calcOrbitRTS(&rts, PT_MOON, MO_PLANET, &ui->mapView->m_mapView);
 
     if ((rts.rts & RTS_T_TRANSIT) == RTS_T_TRANSIT)
     {
-        ui->widget->m_mapView.jd = rts.transit;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = rts.transit;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
     else
     {
@@ -4415,13 +4415,13 @@ void MainWindow::on_actionMoonset_triggered()
     rts_t rts;
     CRts  rtsObj;
 
-    rtsObj.calcOrbitRTS(&rts, PT_MOON, MO_PLANET, &ui->widget->m_mapView);
+    rtsObj.calcOrbitRTS(&rts, PT_MOON, MO_PLANET, &ui->mapView->m_mapView);
 
     if ((rts.rts & RTS_T_SET) == RTS_T_SET)
     {
-        ui->widget->m_mapView.jd = rts.set;
-        recenterHoldObject(ui->widget, false);
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = rts.set;
+        recenterHoldObject(ui->mapView, false);
+        ui->mapView->repaintMap();
     }
     else
     {
@@ -4483,7 +4483,7 @@ void MainWindow::slotSearchPlanetTriggered()
         return;
     }
 
-    CPlnSearch::findPlanet(id, &ui->widget->m_mapView, ra, dec, fov);
+    CPlnSearch::findPlanet(id, &ui->mapView->m_mapView, ra, dec, fov);
 
     if (QApplication::keyboardModifiers() & Qt::ShiftModifier)
     {
@@ -4497,10 +4497,10 @@ void MainWindow::slotSearchPlanetTriggered()
     obj.type = MO_PLANET;
     obj.par1 = id;
 
-    info.fillInfo(&ui->widget->m_mapView, &obj, &item);
+    info.fillInfo(&ui->mapView->m_mapView, &obj, &item);
     fillQuickInfo(&item);
 
-    ui->widget->centerMap(ra, dec, fov);
+    ui->mapView->centerMap(ra, dec, fov);
 }
 
 void MainWindow::on_actionSatellite_triggered()
@@ -4508,12 +4508,12 @@ void MainWindow::on_actionSatellite_triggered()
     CSatelliteDlg dlg(this);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionSatellite_2_triggered()
 {
-    CSatelliteSearch dlg(&ui->widget->m_mapView, this);
+    CSatelliteSearch dlg(&ui->mapView->m_mapView, this);
 
     if (dlg.exec() == DL_OK)
     {
@@ -4522,50 +4522,50 @@ void MainWindow::on_actionSatellite_2_triggered()
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
     }
 }
 
 void MainWindow::on_actionSatellite_3_triggered(bool checked)
 {
     g_showSatellites = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionDSO_by_catalogue_triggered()
 {
-    CSearchDSOCat dlg(this, &ui->widget->m_mapView);
+    CSearchDSOCat dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
-        precess(&dlg.m_ra, &dlg.m_dec, JD2000, ui->widget->m_mapView.jd);
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        precess(&dlg.m_ra, &dlg.m_dec, JD2000, ui->mapView->m_mapView.jd);
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
     }
 }
 
 void MainWindow::on_actionEpoch_J2000_0_toggled(bool arg1)
 {
     g_quickInfoForced = true;
-    ui->widget->m_mapView.epochJ2000 = arg1;
+    ui->mapView->m_mapView.epochJ2000 = arg1;
 
-    if (ui->widget->m_mapView.coordType == SMCT_RA_DEC)
+    if (ui->mapView->m_mapView.coordType == SMCT_RA_DEC)
     {
-        double ra = ui->widget->m_mapView.x;
-        double dec = ui->widget->m_mapView.y;
+        double ra = ui->mapView->m_mapView.x;
+        double dec = ui->mapView->m_mapView.y;
 
         if (!arg1)
         {
-            precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);
+            precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);
         }
 
-        ui->widget->centerMap(ra, dec, CM_UNDEF);
+        ui->mapView->centerMap(ra, dec, CM_UNDEF);
     }
     else
     {
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
     }
 }
 
@@ -4588,23 +4588,23 @@ void MainWindow::on_pushButton_17_clicked()
         return;
     }
 
-    CObjTracking dlg(this, info, &ui->widget->m_mapView);
+    CObjTracking dlg(this, info, &ui->mapView->m_mapView);
 
     dlg.exec();
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
     updateTrackingMenu();
 }
 
 void MainWindow::on_actionHorizon_triggered(bool checked)
 {
     g_showHorizon = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionSatellite_chart_triggered()
 {
-    CSatelliteEvent dlg(this, &ui->widget->m_mapView);
+    CSatelliteEvent dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -4619,7 +4619,7 @@ void MainWindow::on_actionRelease_notes_triggered()
 void MainWindow::on_actionShow_Hide_shading_planet_triggered(bool checked)
 {
     g_showSP = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionText_2_triggered()
@@ -4632,7 +4632,7 @@ void MainWindow::on_actionDSS_Manager_triggered()
     CDSSManager dlg(this);
 
     dlg.exec();
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_pushButton_18_clicked()
@@ -4644,7 +4644,7 @@ void MainWindow::on_pushButton_19_clicked()
 {
     ofiItem_t *item = getQuickInfo();
 
-    ui->widget->m_mapView.jd = item->riseJD;
+    ui->mapView->m_mapView.jd = item->riseJD;
     on_pushButton_4_clicked();
 }
 
@@ -4652,7 +4652,7 @@ void MainWindow::on_pushButton_20_clicked()
 {
     ofiItem_t *item = getQuickInfo();
 
-    ui->widget->m_mapView.jd = item->transitJD;
+    ui->mapView->m_mapView.jd = item->transitJD;
     on_pushButton_4_clicked();
 }
 
@@ -4660,31 +4660,31 @@ void MainWindow::on_pushButton_21_clicked()
 {
     ofiItem_t *item = getQuickInfo();
 
-    ui->widget->m_mapView.jd = item->setJD;
+    ui->mapView->m_mapView.jd = item->setJD;
     on_pushButton_4_clicked();
 }
 
 void MainWindow::on_actionObject_tracking_2_triggered(bool checked)
 {
     g_showObjTracking = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionLook_backward_triggered()
 {
-    ui->widget->m_mapView.x += R180;
-    rangeDbl(&ui->widget->m_mapView.x, R360);
-    ui->widget->m_mapView.y = -ui->widget->m_mapView.y;
+    ui->mapView->m_mapView.x += R180;
+    rangeDbl(&ui->mapView->m_mapView.x, R360);
+    ui->mapView->m_mapView.y = -ui->mapView->m_mapView.y;
     repaintMap();
 }
 
 void MainWindow::on_action3D_Solar_system_triggered()
 {
-    C3DSolar dlg(&ui->widget->m_mapView, this);
+    C3DSolar dlg(&ui->mapView->m_mapView, this);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.jd();
+        ui->mapView->m_mapView.jd = dlg.jd();
     }
     repaintMap();
 }
@@ -4704,7 +4704,7 @@ void MainWindow::enableReleaseObject(bool enable)
 void MainWindow::updateControlInfo()
 {
     QString text;
-    mapView_t *mapView = &ui->widget->m_mapView;
+    mapView_t *mapView = &ui->mapView->m_mapView;
 
     text += tr("FOV : ") + getStrDegNoSign(mapView->fov) + "\n";
     text += tr("Rot : ") + getStrDeg(mapView->roll) + "\n";
@@ -4743,7 +4743,7 @@ bool MainWindow::getRTC()
 
 CMapView *MainWindow::getView()
 {
-    return ui->widget;
+    return ui->mapView;
 }
 
 void MainWindow::on_tb_histogram_clicked()
@@ -4843,12 +4843,12 @@ void MainWindow::on_actionBinocular_triggered()
     {
         radec_t rd;
 
-        trfConvScrPtToXY(ui->widget->width() * 0.5,
-                         ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-        precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+        trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                         ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+        precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
         g_cDrawing.insertTelescope(&rd, dlg.m_fov, dlg.m_text);
 
-        ui->widget->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_fov), R2D(dlg.m_fov)));
+        ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_fov), R2D(dlg.m_fov)));
     }
 }
 
@@ -4860,48 +4860,48 @@ void MainWindow::on_actionFinder_FOV_triggered()
     {
         radec_t rd;
 
-        trfConvScrPtToXY(ui->widget->width() * 0.5,
-                         ui->widget->height() * 0.5, rd.Ra, rd.Dec);
-        precess(&rd.Ra, &rd.Dec, ui->widget->m_mapView.jd, JD2000);
+        trfConvScrPtToXY(ui->mapView->width() * 0.5,
+                         ui->mapView->height() * 0.5, rd.Ra, rd.Dec);
+        precess(&rd.Ra, &rd.Dec, ui->mapView->m_mapView.jd, JD2000);
         g_cDrawing.insertTelescope(&rd, dlg.m_fov, dlg.m_text);
 
-        ui->widget->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_fov), R2D(dlg.m_fov)));
+        ui->mapView->centerMap(CM_UNDEF, CM_UNDEF, getOptObjFov(R2D(dlg.m_fov), R2D(dlg.m_fov)));
     }
 }
 
 void MainWindow::on_pushButton_28_clicked()
 {
-    ui->widget->addFov(1, ui->dbsb_mul->value());
+    ui->mapView->addFov(1, ui->dbsb_mul->value());
     repaintMap();
 }
 
 void MainWindow::on_pushButton_29_clicked()
 {
-    ui->widget->addFov(-1, ui->dbsb_mul->value());
+    ui->mapView->addFov(-1, ui->dbsb_mul->value());
     repaintMap();
 }
 
 void MainWindow::on_pushButton_27_clicked()
 {
-    ui->widget->addY(1, ui->dbsb_mul->value());
+    ui->mapView->addY(1, ui->dbsb_mul->value());
     repaintMap();
 }
 
 void MainWindow::on_pushButton_25_clicked()
 {
-    ui->widget->addY(-1, ui->dbsb_mul->value());
+    ui->mapView->addY(-1, ui->dbsb_mul->value());
     repaintMap();
 }
 
 void MainWindow::on_pushButton_24_clicked()
 {
-    ui->widget->addX(1, ui->dbsb_mul->value());
+    ui->mapView->addX(1, ui->dbsb_mul->value());
     repaintMap();
 }
 
 void MainWindow::on_pushButton_26_clicked()
 {
-    ui->widget->addX(-1, ui->dbsb_mul->value());
+    ui->mapView->addX(-1, ui->dbsb_mul->value());
     repaintMap();
 }
 
@@ -4912,19 +4912,19 @@ void MainWindow::on_pushButton_30_clicked()
 
 void MainWindow::on_pushButton_31_clicked()
 {
-    ui->widget->m_mapView.roll += D2R(5) * ui->dbsb_mul->value();
+    ui->mapView->m_mapView.roll += D2R(5) * ui->dbsb_mul->value();
     repaintMap();
 }
 
 void MainWindow::on_pushButton_32_clicked()
 {
-    ui->widget->m_mapView.roll -= D2R(5) * ui->dbsb_mul->value();
+    ui->mapView->m_mapView.roll -= D2R(5) * ui->dbsb_mul->value();
     repaintMap();
 }
 
 void MainWindow::on_pushButton_33_clicked()
 {
-    ui->widget->m_mapView.roll = 0;
+    ui->mapView->m_mapView.roll = 0;
     repaintMap();
 }
 
@@ -4943,19 +4943,19 @@ void MainWindow::on_calendarWidget_selectionChanged()
 {
     QDateTime dt = QDateTime(ui->calendarWidget->selectedDate(), ui->timeEdit->time(), Qt::UTC);
 
-    double jd = jdGetJDFrom_DateTime(&dt) - ui->widget->m_mapView.geo.tz;
-    ui->widget->m_mapView.jd = jd;
+    double jd = jdGetJDFrom_DateTime(&dt) - ui->mapView->m_mapView.geo.tz;
+    ui->mapView->m_mapView.jd = jd;
     repaintMap();
 }
 
 void MainWindow::on_actionMoonless_nights_triggered()
 {
-    MoonlessNightsDlg dlg(this, &ui->widget->m_mapView);
+    MoonlessNightsDlg dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
-        //mapView_t *v = &ui->widget->m_mapView;
-        ui->widget->m_mapView.jd = dlg.m_jd;
+        //mapView_t *v = &ui->mapView->m_mapView;
+        ui->mapView->m_mapView.jd = dlg.m_jd;
         repaintMap();
     }
 }
@@ -5004,45 +5004,45 @@ void MainWindow::on_actionSearch_help_triggered()
 
 void MainWindow::on_pushButton_35_clicked()
 {
-    CLunarFeaturesSearch dlg(this, &ui->widget->m_mapView);
+    CLunarFeaturesSearch dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_rd.Ra, dlg.m_rd.Dec, dlg.m_fov);
     }
 }
 
 void MainWindow::on_actionPlanet_size_triggered()
 {
-    CPlanetSize dlg(this, &ui->widget->m_mapView);
+    CPlanetSize dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->m_mapView.jd = dlg.m_jd;
-        ui->widget->repaintMap();
+        ui->mapView->m_mapView.jd = dlg.m_jd;
+        ui->mapView->repaintMap();
     }
 }
 
 void MainWindow::on_actionShow_planet_axis_triggered(bool checked)
 {
     g_showObjectAxis = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionAdvanced_search_triggered()
 {
-    CAdvSearch dlg(this, &ui->widget->m_mapView);
+    CAdvSearch dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
 
         if (dlg.m_mapObj.type != MO_EMPTY)
         {
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_mapObj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_mapObj, &item);
             fillQuickInfo(&item);
         }
     }
@@ -5056,11 +5056,11 @@ void MainWindow::on_actionSlew_telescope_to_screen_center_triggered()
         {
             double ra, dec;
 
-            trfConvScrPtToXY(ui->widget->width() / 2.0, ui->widget->height() / 2.0, ra, dec);
+            trfConvScrPtToXY(ui->mapView->width() / 2.0, ui->mapView->height() / 2.0, ra, dec);
 
             if (g_pTelePlugin->equatorialCoordinateType() == 2) // JD2000
             {
-                precess(&ra, &dec, ui->widget->m_mapView.jd, JD2000);
+                precess(&ra, &dec, ui->mapView->m_mapView.jd, JD2000);
             }
 
             double r = R2D(ra) / 15.0;
@@ -5168,27 +5168,27 @@ void MainWindow::on_pb_tp_stop_clicked()
 
 void MainWindow::on_pb_tc_find_clicked()
 {
-    ui->widget->centerMap(ui->widget->m_lastTeleRaDec.Ra, ui->widget->m_lastTeleRaDec.Dec, CM_UNDEF);
+    ui->mapView->centerMap(ui->mapView->m_lastTeleRaDec.Ra, ui->mapView->m_lastTeleRaDec.Dec, CM_UNDEF);
 }
 
 void MainWindow::on_actionShow_local_meridian_triggered()
 {
     g_skSet.map.showMeridian = ui->actionShow_local_meridian->isChecked();
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_pushButton_unselect_clicked()
 {
     removeQuickInfo(-1);
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 
 void MainWindow::on_actionShow_meteor_showers_triggered(bool checked)
 {
     g_showShower = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionLunar_features_triggered()
@@ -5259,22 +5259,22 @@ void MainWindow::on_actionSunspots_triggered()
 
 void MainWindow::on_actionVariable_stars_triggered()
 {
-    VariableStarsDialog dlg(this, &ui->widget->m_mapView);
+    VariableStarsDialog dlg(this, &ui->mapView->m_mapView);
 
     if (dlg.exec() == DL_OK)
     {
         if (dlg.m_setTime)
         {
-            ui->widget->m_mapView.jd = dlg.m_jd;
+            ui->mapView->m_mapView.jd = dlg.m_jd;
         }
-        ui->widget->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
+        ui->mapView->centerMap(dlg.m_ra, dlg.m_dec, dlg.m_fov);
 
         if (dlg.m_obj.type != MO_EMPTY)
         {
             CObjFillInfo info;
             ofiItem_t    item;
 
-            info.fillInfo(&ui->widget->m_mapView, &dlg.m_obj, &item);
+            info.fillInfo(&ui->mapView->m_mapView, &dlg.m_obj, &item);
             fillQuickInfo(&item);
         }
     }
@@ -5289,13 +5289,13 @@ void MainWindow::on_actionTelescope_frame_triggered()
         ui->actionSelect->setChecked(false);
         ui->actionStandard_cross->setChecked(false);
         ui->actionTelescope_FOV->setChecked(true);
-        ui->widget->m_bCustomTeleType = 2;
-        ui->widget->m_customTeleX = dlg.m_x;
-        ui->widget->m_customTeleY = dlg.m_y;
+        ui->mapView->m_bCustomTeleType = 2;
+        ui->mapView->m_customTeleX = dlg.m_x;
+        ui->mapView->m_customTeleY = dlg.m_y;
     }
     else
     {
-        if (ui->widget->m_bCustomTeleType > 0)
+        if (ui->mapView->m_bCustomTeleType > 0)
         {
             ui->actionSelect->setChecked(false);
             ui->actionStandard_cross->setChecked(false);
@@ -5308,19 +5308,19 @@ void MainWindow::on_actionTelescope_frame_triggered()
             ui->actionTelescope_FOV->setChecked(false);
         }
     }
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionTwilight_2_triggered()
 {  
-    TwilightDialog dlg(this, &ui->widget->m_mapView);
+    TwilightDialog dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
 
 void MainWindow::on_actionLunar_phase_triggered()
 {
-    LunarPhase dlg(this, &ui->widget->m_mapView);
+    LunarPhase dlg(this, &ui->mapView->m_mapView);
 
     dlg.exec();
 }
@@ -5336,7 +5336,7 @@ void MainWindow::on_actionClear_all_tracking_paths_triggered()
     if (msgBoxQuest(this, tr("Clear all object tracking?")) == QMessageBox::Yes)
     {
         tTracking.clear();
-        ui->widget->repaintMap();
+        ui->mapView->repaintMap();
         updateTrackingMenu();
     }
 }
@@ -5381,11 +5381,11 @@ void MainWindow::on_pushButton_37_clicked()
             ra = getQuickInfo()->radec.Ra;
             dec = getQuickInfo()->radec.Dec;
 
-            precess(&ra, &dec, JD2000, ui->widget->m_mapView.jd);      
+            precess(&ra, &dec, JD2000, ui->mapView->m_mapView.jd);      
 
             if (g_pTelePlugin->equatorialCoordinateType() == 2) // JD2000
             {
-                precess(&ra, &dec, ui->widget->m_mapView.jd, JD2000);
+                precess(&ra, &dec, ui->mapView->m_mapView.jd, JD2000);
             }
 
             double r = R2D(ra) / 15.0;
@@ -5398,7 +5398,7 @@ void MainWindow::on_pushButton_37_clicked()
 
 void MainWindow::on_cb_lf_labels_toggled(bool)
 {
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionRendering_triggered()
@@ -5420,7 +5420,7 @@ void MainWindow::on_actionRendering_triggered()
 void MainWindow::on_actionAsterism_triggered(bool checked)
 {
     g_showAsterism = checked;
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::on_actionHiPS_Adjustment_triggered(bool checked)
@@ -5488,11 +5488,11 @@ void MainWindow::UpdateTelescopeUIControls(bool connected) {
     if (!connected)
         ui->moveToObjectBtn->setEnabled(connected);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }
 
 void MainWindow::OnTelescopeDisconnected() {
     UpdateTelescopeUIControls(false);
 
-    ui->widget->repaintMap();
+    ui->mapView->repaintMap();
 }

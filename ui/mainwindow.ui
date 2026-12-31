@@ -35,7 +35,7 @@
    <enum>QTabWidget::TabShape::Triangular</enum>
   </property>
   <widget class="QWidget" name="centralWidget">
-   <widget class="CMapView" name="widget" native="true">
+   <widget class="CMapView" name="mapView" native="true">
     <property name="geometry">
      <rect>
       <x>0</x>
@@ -852,7 +852,7 @@
         <number>1</number>
        </property>
        <property name="currentIndex">
-        <number>0</number>
+        <number>3</number>
        </property>
        <property name="tabSpacing">
         <number>6</number>
@@ -1237,8 +1237,8 @@
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>199</width>
-          <height>209</height>
+          <width>254</width>
+          <height>408</height>
          </rect>
         </property>
         <attribute name="label">
@@ -2130,8 +2130,8 @@ background-color: rgb(0, 0, 0);</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>228</width>
-          <height>437</height>
+          <width>240</width>
+          <height>438</height>
          </rect>
         </property>
         <attribute name="label">
@@ -2336,7 +2336,7 @@ background-color: rgb(0, 0, 0);</string>
           <x>0</x>
           <y>0</y>
           <width>297</width>
-          <height>475</height>
+          <height>491</height>
          </rect>
         </property>
         <attribute name="label">
@@ -2579,7 +2579,7 @@ background-color: rgb(0, 0, 0);</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>157</width>
+          <width>240</width>
           <height>475</height>
          </rect>
         </property>
@@ -2682,8 +2682,8 @@ background-color: rgb(0, 0, 0);</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>100</width>
-          <height>30</height>
+          <width>254</width>
+          <height>408</height>
          </rect>
         </property>
         <attribute name="label">
@@ -2830,8 +2830,8 @@ p, li { white-space: pre-wrap; }
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>100</width>
-          <height>30</height>
+          <width>254</width>
+          <height>408</height>
          </rect>
         </property>
         <attribute name="label">
