@@ -6,7 +6,7 @@ Original author (SkytechX):
   <http://www.skytechx.eu>, <https://github.com/PavelMr/skytechx>
 
 Author of SkytechX Nova:
-  Copyright (C) 2026 Martin Mančuška <martin@martin-in.space>
+  Copyright (C) 2026-2027 Martin Mančuška <martin@martin-in.space>
   and SkytechX Nova contributors
 
 SkytechX Nova is free software: you can redistribute it and/or modify
@@ -62,6 +62,9 @@ License text: COPYING (in the source tree),
 #include "gcvs.h"
 #include "hipsrenderer.h"
 #include "vocatalogmanager.h"
+
+#include "Global.h"
+
 #include <algorithm>
 
 static void smRenderGSCRegions(mapView_t *, CSkPainter *pPainter, int region);
@@ -1422,8 +1425,9 @@ static void smRenderPlanets(mapView_t *mapView, CSkPainter *pPainter, QImage *pI
 static void renderTelescope(mapView_t *mapView, CSkPainter *pPainter)
 /////////////////////////////////////////////////////////////////////
 {    
-    if (g_pTelePlugin && pcMapView->m_lastTeleRaDec.Ra != CM_UNDEF)
-    { // draw telescope pos.
+    auto telescope = GetApplicationTelescope();
+    if (telescope && telescope->device_ && pcMapView->m_lastTeleRaDec.Ra != CM_UNDEF) {
+        // draw telescope pos.
         radec_t rd;
         QPoint  pt;
         drawing_t dr;
@@ -1446,7 +1450,7 @@ static void renderTelescope(mapView_t *mapView, CSkPainter *pPainter)
         }
 
         precess(&pcMapView->m_lastTeleRaDec, &rd, mapView->jd, JD2000);        
-        r = g_cDrawing.drawCircle(pt, pPainter, &rd, -10, nullptr, isLinked ? "" : g_pTelePlugin->getTelescope());
+        r = g_cDrawing.drawCircle(pt, pPainter, &rd, -10, nullptr, isLinked ? "" : telescope->device_->DeviceName());
         if (r > 0)
             addMapObj(rd, pt.x(), pt.y(), MO_TELESCOPE, MO_CIRCLE, r, 0, 0);
     }
